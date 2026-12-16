@@ -1,0 +1,299 @@
+@import "tailwindcss";
+
+/*
+ * Sistema visual de KA Fitness (docs/diseno.md): los colores y las letras del
+ * sitio de Karin, kafitness.com.ar. Lienzo crema, tinta marrón, rosa como
+ * acento y dorado de apoyo. En oscuro, la tinta pasa a ser el lienzo.
+ *
+ * Los tres datos de la app usan los tres tonos de la marca: carga (rosa),
+ * series (dorado) y días (tinta, o crema en oscuro).
+ *
+ * El tema se puede forzar desde Perfil: `data-theme="light"|"dark"` en <html>
+ * manda sobre la preferencia del sistema. Cuando no hay atributo, se sigue al
+ * sistema. Por eso el bloque oscuro aparece dos veces: una para cada caso.
+ */
+
+@custom-variant dark {
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not([data-theme="light"]), :root:not([data-theme="light"]) *) {
+      @slot;
+    }
+  }
+  &:where([data-theme="dark"], [data-theme="dark"] *) {
+    @slot;
+  }
+}
+
+:root {
+  /* Lienzo y superficies */
+  --background: #f6f1e9;
+  --surface: #fffcf7;
+  --surface-2: #efe5d6;
+  --surface-3: #e2d3be;
+
+  /* Texto: tinta, tinta suave y tinta tenue */
+  --foreground: #201c18;
+  --muted: #59504a;
+  --faint: #8a7f75;
+  --border: rgba(32, 28, 24, 0.13);
+
+  /* Los tres datos de la app, en el tono que se lee como texto */
+  --ring-load: #9e4f6b;   /* carga levantada: rosa profundo */
+  --ring-sets: #80602f;   /* series completadas: dorado, oscurecido para contraste */
+  --ring-days: #201c18;   /* días entrenados: tinta */
+
+  /* Los mismos tres para formas (anillos, gráficas), tal cual en el sitio */
+  --arc-load: #9e4f6b;
+  --arc-load-2: #c2748c;
+  --arc-sets: #b0894f;
+  --arc-sets-2: #d0b584;
+  --arc-days: #201c18;
+  --arc-days-2: #59504a;
+
+  /* Semánticos */
+  --accent: var(--ring-load);
+  --accent-foreground: #fffcf7;
+  --accent-strong: var(--ring-load);
+  --primary: #201c18;
+  --primary-foreground: #f6f1e9;
+  --danger: #b3261e;
+  --danger-solid: #b3261e;
+  --warning: #85540b;
+  --success: var(--ring-sets);
+
+  /* Vidrio de la capa de navegación */
+  --glass: rgba(246, 241, 233, 0.85);
+  --glass-border: rgba(32, 28, 24, 0.1);
+  --shadow-hero: 0 1px 2px rgba(32, 28, 24, 0.04), 0 10px 30px rgba(32, 28, 24, 0.08);
+
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --background: #201c18;
+    --surface: #2b2621;
+    --surface-2: #39332c;
+    --surface-3: #4b433a;
+
+    --foreground: #f6f1e9;
+    --muted: rgba(246, 241, 233, 0.7);
+    --faint: rgba(246, 241, 233, 0.42);
+    --border: rgba(246, 241, 233, 0.14);
+
+    --ring-load: #eda9be;
+    --ring-sets: #d0b584;
+    --ring-days: #f6f1e9;
+
+    --arc-load: #c2748c;
+    --arc-load-2: #eda9be;
+    --arc-sets: #b0894f;
+    --arc-sets-2: #d0b584;
+    --arc-days: #d8cdbf;
+    --arc-days-2: #f6f1e9;
+
+    --accent-foreground: #201c18;
+    --primary: #f6f1e9;
+    --primary-foreground: #201c18;
+    --danger: #ff8a7a;
+    --danger-solid: #b3372c;
+    --warning: #e8b85c;
+
+    --glass: rgba(43, 38, 33, 0.8);
+    --glass-border: rgba(246, 241, 233, 0.12);
+    --shadow-hero: none;
+
+    color-scheme: dark;
+  }
+}
+
+/* …y se repite para el tema oscuro forzado desde Perfil. */
+:root[data-theme="dark"] {
+    --background: #201c18;
+    --surface: #2b2621;
+    --surface-2: #39332c;
+    --surface-3: #4b433a;
+
+    --foreground: #f6f1e9;
+    --muted: rgba(246, 241, 233, 0.7);
+    --faint: rgba(246, 241, 233, 0.42);
+    --border: rgba(246, 241, 233, 0.14);
+
+    --ring-load: #eda9be;
+    --ring-sets: #d0b584;
+    --ring-days: #f6f1e9;
+
+    --arc-load: #c2748c;
+    --arc-load-2: #eda9be;
+    --arc-sets: #b0894f;
+    --arc-sets-2: #d0b584;
+    --arc-days: #d8cdbf;
+    --arc-days-2: #f6f1e9;
+
+    --accent-foreground: #201c18;
+    --primary: #f6f1e9;
+    --primary-foreground: #201c18;
+    --danger: #ff8a7a;
+    --danger-solid: #b3372c;
+    --warning: #e8b85c;
+
+    --glass: rgba(43, 38, 33, 0.8);
+    --glass-border: rgba(246, 241, 233, 0.12);
+    --shadow-hero: none;
+
+    color-scheme: dark;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent-strong: var(--accent-strong);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-danger: var(--danger);
+  --color-danger-solid: var(--danger-solid);
+  --color-warning: var(--warning);
+  --color-success: var(--success);
+  --color-load: var(--ring-load);
+  --color-sets: var(--ring-sets);
+  --color-days: var(--ring-days);
+
+  --font-sans: var(--font-hanken);
+  --font-display: var(--font-bricolage), var(--font-hanken);
+  --radius-card: 1.375rem;
+  --radius-tile: 1rem;
+  --radius-field: 0.875rem;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Helvetica, Arial, sans-serif;
+  /* Números de ancho fijo en toda la app: los datos no bailan al contar. */
+  font-feature-settings: "tnum" 1;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-bricolage), var(--font-hanken), system-ui, sans-serif;
+}
+
+::selection {
+  background: #c2748c;
+  color: #ffffff;
+}
+
+input,
+button,
+textarea,
+select {
+  font-family: inherit;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--faint);
+}
+
+/* Etiqueta de sección: mayúsculas espaciadas, siempre en la letra de texto. */
+.label {
+  font-family: var(--font-hanken), system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* El antetítulo del sitio: muy espaciado y con su rayita adelante. */
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.eyebrow::before {
+  content: "";
+  width: 28px;
+  height: 1px;
+  flex-shrink: 0;
+  background: currentColor;
+}
+
+/* Capa de navegación (nav, sheets, HUD): lo único de vidrio. */
+.glass {
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid var(--glass-border);
+}
+
+.shadow-hero {
+  box-shadow: var(--shadow-hero);
+}
+
+/* Fila de lista agrupada: hairline entre filas. */
+.group-list > * + * {
+  border-top: 1px solid var(--border);
+}
+
+@keyframes ring-fill {
+  from {
+    stroke-dashoffset: var(--dash-from);
+  }
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(0.9);
+  }
+  60% {
+    transform: scale(1.06);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.animate-pop {
+  animation: pop 260ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.animate-dot {
+  animation: pulse-dot 1.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
