@@ -9,7 +9,8 @@ entrenan con la app en la mano: registran carga y repeticiones por serie,
 tienen cronómetro de descanso, funciona sin señal, y ven su progreso.
 
 La documentación está en [docs/](./docs), y lo que falta en
-[docs/pendientes.md](./docs/pendientes.md). Cada push a `main` se publica solo.
+[docs/pendientes.md](./docs/pendientes.md). En línea:
+<https://kafitness-seven.vercel.app>. Cada push a `main` se publica solo.
 
 ## Stack
 

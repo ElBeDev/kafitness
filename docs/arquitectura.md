@@ -53,6 +53,7 @@ Las server actions son delgadas: sacan quién pide de la sesión, llaman a
 | | |
 |---|---|
 | Código | <https://github.com/ElBeDev/kafitness>. Cada push a `main` publica |
+| En línea | <https://kafitness-seven.vercel.app> |
 | Vercel | Proyecto `kafitness`, funciones en São Paulo (`gru1`, en `vercel.json`) |
 | Base | Neon `kafitness-db`, plan gratuito, también en São Paulo |
 
