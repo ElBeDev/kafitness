@@ -101,6 +101,8 @@ pueden comprar. Los reales los carga Karin.
 - [ ] Legales de la tienda: arrepentimiento, cambios y privacidad.
 
 ### Fase 5 — Salir
+- [ ] **Cambiar la contraseña de Karin** en los dos paneles por una segura. La de
+      las pruebas es corta, y el panel de la tienda va a tener datos de clientes.
 - [ ] Productos y precios reales, cargados con Karin.
 - [ ] Compra de prueba de punta a punta.
 - [ ] `kafitness.com.ar` apunta a la web nueva y `app.` a la app. El sitio de

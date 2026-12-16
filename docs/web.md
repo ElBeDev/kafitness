@@ -14,13 +14,16 @@ Cada push a `main` que toque `apps/web` aplica las migraciones y publica.
 
 ## Primera cuenta del panel
 
+Para crear de una vez la cuenta de Karin acá y en la app de entrenamiento, desde
+la raíz del repo: `zsh crear-acceso.sh`. Lo que sigue es sólo para la web.
+
 No hay registro público. En `apps/web`, desde una terminal:
 
 ```bash
 npm run admin:alta
 ```
 
-Pregunta usuario y contraseña (12 caracteres o más). Si la cuenta ya existe, le
+Pregunta usuario y contraseña (6 caracteres o más). Si la cuenta ya existe, le
 cambia la contraseña: es también la forma de recuperarla, porque todavía no hay
 envío de mails y «¿Olvidaste tu contraseña?» no llega a ningún lado. Las demás
 cuentas se crean desde el panel, en Equipo.

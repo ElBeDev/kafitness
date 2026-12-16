@@ -8,7 +8,8 @@
 | Coach (Karin) | `users.role = 'coach'` y su fila en `coaches` | Además, el panel `/coach` |
 | Mantenimiento | `users.is_admin` | `/admin`: respaldo de gifs. No ve datos de nadie |
 
-**Alta de Karin**: crea su cuenta en `/registro` y después se corre, una sola vez:
+**Alta de Karin**: `zsh crear-acceso.sh`, en la raíz del repo, crea su cuenta acá y en
+la tienda de una vez, o le cambia la contraseña. También se puede a mano: crea su cuenta en `/registro` y después se corre, una sola vez:
 
 ```bash
 npm run coach:alta -- <usuario>
