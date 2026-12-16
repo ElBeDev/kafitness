@@ -1,6 +1,7 @@
 # Marca
 
-Todo sale de <https://kafitness.com.ar>, revisado el 16 de diciembre de 2026.
+Todo sale de <https://kafitness.com.ar> (la portada y `/links`), revisado el 16
+de diciembre de 2026.
 Los datos viven en `src/lib/marca.ts` y los colores en `src/app/globals.css`.
 
 ## 1. Nombre y voz

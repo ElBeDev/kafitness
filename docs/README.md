@@ -2,6 +2,7 @@
 
 | Documento | Qué tiene |
 |---|---|
+| **[plan-web-y-app.md](./plan-web-y-app.md)** | **El plan en curso**: la web con tienda, la app aparte y el camino a la App Store |
 | [producto.md](./producto.md) | Para quién es la app, qué hace cada pantalla y las decisiones de producto |
 | [marca.md](./marca.md) | Lo que se tomó de kafitness.com.ar: nombre, voz, letras, colores, foto, íconos y datos de contacto |
 | [diseno.md](./diseno.md) | Cómo se aplica la marca en la app: tokens, componentes y reglas |

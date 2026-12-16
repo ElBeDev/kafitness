@@ -1,4 +1,7 @@
-# Pendientes
+# Pendientes de la app
+
+Lo de la web, la tienda y el iPhone está en
+[plan-web-y-app.md](./plan-web-y-app.md).
 
 ## 1. Para entregársela a Karin
 
@@ -45,6 +48,5 @@
 
 ## 4. Ideas
 
-- Nutrición y suplementos, los otros servicios de Karin.
 - Testimonios: el sitio los anuncia como "próximamente".
 - Plantillas de rutina y fotos de progreso.
