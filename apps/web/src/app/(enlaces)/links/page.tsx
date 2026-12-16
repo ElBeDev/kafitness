@@ -3,7 +3,8 @@ import Image from 'next/image'
 import React from 'react'
 
 import { Icono, type NombreIcono } from '@/sitio/Iconos'
-import { SITIO_PUBLICO, getAjustes, getLinks, linkWhatsapp, srcDe } from '@/sitio/datos'
+import { SITIO_PUBLICO, getAjustes, getLinks, linkWhatsapp } from '@/sitio/datos'
+import { srcDe } from '@/lib/imagen'
 import { getServerSideURL } from '@/utilities/getURL'
 
 export const metadata: Metadata = {
@@ -24,7 +25,7 @@ export default async function LinksPage() {
   return (
     <main className="card">
       <div className="avatar">
-        <Image src={srcDe(links.foto) ?? '/karin-avatar.jpg'} alt="Karin Schröder" width={208} height={208} priority />
+        <Image src={srcDe(links.foto, 'mediana') ?? '/karin-avatar.jpg'} alt="Karin Schröder" width={208} height={208} priority />
       </div>
       <h1>Karin Schröder</h1>
       <div className="role">Coach Fitness · Personal Trainer</div>

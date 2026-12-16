@@ -6,10 +6,8 @@ import { fileURLToPath } from 'url'
 const dirname = path.dirname(fileURLToPath(import.meta.url))
 
 const nextConfig: NextConfig = {
-  images: {
-    localPatterns: [{ pathname: '/api/media/file/**' }, { pathname: '/*.jpg' }],
-    qualities: [75, 90],
-  },
+  // Las fotos ya se guardan achicadas (src/collections/Media.ts).
+  images: { unoptimized: true },
   reactStrictMode: true,
   turbopack: { root: dirname },
 }

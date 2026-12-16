@@ -37,6 +37,9 @@ export const plugins: Plugin[] = [
   vercelBlobStorage({
     // Sin token (en local), las imágenes van a public/media.
     enabled: Boolean(process.env.BLOB_READ_WRITE_TOKEN),
+    // Las mismas columnas con y sin token: si no, la migración hecha en local
+    // deja sin poder subir fotos a la publicada.
+    alwaysInsertFields: true,
     collections: { media: true },
     token: process.env.BLOB_READ_WRITE_TOKEN,
     // Sube directo del navegador: Vercel corta los pedidos de más de 4,5 MB.

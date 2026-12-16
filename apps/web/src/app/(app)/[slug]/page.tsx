@@ -6,7 +6,7 @@ import { getPayload } from 'payload'
 import React, { cache } from 'react'
 
 import { RenderBlocks } from '@/blocks/RenderBlocks'
-import { srcDe } from '@/sitio/datos'
+import { srcDe } from '@/lib/imagen'
 
 type Props = { params: Promise<{ slug: string }> }
 

@@ -95,6 +95,9 @@ npm run dev
   puede. Crea sus productos y pedidos y los borra; mientras corre, se ven en la
   tienda.
 - Los precios se guardan en centavos (`priceInARS`).
+- Las fotos se achican al subirlas (200, 900 y hasta 2000 px, en WebP). No se usa el
+  optimizador de imágenes de Vercel: el cupo del plan gratuito es de toda la
+  cuenta y, cuando se acaba, responde 402 y las fotos desaparecen.
 - Payload va fijo en 3.97.0, todos sus paquetes a la vez. La plantilla de tienda
   está en beta: leer los cambios antes de actualizar.
 

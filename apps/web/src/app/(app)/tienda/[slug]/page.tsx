@@ -8,7 +8,7 @@ import { getPayload } from 'payload'
 import React, { cache } from 'react'
 
 import type { Product } from '@/payload-types'
-import { srcDe } from '@/sitio/datos'
+import { srcDe } from '@/lib/imagen'
 import { Agregar } from '@/tienda/Agregar'
 import { Foto } from '@/tienda/Foto'
 import { Tarjeta } from '@/tienda/Tarjeta'
@@ -81,7 +81,7 @@ export default async function ProductoPage({ params }: Props) {
       <div className="producto">
         <div className="producto__fotos">
           {(producto.gallery?.length ? producto.gallery : [null]).map((_, i) => (
-            <Foto key={i} product={producto} indice={i} sizes="(max-width: 767px) 100vw, 50vw" />
+            <Foto key={i} product={producto} indice={i} />
           ))}
         </div>
         <div className="producto__info">

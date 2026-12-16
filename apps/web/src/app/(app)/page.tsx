@@ -3,7 +3,8 @@ import React from 'react'
 
 import { Flecha, Icono } from '@/sitio/Iconos'
 import { Resaltado } from '@/sitio/Resaltado'
-import { getAjustes, getPortada, linkWhatsapp, srcDe } from '@/sitio/datos'
+import { srcDe } from '@/lib/imagen'
+import { getAjustes, getPortada, linkWhatsapp } from '@/sitio/datos'
 
 /** La portada del sitio original, con sus mismas secciones y clases. */
 export default async function Portada() {
