@@ -1,4 +1,7 @@
-# Arquitectura
+# Arquitectura de la app
+
+La app vive en `apps/entrenar`. Todas las rutas y comandos de este documento son
+desde ahí.
 
 ## Mapa del código
 
@@ -54,7 +57,7 @@ Las server actions son delgadas: sacan quién pide de la sesión, llaman a
 |---|---|
 | Código | <https://github.com/ElBeDev/kafitness>. Cada push a `main` publica |
 | En línea | <https://kafitness-seven.vercel.app> |
-| Vercel | Proyecto `kafitness`, funciones en São Paulo (`gru1`, en `vercel.json`) |
+| Vercel | Proyecto `kafitness`, con `apps/entrenar` como carpeta raíz; funciones en São Paulo (`gru1`, en `vercel.json`) |
 | Base | Neon `kafitness-db`, plan gratuito, también en São Paulo |
 
 ⚠️ **Hay una sola base.** El `.env.local` que baja `vercel env pull` apunta a la

@@ -2,7 +2,8 @@
 
 Todo sale de <https://kafitness.com.ar> (la portada y `/links`), revisado el 16
 de diciembre de 2026.
-Los datos viven en `src/lib/marca.ts` y los colores en `src/app/globals.css`.
+En la
+app, los datos viven en `src/lib/marca.ts` y los colores en `src/app/globals.css`.
 
 ## 1. Nombre y voz
 
@@ -45,7 +46,7 @@ portada del sitio; el original está en `docs/marca/karin-original.jpg`. Para
 rehacerlo:
 
 ```bash
-magick docs/marca/karin-original.jpg -crop 558x745+0+45 +repage -quality 86 public/marca/karin.jpg
+magick ../../docs/marca/karin-original.jpg -crop 558x745+0+45 +repage -quality 86 public/marca/karin.jpg
 ```
 
 ⚠️ **Es temporal.** El código del sitio aclara que se tomó del Instagram de Karin

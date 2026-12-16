@@ -3,6 +3,11 @@
 | Documento | Qué tiene |
 |---|---|
 | **[plan-web-y-app.md](./plan-web-y-app.md)** | **El plan en curso**: la web con tienda, la app aparte y el camino a la App Store |
+
+De la app de entrenamiento (las rutas como `src/…` son dentro de `apps/entrenar`):
+
+| Documento | Qué tiene |
+|---|---|
 | [producto.md](./producto.md) | Para quién es la app, qué hace cada pantalla y las decisiones de producto |
 | [marca.md](./marca.md) | Lo que se tomó de kafitness.com.ar: nombre, voz, letras, colores, foto, íconos y datos de contacto |
 | [diseno.md](./diseno.md) | Cómo se aplica la marca en la app: tokens, componentes y reglas |
@@ -22,4 +27,4 @@
 - Nada se da por bueno porque compile: la referencia es `npm run smoke`.
 - Esta versión de Next.js tiene cambios incompatibles con las anteriores: antes
   de escribir código, leer la guía que corresponda en
-  `node_modules/next/dist/docs/` (ver [AGENTS.md](../AGENTS.md)).
+  `node_modules/next/dist/docs/` (ver [AGENTS.md](../apps/entrenar/AGENTS.md)).

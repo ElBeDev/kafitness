@@ -1,7 +1,7 @@
 /**
  * Genera los íconos de la app a partir del monograma KS del sitio de Karin
  * (docs/marca/monograma.svg, el favicon de kafitness.com.ar). Se corre desde
- * la raíz del repo, en una Mac (usa Georgia, la misma letra del favicon.png
+ * `apps/entrenar`, en una Mac (usa Georgia, la misma letra del favicon.png
  * del sitio) y con ImageMagick 7 para el .ico:
  *
  *   node scripts/marca/generar.mjs
@@ -30,7 +30,7 @@ const SALIDAS = [
   ["public/icon-192.png", 192, 32],
   ["public/apple-touch-icon.png", 180, 32],
   ["public/icon-maskable-512.png", 512, 25],
-  ["docs/marca/icono-1024.png", 1024, 32],
+  ["../../docs/marca/icono-1024.png", 1024, 32],
 ];
 
 const browser = await chromium.launch();
