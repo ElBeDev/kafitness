@@ -41,3 +41,6 @@ next-env.d.ts
 
 public/media
 
+
+# base local de npm run local
+/.local/

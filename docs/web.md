@@ -20,10 +20,10 @@ No hay registro público. En `apps/web`, desde una terminal:
 npm run admin:alta
 ```
 
-Pregunta mail, contraseña y nombre. Si la cuenta ya existe, le cambia la
-contraseña: es también la forma de recuperarla, porque todavía no hay envío de
-mails y «¿Olvidaste tu contraseña?» no llega a ningún lado. Las demás cuentas se
-crean desde el panel, en Equipo.
+Pregunta usuario y contraseña (12 caracteres o más). Si la cuenta ya existe, le
+cambia la contraseña: es también la forma de recuperarla, porque todavía no hay
+envío de mails y «¿Olvidaste tu contraseña?» no llega a ningún lado. Las demás
+cuentas se crean desde el panel, en Equipo.
 
 Payload deja que el primero que llega se haga administrador. Está cerrado en
 `src/proxy.ts`: no sacarlo.
@@ -81,13 +81,16 @@ va en `src/tienda/tienda.css`.
 ```bash
 cd apps/web
 npm install
-cp .env.example .env         # una base Postgres local
-npm run db:migrate && npm run seed
-npm run dev
+npm run local
 ```
 
-- ⚠️ Si existe `.env.local` (lo baja `vercel env pull`), **apunta a la base
-  publicada** y le gana a `.env`. Para trabajar en local, sacarlo.
+Abre <http://localhost:3000> con su propia base (necesita `brew install
+postgresql@14`), los productos de muestra y una cuenta de prueba: usuario
+**Karin**, contraseña **123456**. Sólo existe y sólo funciona en esa computadora.
+Ctrl+C lo apaga y borrar `apps/web/.local` empieza de cero.
+
+- ⚠️ `npm run dev` a secas usa `.env.local` (lo baja `vercel env pull`), que
+  **apunta a la base publicada**.
 - Cambios en colecciones o globales: `npm run db:generate -- <nombre>` y después
   `npm run generate:types`. Si se agregan componentes al panel,
   `npm run generate:importmap`.

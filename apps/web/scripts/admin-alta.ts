@@ -1,17 +1,24 @@
 /**
- * Crea una cuenta que administra el sitio. Pregunta el mail y la contraseña en
- * la terminal (no se ve mientras se escribe ni queda en el historial):
+ * Crea una cuenta que administra el sitio. Pregunta el usuario y la contraseña
+ * en la terminal (la contraseña no se ve ni queda en el historial):
  *
  *   npm run admin:alta
  *
  * Es la única forma de crear la primera cuenta (src/proxy.ts). Escribe en la
- * base de DATABASE_URL. Para pruebas acepta ADMIN_EMAIL y ADMIN_PASSWORD.
+ * base de DATABASE_URL. Si el usuario ya existe, le cambia la contraseña.
+ *
+ * `npm run local` la llama con ADMIN_USUARIO y ADMIN_PASSWORD para dejar lista
+ * la cuenta de prueba. Esas variables, y una contraseña corta, sólo se aceptan
+ * si la base está en esta misma computadora.
  */
 import { createInterface } from 'node:readline/promises'
 import { Writable } from 'node:stream'
 
 import config from '@payload-config'
 import { getPayload } from 'payload'
+
+const enEstaCompu = ['127.0.0.1', 'localhost', '[::1]'].includes(new URL(process.env.DATABASE_URL ?? 'postgres://x').hostname)
+const deLocal: Partial<NodeJS.ProcessEnv> = enEstaCompu ? process.env : {}
 
 async function preguntar(texto: string, oculto = false): Promise<string> {
   process.stdout.write(texto)
@@ -22,21 +29,26 @@ async function preguntar(texto: string, oculto = false): Promise<string> {
   if (oculto) process.stdout.write('\n')
   return r.trim()
 }
+function salir(motivo: string): never {
+  console.error(motivo)
+  process.exit(1)
+}
 
-const email = (process.env.ADMIN_EMAIL ?? (await preguntar('Mail: '))).toLowerCase()
-const password = process.env.ADMIN_PASSWORD ?? (await preguntar('Contraseña (12 caracteres o más): ', true))
-if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new Error('Ese mail no es válido.')
-if (password.length < 12) throw new Error('La contraseña tiene que tener al menos 12 caracteres.')
-if (!process.env.ADMIN_PASSWORD && password !== (await preguntar('Repetila: ', true))) throw new Error('No coinciden.')
+const nombre = deLocal.ADMIN_USUARIO ?? (await preguntar('Usuario: '))
+const username = nombre.toLowerCase()
+if (!/^[a-z0-9._-]{3,40}$/.test(username)) salir('El usuario lleva de 3 a 40 letras, números, puntos o guiones.')
+const minimo = enEstaCompu ? 6 : 12
+const password = deLocal.ADMIN_PASSWORD ?? (await preguntar(`Contraseña (${minimo} caracteres o más): `, true))
+if (password.length < minimo) salir(`La contraseña tiene que tener al menos ${minimo} caracteres.`)
+if (!deLocal.ADMIN_PASSWORD && password !== (await preguntar('Repetila: ', true))) salir('No coinciden.')
 
 const payload = await getPayload({ config })
-const { docs } = await payload.find({ collection: 'users', where: { email: { equals: email } }, limit: 1 })
+const { docs } = await payload.find({ collection: 'users', where: { username: { equals: username } }, limit: 1 })
 if (docs[0]) {
   await payload.update({ collection: 'users', id: docs[0].id, data: { password, roles: ['admin'] } })
-  console.log(`Listo: ${email} ya existía. Se le cambió la contraseña y administra el sitio.`)
+  console.log(`Listo: ${nombre} ya existía. Se le cambió la contraseña.`)
 } else {
-  const name = process.env.ADMIN_NAME ?? (process.env.ADMIN_EMAIL ? 'Prueba' : await preguntar('Nombre: '))
-  await payload.create({ collection: 'users', data: { email, password, name, roles: ['admin'] } })
-  console.log(`Listo: ${email} ya puede entrar en /admin.`)
+  await payload.create({ collection: 'users', data: { username, password, name: nombre, roles: ['admin'] } })
+  console.log(`Listo: ${nombre} ya puede entrar en /admin.`)
 }
 process.exit(0)

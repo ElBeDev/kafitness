@@ -16,6 +16,7 @@
     "db:generate": "payload migrate:create",
     "db:migrate": "payload migrate",
     "admin:alta": "payload run scripts/admin-alta.ts",
+    "local": "zsh scripts/local.sh",
     "seed": "payload run scripts/seed.ts",
     "smoke": "payload run tests/smoke.ts"
   },

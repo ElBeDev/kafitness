@@ -24,10 +24,16 @@ export const Users: CollectionConfig = {
   admin: {
     group: 'Ajustes',
     description: 'Las personas que pueden entrar a este panel.',
-    defaultColumns: ['name', 'email', 'roles'],
+    defaultColumns: ['name', 'username', 'roles'],
     useAsTitle: 'name',
   },
-  auth: { tokenExpiration: 1209600, maxLoginAttempts: 8, lockTime: 15 * 60 * 1000 },
+  // Se entra con el usuario o con el mail.
+  auth: {
+    loginWithUsername: { allowEmailLogin: true, requireEmail: false, requireUsername: true },
+    tokenExpiration: 1209600,
+    maxLoginAttempts: 8,
+    lockTime: 15 * 60 * 1000,
+  },
   fields: [
     { name: 'name', type: 'text', label: 'Nombre' },
     {

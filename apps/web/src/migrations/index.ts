@@ -1,5 +1,6 @@
 import * as migration_20261216_192702_inicial from './20261216_192702_inicial';
 import * as migration_20261216_193811_fotos from './20261216_193811_fotos';
+import * as migration_20261216_194548_usuario from './20261216_194548_usuario';
 
 export const migrations = [
   {
@@ -10,6 +11,11 @@ export const migrations = [
   {
     up: migration_20261216_193811_fotos.up,
     down: migration_20261216_193811_fotos.down,
-    name: '20261216_193811_fotos'
+    name: '20261216_193811_fotos',
+  },
+  {
+    up: migration_20261216_194548_usuario.up,
+    down: migration_20261216_194548_usuario.down,
+    name: '20261216_194548_usuario'
   },
 ];
