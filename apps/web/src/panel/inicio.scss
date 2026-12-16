@@ -1,0 +1,41 @@
+.inicio {
+  margin-bottom: 2.5rem;
+
+  h2 {
+    margin: 0 0 1rem;
+  }
+
+  &__aviso {
+    margin: 0 0 1.25rem;
+    padding: 0.9rem 1.1rem;
+    border-radius: 12px;
+    background: #f0dce0;
+    color: #201c18;
+  }
+
+  &__accesos {
+    display: grid;
+    gap: 0.75rem;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+
+    a {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      padding: 1rem 1.1rem;
+      border: 1px solid var(--theme-elevation-100);
+      border-radius: 12px;
+      text-decoration: none;
+      transition: border-color 0.2s;
+
+      &:hover {
+        border-color: #9e4f6b;
+      }
+
+      span {
+        color: var(--theme-elevation-600);
+        font-size: 0.85rem;
+      }
+    }
+  }
+}

@@ -3,6 +3,7 @@
 | Documento | Qué tiene |
 |---|---|
 | **[plan-web-y-app.md](./plan-web-y-app.md)** | **El plan en curso**: la web con tienda, la app aparte y el camino a la App Store |
+| [web.md](./web.md) | El sitio y la tienda: el panel, cómo funciona una compra y cómo se desarrolla |
 
 De la app de entrenamiento (las rutas como `src/…` son dentro de `apps/entrenar`):
 

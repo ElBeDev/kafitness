@@ -1,0 +1,71 @@
+import type { GlobalConfig } from 'payload'
+
+import { adminOnly } from '@/access/adminOnly'
+import { revalidarSitio } from './revalidar'
+
+/** /links: la página de la bio de Instagram. */
+export const Links: GlobalConfig = {
+  slug: 'links',
+  label: 'Links de Instagram',
+  access: { read: () => true, update: adminOnly },
+  admin: { group: 'Sitio', description: 'La página /links, la que está en la bio de Instagram.' },
+  hooks: { afterChange: [({ req }) => revalidarSitio(req)] },
+  fields: [
+    { name: 'frase', type: 'text', label: 'Frase', defaultValue: 'El cambio que buscás es posible.', required: true },
+    {
+      name: 'foto',
+      type: 'upload',
+      relationTo: 'media',
+      label: 'Foto',
+      admin: { description: 'Cuadrada. Si no hay ninguna, se usa la del sitio original.' },
+    },
+    {
+      name: 'items',
+      type: 'array',
+      label: 'Links',
+      labels: { singular: 'Link', plural: 'Links' },
+      defaultValue: [
+        { titulo: 'Escribime por WhatsApp', detalle: 'Empecemos hoy', icono: 'whatsapp', url: 'whatsapp', destacado: true },
+        { titulo: 'Mi sitio web', detalle: 'Servicios y método', icono: 'casa', url: '/' },
+        { titulo: 'Planes de entrenamiento', detalle: 'Personalizados, a tu ritmo', icono: 'pesa', url: '/#servicios' },
+      ],
+      fields: [
+        {
+          type: 'row',
+          fields: [
+            { name: 'titulo', type: 'text', label: 'Título', required: true },
+            { name: 'detalle', type: 'text', label: 'Detalle' },
+          ],
+        },
+        {
+          type: 'row',
+          fields: [
+            {
+              name: 'url',
+              type: 'text',
+              label: 'A dónde lleva',
+              required: true,
+              admin: { description: 'Un link completo, una página del sitio (/tienda) o la palabra whatsapp.' },
+              validate: (value: unknown) =>
+                /^(https:\/\/|\/|whatsapp$|mailto:)/.test(String(value ?? '')) ||
+                'Tiene que empezar con https:// o con /, o ser la palabra whatsapp.',
+            },
+            {
+              name: 'icono',
+              type: 'select',
+              label: 'Ícono',
+              defaultValue: 'casa',
+              options: [
+                { label: 'WhatsApp', value: 'whatsapp' },
+                { label: 'Casa', value: 'casa' },
+                { label: 'Pesa', value: 'pesa' },
+                { label: 'Bolsa de compras', value: 'bolsa' },
+              ],
+            },
+          ],
+        },
+        { name: 'destacado', type: 'checkbox', label: 'Destacado (en oscuro)' },
+      ],
+    },
+  ],
+}

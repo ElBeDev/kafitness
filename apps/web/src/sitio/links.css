@@ -1,0 +1,51 @@
+/* La página /links del sitio original, tal cual. */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --canvas:#F6F1E9;--ink:#211D19;--ink-soft:#5C534B;--rose:#C68299;--rose-deep:#A25E75;
+  --rose-wash:#F0DDE1;--gold:#B08A4F;--line:rgba(33,29,25,.14);
+  --serif:var(--font-bricolage),var(--font-hanken),system-ui,sans-serif;--sans:var(--font-hanken),system-ui,sans-serif;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+body{
+  font-family:var(--sans);color:var(--ink);min-height:100svh;
+  background:
+    radial-gradient(120% 80% at 50% -10%, var(--rose-wash), transparent 45%),
+    linear-gradient(180deg,var(--canvas),#efe4d4);
+  display:flex;justify-content:center;padding:3rem 1.25rem 4rem;
+  -webkit-font-smoothing:antialiased;
+}
+.card{width:min(100%,440px);text-align:center;animation:rise .7s var(--ease) both}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.avatar{
+  width:104px;height:104px;border-radius:50%;margin:0 auto 1.1rem;overflow:hidden;
+  display:grid;place-content:center;background:linear-gradient(150deg,var(--rose-wash),#e3d5c2);
+  box-shadow:0 16px 40px -18px rgba(33,29,25,.5);border:3px solid #fff;
+}
+/* PENDIENTE: reemplazar por <img src="karin.jpg"> cuando llegue la foto */
+.avatar img{width:100%;height:100%;object-fit:cover}
+.avatar span{font-family:var(--serif);font-size:2.4rem;color:var(--rose-deep);opacity:.6}
+h1{font-family:var(--serif);font-weight:500;font-size:1.7rem;letter-spacing:-.01em}
+.role{font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;color:var(--rose-deep);margin-top:.35rem}
+.tagline{font-family:var(--serif);font-weight:500;color:var(--rose-deep);margin:.9rem auto 0;max-width:30ch;font-size:1.05rem}
+.links{display:flex;flex-direction:column;gap:.85rem;margin-top:2.2rem}
+.link{
+  display:flex;align-items:center;gap:.9rem;padding:1rem 1.2rem;border-radius:14px;
+  background:rgba(255,255,255,.72);border:1px solid var(--line);
+  font-weight:500;font-size:.98rem;color:var(--ink);
+  transition:transform .3s var(--ease),box-shadow .3s var(--ease),background .3s;
+  text-decoration:none;backdrop-filter:blur(6px);
+}
+.link:hover{transform:translateY(-3px);box-shadow:0 18px 34px -20px rgba(33,29,25,.4);background:#fff}
+.link--primary{background:var(--ink);color:var(--canvas);border-color:var(--ink)}
+.link--primary:hover{background:var(--rose-deep);border-color:var(--rose-deep)}
+.link .ico{width:24px;height:24px;flex:0 0 auto;display:grid;place-items:center}
+.link .ico svg{width:22px;height:22px;fill:currentColor}
+.link .txt{flex:1;text-align:left}
+.link .txt small{display:block;font-weight:400;font-size:.76rem;opacity:.65}
+.link .arrow{opacity:.4;font-size:1.1rem}
+.divider{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft);opacity:.6;margin:1.6rem 0 .2rem}
+.social{display:flex;justify-content:center;gap:.8rem;margin-top:2.2rem}
+.social a{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.7);border:1px solid var(--line);color:var(--ink);transition:transform .3s var(--ease),background .3s}
+.social a:hover{transform:translateY(-3px);background:var(--rose-deep);color:#fff}
+.social svg{width:20px;height:20px;fill:currentColor}
+.foot{margin-top:2rem;font-size:.75rem;color:var(--ink-soft);opacity:.6}

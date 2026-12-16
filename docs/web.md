@@ -1,0 +1,105 @@
+# La web y la tienda
+
+Vive en `apps/web`. Es [Payload](https://payloadcms.com/docs) 3.97 sobre Next.js:
+el sitio, la tienda y el panel son un solo proyecto.
+
+| | |
+|---|---|
+| Panel | `/admin` |
+| Vercel | Proyecto `kafitness-web`, carpeta raíz `apps/web`, funciones en São Paulo |
+| Base | Neon `kafitness-web-db`, plan gratuito. Separada de la base de la app |
+| Fotos | Vercel Blob `kafitness-fotos`, público |
+
+Cada push a `main` que toque `apps/web` aplica las migraciones y publica.
+
+## Primera cuenta del panel
+
+No hay registro público. En `apps/web`, desde una terminal:
+
+```bash
+npm run admin:alta
+```
+
+Pregunta mail, contraseña y nombre. Si la cuenta ya existe, le cambia la
+contraseña: es también la forma de recuperarla, porque todavía no hay envío de
+mails y «¿Olvidaste tu contraseña?» no llega a ningún lado. Las demás cuentas se
+crean desde el panel, en Equipo.
+
+Payload deja que el primero que llega se haga administrador. Está cerrado en
+`src/proxy.ts`: no sacarlo.
+
+## Qué se maneja desde el panel
+
+| Sección | Para qué |
+|---|---|
+| Tienda → Productos | Planes, asesorías y productos con envío: precio, stock, fotos y opciones |
+| Tienda → Pedidos | Quién compró. Se marca el pago y el estado |
+| Tienda → Categorías | Los filtros de la tienda |
+| Sitio → Portada | Textos, foto y testimonios de la página principal |
+| Sitio → Links de Instagram | La página `/links` |
+| Sitio → Contacto y menú | WhatsApp, mail, redes y menú |
+| Sitio → Páginas | Páginas nuevas, con bloques |
+| Sitio → Formularios y Respuestas | Formularios para poner en una página |
+
+Lo que se guarda se ve al momento en el sitio.
+
+## Cómo funciona una compra
+
+1. El carrito vive en la base; el navegador guarda su número y una clave.
+2. `/pedido` pide los datos y, si hay algo con envío, la dirección.
+3. El medio de pago es «a coordinar» (`src/pagos/acordar.ts`): el pedido entra al
+   panel con pago «A coordinar», se descuenta el stock y la persona pasa a
+   WhatsApp con el número de pedido.
+
+Todo medio de pago tiene que usar `src/pagos/validarCompra.ts`, que vuelve a leer
+productos, precios y stock de la base. **El plugin no alcanza**: no revisa el stock
+de las variantes ni conoce los productos de muestra.
+
+Mercado Pago se suma como otro adaptador igual a `acordar.ts`. El pedido se
+confirma consultando el pago a Mercado Pago, nunca por la vuelta del navegador.
+
+## Dónde está cada cosa
+
+```
+src/globals/        Portada, Links y Ajustes, con los textos originales por omisión
+src/collections/    Productos, categorías, páginas, imágenes y equipo
+src/plugins/        Configuración de la tienda, los formularios y las fotos
+src/pagos/          Medios de pago y validación de la compra
+src/sitio/          El sitio original: estilos, barra, pie y animaciones
+src/tienda/         Componentes y estilos de la tienda
+src/panel/          Logo y bienvenida del panel
+src/app/(app)/      Páginas del sitio y la tienda
+src/app/(enlaces)/  /links, sin barra ni pie
+src/migrations/     Cambios de la base
+```
+
+`src/sitio/sitio.css` es la hoja de estilos del sitio original, sin tocar. Lo nuevo
+va en `src/tienda/tienda.css`.
+
+## Desarrollo
+
+```bash
+cd apps/web
+npm install
+cp .env.example .env         # una base Postgres local
+npm run db:migrate && npm run seed
+npm run dev
+```
+
+- ⚠️ Si existe `.env.local` (lo baja `vercel env pull`), **apunta a la base
+  publicada** y le gana a `.env`. Para trabajar en local, sacarlo.
+- Cambios en colecciones o globales: `npm run db:generate -- <nombre>` y después
+  `npm run generate:types`. Si se agregan componentes al panel,
+  `npm run generate:importmap`.
+- `npm run smoke` hace una compra completa en un navegador y prueba lo que no se
+  puede. Crea sus productos y pedidos y los borra; mientras corre, se ven en la
+  tienda.
+- Los precios se guardan en centavos (`priceInARS`).
+- Payload va fijo en 3.97.0, todos sus paquetes a la vez. La plantilla de tienda
+  está en beta: leer los cambios antes de actualizar.
+
+## Antes de que reemplace al sitio actual
+
+El sitio se esconde de Google hasta que la variable `SITIO_PUBLICO` valga `1` en
+Vercel. Se prende junto con el cambio de dominio (fase 5 del
+[plan](./plan-web-y-app.md)).

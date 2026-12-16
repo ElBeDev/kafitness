@@ -52,7 +52,8 @@ compra sin cuenta, cuentas de clientes, páginas por bloques, medios, SEO y role
 
 A tener en cuenta: la plantilla dice **beta**. Se fija la versión y se prueba antes
 de cada actualización. Y **no trae Mercado Pago**: hay que escribir esa conexión
-sobre la interfaz de pagos que ofrece.
+sobre la interfaz de pagos que ofrece. Se sacó lo que no hacía falta: Stripe, el
+tema oscuro y las cuentas de clientes (se compra sin registrarse).
 
 ## 4. Qué se vende
 
@@ -71,23 +72,27 @@ pueden comprar. Los reales los carga Karin.
 ### Fase 0 — Ordenar ✅
 - [x] Docs al día y este plan.
 
-### Fase 1 — Separar
-- [ ] La app pasa a `apps/entrenar`, sin cambios para quien la usa.
-- [ ] Vercel publica la app desde esa carpeta.
+### Fase 1 — Separar ✅
+- [x] La app pasa a `apps/entrenar`, sin cambios para quien la usa.
+- [x] Vercel publica la app desde esa carpeta.
 
-### Fase 2 — La web, copiada como está
-- [ ] Payload en `apps/web`, con base y almacenamiento propios.
-- [ ] La portada y `/links` iguales al sitio actual.
-- [ ] Textos, foto y contacto editables desde el panel.
-- [ ] Publicada en una dirección provisoria, oculta a Google.
+### Fase 2 — La web, copiada como está ✅
+- [x] Payload en `apps/web`, con base y almacenamiento propios.
+- [x] La portada y `/links` iguales al sitio actual. Comparadas píxel a píxel:
+      menos de 0,05 % de diferencia, que es «Tienda» y el carrito en la barra.
+- [x] Textos, foto y contacto editables desde el panel.
+- [x] Publicada en una dirección provisoria, oculta a Google.
 
-### Fase 3 — La tienda
-- [ ] Catálogo, producto, carrito y pedido, con el diseño del sitio, en español y
+### Fase 3 — La tienda ✅
+- [x] Catálogo, producto, carrito y pedido, con el diseño del sitio, en español y
       en pesos.
-- [ ] Productos de muestra.
-- [ ] Panel en español, con lo que Karin necesita a mano.
+- [x] Productos de muestra.
+- [x] Panel en español, con lo que Karin necesita a mano.
+- [x] Pago «a coordinar con Karin»: el pedido entra al panel y se arregla por
+      WhatsApp. Permite abrir la tienda antes de tener Mercado Pago.
 
 ### Fase 4 — Cobrar con Mercado Pago
+- [ ] Cuenta de Karin en el panel (`npm run admin:alta`).
 - [ ] Checkout Pro: la persona paga en Mercado Pago y vuelve.
 - [ ] El pedido se confirma **consultando el pago a Mercado Pago**, nunca porque
       alguien volvió a la página de "gracias".
@@ -105,6 +110,7 @@ pueden comprar. Los reales los carga Karin.
 ### Fase 6 — La web y la app se hablan
 - [ ] Quien compra un plan recibe su invitación a la app.
 - [ ] Recetas en la web.
+- [ ] Cuentas de clientes, si hacen falta.
 
 ### Fase 7 — App de verdad para iPhone
 - [ ] API propia en `apps/entrenar`, con las reglas que ya viven en `src/server/`.

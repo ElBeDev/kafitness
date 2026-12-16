@@ -1,0 +1,16 @@
+/* El panel con los colores del sitio (docs/marca.md). */
+:root {
+  --color-base-900: #201c18;
+  --font-body: 'Hanken Grotesk', system-ui, sans-serif;
+}
+
+.btn--style-primary:not(.btn--disabled) {
+  --bg-color: #201c18;
+  --hover-bg: #9e4f6b;
+}
+
+.nav,
+.login,
+.template-minimal {
+  background: #f6f1e9;
+}
