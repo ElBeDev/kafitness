@@ -27,7 +27,7 @@ de cada persona, el rango, los comentarios de Karin sin leer, el entrenamiento
 en curso y la rutina que toca ese día.
 
 **Rutinas**: armadas por Karin (dicen "De Karin") o propias. Ejercicios del
-catálogo (1.500 con gif, nombre e instrucciones en español) o creados a mano;
+catálogo (1.500 con gif y nombre en español) o creados a mano;
 series, repeticiones y carga objetivo; días de la semana. También hay rutinas de
 [natación](./natacion.md).
 

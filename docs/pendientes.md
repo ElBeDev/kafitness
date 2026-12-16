@@ -1,28 +1,12 @@
 # Pendientes
 
-## 1. Antes de publicar (bloquea)
+## 1. Para entregársela a Karin
 
-El código ya tiene su repositorio: <https://github.com/ElBeDev/kafitness>, con
-historial propio desde el 16 de diciembre de 2026.
-
-⚠️ **La carpeta de trabajo original todavía apunta a otro proyecto en
-producción**: el de Vercel (`.vercel/`) y la base de `.env.local`. Hasta
-separarlos:
-
-- **no correr `vercel deploy`** desde ahí: publicaría KA Fitness encima de la otra
-  app;
-- **no correr `npm run dev`, `smoke`, `coach:alta` ni `db:*`** con ese
-  `.env.local`: leen y escriben datos de usuarios reales de la otra app.
-
-Falta:
-
-- [ ] Proyecto de Vercel nuevo, y borrar `.vercel/` antes de vincularlo.
-- [ ] Base de Neon nueva: `db:migrate`, cargar el catálogo y traducir los nombres
-      (ver el [README](../README.md)).
-- [ ] Variables nuevas, según `.env.example`: claves VAPID y `CRON_SECRET`
-      propios.
-- [ ] Dominio. Lo natural es un subdominio, como `app.kafitness.com.ar`.
-- [ ] Alta de la cuenta de Karin.
+- [ ] **Alta de su cuenta**: ella la crea en `/registro` y después se corre
+      `npm run coach:alta -- <usuario>` ([coach-y-grupo.md](./coach-y-grupo.md)).
+- [ ] **Dominio**. Lo natural es `app.kafitness.com.ar`. Hace falta acceso al DNS.
+      Conviene hacerlo antes de repartir la app: quien la instale desde la
+      dirección de Vercel va a tener que reinstalarla.
 
 ## 2. Lo que tiene que dar o confirmar Karin
 
@@ -41,13 +25,17 @@ Falta:
 
 - [ ] Store público de Vercel Blob, para los gifs y las fotos de ejercicios. Hoy
       algunos gifs del catálogo externo dan 404 y sale un ícono en su lugar.
-- [ ] Instrucciones en español del catálogo: en una base nueva quedan en inglés
-      (`instructions_es` vacío) porque no hay un script que las cargue.
+- [ ] **Instrucciones del catálogo en español**: hoy se ven en inglés
+      (`instructions_es` está vacío).
+- [ ] **Ejercicios por tiempo**: planchas, estiramientos y cardio del catálogo
+      piden carga y repeticiones, porque falta marcarles `measure`. En un
+      ejercicio propio sí se puede elegir.
+- [ ] Base aparte para desarrollo (ver [arquitectura.md](./arquitectura.md)).
 - [ ] Revisar el vocabulario del catálogo: los nombres traducidos por reglas usan
       términos que no son de Argentina y algunos suenan raro.
 - [ ] Sacar del esquema lo que no se usa: las columnas de plan y cobro de
-      `coaches` y la tabla `stripe_events`. Recién con base propia: aplicar esa
-      migración en la compartida rompería la otra app.
+      `coaches` y la tabla `stripe_events`. Es una migración simple, sin datos que
+      cuidar.
 - [ ] Los ejercicios propios de Karin en la rutina de un alumno se entrenan bien,
       pero su página de progreso le da "no encontrado".
 - [ ] Borrar la cuenta desde la app (hoy se pide por mail).

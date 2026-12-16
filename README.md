@@ -8,9 +8,8 @@ Karin arma las rutinas y sigue a cada persona desde su panel. Sus alumnos
 entrenan con la app en la mano: registran carga y repeticiones por serie,
 tienen cronómetro de descanso, funciona sin señal, y ven su progreso.
 
-La documentación está en [docs/](./docs). **Antes de publicar, leé
-[docs/pendientes.md](./docs/pendientes.md)**: todavía falta darle a la app su
-propio proyecto de Vercel y base de datos.
+La documentación está en [docs/](./docs), y lo que falta en
+[docs/pendientes.md](./docs/pendientes.md). Cada push a `main` se publica solo.
 
 ## Stack
 

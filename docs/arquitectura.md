@@ -48,6 +48,20 @@ Las server actions son delgadas: sacan quién pide de la sesión, llaman a
   la unidad de un ejercicio no toca el historial.
 - Los segundos y minutos se guardan en `reps`; `measure` dice cómo leerlos.
 
+## Dónde vive
+
+| | |
+|---|---|
+| Código | <https://github.com/ElBeDev/kafitness>. Cada push a `main` publica |
+| Vercel | Proyecto `kafitness`, funciones en São Paulo (`gru1`, en `vercel.json`) |
+| Base | Neon `kafitness-db`, plan gratuito, también en São Paulo |
+
+⚠️ **Hay una sola base.** El `.env.local` que baja `vercel env pull` apunta a la
+misma que usa la app publicada: correr algo en local es tocar datos reales.
+
+Función y base tienen que seguir en la misma región: cada pantalla hace varias
+consultas.
+
 ## Lo que hay que saber
 
 **Fechas.** El servidor corre en UTC. "Hoy" y "esta semana" se calculan en
@@ -92,5 +106,5 @@ guardan las fotos de ejercicios propios.
 ## Probar
 
 `npm run smoke` recorre la app en un navegador y crea y borra cuentas en la base
-de `DATABASE_URL`. **Correrla sólo contra una base propia de KA Fitness o una
-local.** Contra un sitio publicado: `BASE_URL=https://<dominio> npm run smoke`.
+de `DATABASE_URL`. Las cuentas no aparecen en el ranking de nadie. Contra el sitio
+publicado: `BASE_URL=https://<dominio> npm run smoke`.
