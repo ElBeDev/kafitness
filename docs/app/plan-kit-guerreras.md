@@ -115,11 +115,11 @@ Ideas tomadas de la referencia, con lo que la app ya tiene.
 - [ ] Modelo de datos y pantalla de carga para el coach.
 - [ ] Sección Recetas con las 8 categorías y sus portadas.
 
-### Fase 7 — Cierre
+### Fase 7 — Cierre ✅
 - [x] `docs/marca.md` y `docs/app/diseno.md` al día: la app con su identidad.
 - [x] `npm run smoke` en 31 de 31, lint y build.
 - [x] Capturas de cada pantalla, claro y oscuro.
-- [ ] Publicar, con el visto bueno.
+- [x] Publicar, con el visto bueno. En línea desde el 17 de diciembre de 2026 (commit `0001293`).
 
 ## 4. Lo que muestra la referencia y la app no tiene
 
