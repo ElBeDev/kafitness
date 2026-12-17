@@ -73,7 +73,7 @@ Lo que falta para lo que se pidió:
 - [x] Publicar, con el visto bueno. En línea desde el 17 de diciembre de 2026 (commit `c89d065`).
 - [x] Cargar las fotos del kit en la biblioteca de producción, con el visto bueno. Son 10.
 
-### Fase 6 — La letra de cada texto, por separado
+### Fase 6 — La letra de cada texto, por separado ✅
 Pedido después de probar la fase 2: los ajustes globales obligan a «andarle
 atinando», y no todos los títulos tienen el mismo tamaño ni la misma forma. Cada
 texto tiene que poder cambiarse solo.
@@ -90,7 +90,7 @@ texto tiene que poder cambiarse solo.
 - [x] Diseño queda como la base de todo el sitio, para quien quiera cambiar todo
       de una vez. No hace falta tocarlo.
 - [x] Migración, vista previa probada en un navegador, prueba en 19 de 19 y build.
-- [ ] Publicar, con el visto bueno.
+- [x] Publicar, con el visto bueno. En línea desde el 17 de diciembre de 2026 (commit `aa8abca`).
 
 Son 20 desplegables: 17 en Portada y 3 en Página de inicio. El campo del panel está
 en `src/globals/letra.ts` y lo aplica `src/sitio/letra.ts`.
