@@ -104,6 +104,18 @@ async function isolation(browser) {
       status(`/api/avatar/${clientB.id}`).then((s) => s === 404),
     ]);
     check("other coach's member: not found everywhere", blocked.every(Boolean), blocked.join(","));
+
+    // Recetas: cada una es de un coach y la ve sólo su grupo (docs/app/plan-kit-guerreras.md, fase 6).
+    await sql`insert into recipes (coach_id, category, title, ingredients, steps) values (${coachA.id}, 'snacks', 'Smoke receta A', 'uno', 'paso')`;
+    const [recetaB] = await sql`insert into recipes (coach_id, category, title) values (${coachB.id}, 'snacks', 'Smoke receta B') returning id`;
+    await page.goto(`${BASE}/recetas`, { waitUntil: "networkidle" });
+    await ready(page);
+    check("recetas: 8 categories, own count", (await page.locator('a[href^="/recetas/"]').count()) === 8 && (await page.textContent("body")).includes("1 receta"));
+    await page.goto(`${BASE}/recetas/snacks`, { waitUntil: "networkidle" });
+    await ready(page);
+    const lista = await page.textContent("body");
+    check("recetas: coach sees only own, can add", lista.includes("Smoke receta A") && !lista.includes("Smoke receta B") && (await page.locator('a[aria-label="Agregar receta"]').count()) === 1);
+    check("recetas: other coach's recipe not found", await blockedPage(`/recetas/receta/${recetaB.id}`));
     await ctx.close();
 
     const ctx2 = await browser.newContext({ viewport: { width: 390, height: 844 } });
@@ -123,6 +135,12 @@ async function isolation(browser) {
     const card = await (await page2.request.get(`${BASE}/retos/alumno/${clientB.id}`)).text();
     const photo = (await page2.request.get(`${BASE}/api/avatar/${clientB.id}`, { maxRedirects: 0 })).status();
     const other = [card.includes("NEXT_HTTP_ERROR_FALLBACK;404") && !card.includes(clientB.username), photo === 404];
+    const suya = await (await page2.request.get(`${BASE}/recetas/receta/${(await sql`select id from recipes where coach_id = ${coachA.id}`)[0].id}`)).text();
+    const ajena = await (await page2.request.get(`${BASE}/recetas/receta/${(await sql`select id from recipes where coach_id = ${coachB.id}`)[0].id}`)).text();
+    check(
+      "recetas: member sees own coach's, not another's, can't edit",
+      suya.includes("Smoke receta A") && !suya.includes("Borrar receta") && ajena.includes("NEXT_HTTP_ERROR_FALLBACK;404") && !ajena.includes("Smoke receta B")
+    );
     check("other group's visible member: not found", other.every(Boolean), other.join(","));
     await ctx2.close();
   } finally {

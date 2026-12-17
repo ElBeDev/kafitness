@@ -41,7 +41,7 @@ Confirmadas el 17 de diciembre de 2026.
 | D4 | **Al repo van las imágenes achicadas**, no los originales (pesan 150 MB). Los originales quedan en el Drive. | Firme |
 | D5 | **Portada de cada rutina:** si el nombre coincide con un programa del kit (Start, Train, Moove, Fast, Booty, Extras), lleva su portada. Las demás llevan una foto de Karin sin texto, siempre la misma para la misma rutina. No se le pide nada a Karin ni se toca la base. | Firme, se revisa en la fase 4 |
 | D7 | **Tiene que congeniar con la web.** Cambian los colores y la letra, pero se mantienen sus formas: títulos grandes en mayúsculas, antetítulo con punto, botones de píldora, esquinas apenas redondeadas, superficies planas y un solo color de acento. | Confirmada |
-| D6 | **Recetas no se arma todavía:** el Drive trae las portadas de las categorías pero ninguna receta. Las portadas quedan listas en el repo. | Espera contenido |
+| D6 | **Recetas se arma con cargador:** el Drive trae las portadas de las categorías pero ninguna receta, así que la sección sale con las categorías y Karin las va cargando desde la app. No se inventa contenido. | Confirmada |
 
 ## 3. Fases
 
@@ -110,10 +110,30 @@ Ideas tomadas de la referencia, con lo que la app ya tiene.
 - [x] La semana a la vista, con los días entrenados marcados.
 - [x] Orden: rutina de hoy o entrenamiento en curso, después anillos y rango.
 
-### Fase 6 — Recetas (espera contenido, D6)
-- [ ] Definir con Karin de dónde salen las recetas y quién las carga.
-- [ ] Modelo de datos y pantalla de carga para el coach.
-- [ ] Sección Recetas con las 8 categorías y sus portadas.
+### Fase 6 — Recetas
+Pedida el 17 de diciembre de 2026: una sección de recetas en el menú de abajo.
+El Drive trae las portadas de las 8 categorías, pero **ninguna receta escrita**
+(se revisó dos veces: Recetas tiene sólo las 16 portadas; Nutrición, Extras y
+Guía de uso están vacías). Por eso la sección se arma con el cargador incluido.
+- [x] Tabla de recetas en la base: categoría, título, foto, tiempo, porciones,
+      ingredientes, preparación y nota. Cada receta es del coach que la cargó.
+- [x] «Recetas» en el menú de abajo.
+- [x] Pantalla de categorías con las 8 portadas del kit y cuántas recetas tiene cada una.
+- [x] Lista de cada categoría y pantalla de la receta.
+- [x] Cargador para el coach: agregar, editar y borrar, con foto opcional.
+- [x] Cada alumna ve las recetas de su coach; sin coach, la invitación a sumarse.
+- [x] Textos en español e inglés.
+- [x] Prueba de humo ampliada, lint y build.
+- [ ] Publicar, con el visto bueno.
+
+Dónde está cada cosa: las tablas `recipes` y `recipe_photos` en
+`src/db/schema.ts`; la regla de quién ve qué en `src/server/recetas.ts`; las
+pantallas en `src/app/recetas/`; las categorías y sus portadas en
+`src/lib/recetas.ts`. La foto la achica el teléfono antes de subirla y se guarda
+en la base, como la de perfil. La prueba de humo quedó en 35 chequeos.
+
+No se inventan recetas: las carga Karin. Hasta entonces cada categoría dice que
+todavía no hay nada.
 
 ### Fase 7 — Cierre ✅
 - [x] `docs/marca.md` y `docs/app/diseno.md` al día: la app con su identidad.

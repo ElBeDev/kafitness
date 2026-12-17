@@ -44,6 +44,7 @@ Las server actions son delgadas: sacan quién pide de la sesión, llaman a
 | `coaches`, `coach_clients` | Karin y sus vínculos con alumnos |
 | `coach_comments`, `challenges` | Comentarios y desafíos |
 | `push_subscriptions` | Dispositivos con notificaciones |
+| `recipes`, `recipe_photos` | Recetas de cada coach y su foto |
 
 - Borrar un usuario se lleva todo lo suyo. Borrar una rutina conserva sus
   sesiones.

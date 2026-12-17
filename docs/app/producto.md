@@ -40,6 +40,11 @@ las series se guardan en el teléfono y se suben al reconectar.
 entrenados, cobertura muscular, gráfica por ejercicio y detalle de cada sesión
 (las series se pueden corregir).
 
+**Recetas**: las 8 categorías del kit (desayunos y meriendas, almuerzos y cenas,
+ensaladas y aderezos, meal prep, vegan, snacks, postres y bebidas). Karin carga
+cada receta desde la app, con foto, tiempo, porciones, ingredientes y pasos; la ve
+todo su grupo. Quien no tiene coach ve las categorías y la invitación a sumarse.
+
 **Desafíos**: ranking semanal y mensual del grupo, y los desafíos que arma
 Karin. Ver [coach-y-grupo.md](./coach-y-grupo.md).
 

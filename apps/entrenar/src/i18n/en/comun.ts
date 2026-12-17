@@ -9,6 +9,7 @@ export const comun: typeof Es = {
   nav: {
     hoy: "Today",
     rutinas: "Routines",
+    recetas: "Recipes",
     progreso: "Progress",
     retos: "Challenges",
     perfil: "Profile",

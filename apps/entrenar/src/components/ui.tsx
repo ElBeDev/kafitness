@@ -145,6 +145,7 @@ export function PageHeader({
   subtitle,
   eyebrow,
   capitalize = false,
+  entero = false,
 }: {
   title: string;
   backHref?: string;
@@ -152,6 +153,8 @@ export function PageHeader({
   subtitle?: string;
   eyebrow?: string;
   capitalize?: boolean;
+  /** Para títulos que no pueden cortarse (el nombre de una receta): baja a más renglones. */
+  entero?: boolean;
 }) {
   return (
     <header className="flex flex-col gap-1">
@@ -175,7 +178,9 @@ export function PageHeader({
       {eyebrow && <p className="eyebrow mb-1 text-accent">{eyebrow}</p>}
       <div className="flex items-end justify-between gap-3">
         <h1
-          className={`min-w-0 flex-1 truncate font-display text-[32px] leading-[1.15] tracking-[-0.02em] ${
+          className={`min-w-0 flex-1 font-display leading-[1.15] tracking-[-0.02em] ${
+            entero ? "text-balance text-[28px]" : "truncate text-[32px]"
+          } ${
             capitalize ? "capitalize" : ""
           }`}
         >

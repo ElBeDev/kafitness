@@ -13,6 +13,7 @@ import { coach } from "./coach";
 import { juego } from "./juego";
 import { vinculos } from "./vinculos";
 import { publico } from "./publico";
+import { recetas } from "./recetas";
 
 export const es = {
   comun,
@@ -30,4 +31,5 @@ export const es = {
   juego,
   vinculos,
   publico,
+  recetas,
 };

@@ -379,3 +379,37 @@ export const stripeEvents = pgTable("stripe_events", {
   id: text("id").primaryKey(),
   receivedAt: timestamp("received_at").defaultNow().notNull(),
 });
+
+/**
+ * Recetas (docs/app/plan-kit-guerreras.md, fase 6). Cada una es del coach que la
+ * cargó y la ve su grupo. `category` es uno de los slugs de src/lib/recetas.ts.
+ * Ingredientes y pasos van como texto, uno por renglón.
+ */
+export const recipes = pgTable(
+  "recipes",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    coachId: uuid("coach_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+    category: text("category").notNull(),
+    title: text("title").notNull(),
+    minutes: integer("minutes"),
+    servings: integer("servings"),
+    ingredients: text("ingredients").notNull().default(""),
+    steps: text("steps").notNull().default(""),
+    note: text("note"),
+    // Como en `users.avatar_updated_at`: versiona la URL de la foto.
+    photoUpdatedAt: timestamp("photo_updated_at"),
+    createdAt: timestamp("created_at").defaultNow().notNull(),
+    updatedAt: timestamp("updated_at").defaultNow().notNull(),
+  },
+  (table) => [index("recipes_coach_category_idx").on(table.coachId, table.category)]
+);
+
+/** La foto de una receta, ya achicada por el teléfono. Aparte, para no leerla en las listas. */
+export const recipePhotos = pgTable("recipe_photos", {
+  recipeId: uuid("recipe_id")
+    .primaryKey()
+    .references(() => recipes.id, { onDelete: "cascade" }),
+  image: bytea("image").notNull(),
+  mime: text("mime").notNull(),
+});

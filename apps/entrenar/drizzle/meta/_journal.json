@@ -50,6 +50,13 @@
       "when": 1792119081614,
       "tag": "0006_flippant_pet_avengers",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1797551252689,
+      "tag": "0007_breezy_kitty_pryde",
+      "breakpoints": true
     }
   ]
 }

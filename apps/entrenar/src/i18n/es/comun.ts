@@ -8,6 +8,7 @@ export const comun = {
   nav: {
     hoy: "Hoy",
     rutinas: "Rutinas",
+    recetas: "Recetas",
     progreso: "Progreso",
     retos: "Desafíos",
     perfil: "Perfil",
