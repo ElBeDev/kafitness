@@ -54,8 +54,11 @@ button { font: inherit; color: inherit; cursor: pointer; border: none; backgroun
    LETRA
    ============================================================ */
 h1, h2 { font-family: var(--display); font-weight: var(--titulo-peso, 400); line-height: 1.13; letter-spacing: var(--titulo-espacio, -0.032em); word-spacing: -0.04em; text-transform: var(--titulo-caja, uppercase); }
-h3, .entrada { font-family: var(--serif); font-stretch: 115%; font-weight: 250; font-size: clamp(1.5rem, 2.6vw, 3.2rem); line-height: 1.12; letter-spacing: -0.06em; }
+h3, .entrada { font-family: var(--serif); font-stretch: 115%; font-weight: 250; font-size: calc(clamp(1.5rem, 2.6vw, 3.2rem) * var(--escala, 1)); line-height: 1.12; letter-spacing: -0.06em; }
 .entrada { color: var(--acento); }
+/* Un texto al que se le eligió tamaño en el panel (src/sitio/letra.ts): se
+   agranda o achica respecto del que le tocaba. */
+.escala { font-size: calc(1em * var(--escala, 1)); }
 
 .titular { font-size: calc(clamp(3rem, 7.5vw, 9.6rem) * var(--titulo-escala, 1)); }
 .titular--largo { font-size: calc(clamp(2.6rem, 6.4vw, 8.2rem) * var(--titulo-escala, 1)); text-wrap: balance; }
@@ -149,7 +152,7 @@ h3, .entrada { font-family: var(--serif); font-stretch: 115%; font-weight: 250; 
 .hero__cuerpo { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 1.8rem; width: 100%; padding: 40svh var(--margen) var(--gutter); }
 .hero__title { font-size: calc(clamp(3.4rem, 21.5vw, 10rem) * var(--titulo-escala, 1)); line-height: 1.13; }
 .hero__intro { display: grid; gap: 1.6rem; justify-items: start; }
-.hero__antetitulo { margin-bottom: 0.7rem; font-family: var(--serif); font-stretch: 115%; font-weight: 300; font-size: 1.1rem; letter-spacing: -0.05em; color: var(--acento); }
+.hero__antetitulo { margin-bottom: 0.7rem; font-family: var(--serif); font-stretch: 115%; font-weight: 300; font-size: calc(1.1rem * var(--escala, 1)); letter-spacing: -0.05em; color: var(--acento); }
 .hero__sub { max-width: 31ch; line-height: 1.45; }
 .hero .reveal.in { transition-delay: calc(var(--entrada) + 0.35s); }
 .ficha { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 1rem; padding: 1.1rem; border-radius: var(--radius); background: rgba(246, 241, 233, 0.72); backdrop-filter: blur(16px); font-size: 0.88rem; line-height: 1.45; }
@@ -200,7 +203,7 @@ h3, .entrada { font-family: var(--serif); font-stretch: 115%; font-weight: 250; 
 .quote { flex: none; display: flex; flex-direction: column; justify-content: space-between; gap: 5rem; width: min(84vw, 57vw + 4rem); min-height: max(420px, 37.5vw); padding: clamp(1.3rem, 2.2vw, 2.6rem); border-radius: var(--radius); background: var(--superficie); scroll-snap-align: start; }
 .quote figcaption { display: flex; align-items: center; gap: 0.9rem; }
 .quote figcaption b { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--rosa); font-family: var(--display); font-weight: var(--titulo-peso, 400); font-size: calc(1.4rem * var(--titulo-escala, 1)); }
-.quote blockquote { position: relative; padding-top: 3.4rem; font-family: var(--serif); font-stretch: 115%; font-weight: 250; font-size: clamp(1.3rem, 2.6vw, 3.2rem); line-height: 1.12; letter-spacing: -0.06em; }
+.quote blockquote { position: relative; padding-top: 3.4rem; font-family: var(--serif); font-stretch: 115%; font-weight: 250; font-size: calc(clamp(1.3rem, 2.6vw, 3.2rem) * var(--escala, 1)); line-height: 1.12; letter-spacing: -0.06em; }
 .quote blockquote::before { content: "“" / ""; position: absolute; left: -0.05em; top: -0.06em; font-family: var(--display); font-size: calc(2.4em * var(--titulo-escala, 1)); line-height: 1; color: var(--acento); font-weight: var(--titulo-peso, 400); }
 
 /* ============================================================

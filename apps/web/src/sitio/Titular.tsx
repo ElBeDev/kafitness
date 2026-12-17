@@ -25,17 +25,20 @@ export function Titular({
   lineas,
   como: Como = 'h2',
   className = '',
+  style,
 }: {
   lineas: string | string[]
   como?: 'h1' | 'h2'
   className?: string
+  /** La letra propia de este título, si se le eligió una en el panel. */
+  style?: React.CSSProperties
 }) {
   const renglones = [lineas].flat().map(palabrasDe)
   const largo = (r: string[]) => r.join('').length
   return (
     <Como
       className={`titular ${className}`}
-      style={{ '--n': renglones.reduce((s, r) => s + largo(r), 0) } as React.CSSProperties}
+      style={{ ...style, '--n': renglones.reduce((s, r) => s + largo(r), 0) } as React.CSSProperties}
     >
       <span className="sr-only">{renglones.map((r) => r.join(' ')).join(' ')}</span>
       {renglones.map((r, i) => (
@@ -59,7 +62,17 @@ export const Letras = ({ texto }: { texto: string }) => (
  * Un párrafo que entra palabra por palabra. Con `alBajar`, las palabras se van
  * encendiendo a medida que se baja, y lo que va entre *asteriscos* sale en color.
  */
-export function Parrafo({ texto, className = '', alBajar }: { texto: string; className?: string; alBajar?: boolean }) {
+export function Parrafo({
+  texto,
+  className = '',
+  alBajar,
+  style,
+}: {
+  texto: string
+  className?: string
+  alBajar?: boolean
+  style?: React.CSSProperties
+}) {
   const palabras: { texto: string; destacado: boolean }[][] = [[]]
   texto.split('*').forEach((parte, i) =>
     parte.split(/(\s+)/).forEach((t) => {
@@ -69,7 +82,7 @@ export function Parrafo({ texto, className = '', alBajar }: { texto: string; cla
   )
   const llenas = palabras.filter((p) => p.length)
   return (
-    <p className={`${alBajar ? 'enciende' : 'parrafo'} ${className}`} style={{ '--n': llenas.length } as React.CSSProperties}>
+    <p className={`${alBajar ? 'enciende' : 'parrafo'} ${className}`} style={{ ...style, '--n': llenas.length } as React.CSSProperties}>
       {llenas.map((p, i) => (
         <React.Fragment key={i}>
           {i > 0 && ' '}

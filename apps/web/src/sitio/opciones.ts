@@ -63,3 +63,40 @@ export const ACENTOS = [
 
 export type LetraTitulos = keyof typeof LETRAS_TITULOS
 export type LetraTexto = keyof typeof LETRAS_TEXTO
+
+/**
+ * Todas las letras, para elegir la de un texto puntual (src/globals/letra.ts).
+ * A las de leer se les calcula también el ancho, por si van en un título.
+ */
+export const LETRAS = {
+  ...LETRAS_TITULOS,
+  instrument: { nombre: 'Instrument Sans · la de leer', variable: '--font-instrument', ancho: 1.45, pesos: [400, 700] },
+  hanken: { nombre: 'Hanken Grotesk · de leer, más redonda', variable: '--font-hanken', ancho: 1.42, pesos: [100, 900] },
+  dm: { nombre: 'DM Sans · de leer, geométrica', variable: '--font-dm', ancho: 1.45, pesos: [100, 900] },
+  serif: { nombre: 'Roboto Serif · la serif fina de los destacados', variable: '--font-acentos', ancho: 1.6, pesos: [100, 900] },
+} as const
+
+/** Tamaño de un texto puntual, respecto del que trae el diseño. */
+export const TAMANOS_RELATIVOS = [
+  { label: 'Mucho más chico', value: '60' },
+  { label: 'Más chico', value: '80' },
+  { label: 'Un poco más chico', value: '90' },
+  { label: 'Un poco más grande', value: '110' },
+  { label: 'Más grande', value: '125' },
+  { label: 'Mucho más grande', value: '150' },
+] as const
+
+export const CAJAS = [
+  { label: 'Todo en mayúsculas', value: 'mayusculas' },
+  { label: 'Como está escrito', value: 'normal' },
+] as const
+
+export const COLORES = [
+  { label: 'Tinta', value: '#201C18' },
+  { label: 'Rosa profundo', value: '#9E4F6B' },
+  { label: 'Rosa', value: '#B4587A' },
+  { label: 'Dorado', value: '#80602F' },
+  { label: 'Gris', value: '#6B625B' },
+] as const
+
+export type NombreLetra = keyof typeof LETRAS

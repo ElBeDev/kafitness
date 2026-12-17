@@ -58,13 +58,23 @@ Quien usó la vista previa sigue viendo el borrador en ese navegador, con un avi
 abajo y un «Salir». Los productos, los pedidos y las categorías no tienen
 borrador: lo que se guarda ahí se ve al momento.
 
-### Diseño
+### La letra de cada texto
 
-Se elige de listas cerradas (`src/sitio/opciones.ts`): letra de los títulos y del
-texto, grosor, tamaño, espacio entre letras, mayúsculas y color de acento. Los
-valores por omisión son el diseño original. Cada letra de títulos sabe cuánto más
-ancha es que la original y se achica sola para que los títulos sigan entrando.
-Para sumar una letra: agregarla en `opciones.ts` y en `src/sitio/fuentes.ts`.
+En Página de inicio y en Portada, debajo de cada título y cada texto hay un
+desplegable **«Letra»**: tipografía, tamaño, grosor, mayúsculas y color sólo para
+ese texto. Lo que se deja vacío queda «como está». El tamaño es relativo al del
+diseño («más chico», «más grande»), así sigue adaptándose al celular.
+
+- El campo es `letra()` en `src/globals/letra.ts`; para sumarle un «Letra» a otro
+  texto se agrega ahí donde está su campo y se aplica en la página con
+  `letraDeTitulo` o `letraDeTexto` (`src/sitio/letra.ts`).
+- Todo sale de listas cerradas (`src/sitio/opciones.ts`). Cada tipografía sabe
+  cuánto más ancha es que la original y los títulos se achican solos para seguir
+  entrando. Para sumar una: agregarla en `opciones.ts` y en `src/sitio/fuentes.ts`.
+
+**Diseño** es la base de todo el sitio (letra de títulos y de texto, grosor,
+tamaño, espacio entre letras, mayúsculas y color de acento), por si se quiere
+cambiar todo de una vez. No hace falta tocarla.
 
 ### Fotos
 

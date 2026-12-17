@@ -7,7 +7,7 @@ import { FlechaLarga } from './Iconos'
 type Testimonio = { id?: string | null; nombre: string; texto: string }
 
 /** Las tarjetas se deslizan con el dedo; con mouse, además, con las flechas. */
-export function Testimonios({ lista }: { lista: Testimonio[] }) {
+export function Testimonios({ lista, letra }: { lista: Testimonio[]; letra?: React.CSSProperties }) {
   const pista = useRef<HTMLDivElement>(null)
   const mover = (sentido: 1 | -1) => {
     const el = pista.current
@@ -31,7 +31,7 @@ export function Testimonios({ lista }: { lista: Testimonio[] }) {
             <figcaption>
               <b aria-hidden>{t.nombre.charAt(0)}</b> {t.nombre}
             </figcaption>
-            <blockquote>{t.texto}</blockquote>
+            <blockquote style={letra}>{t.texto}</blockquote>
           </figure>
         ))}
       </div>

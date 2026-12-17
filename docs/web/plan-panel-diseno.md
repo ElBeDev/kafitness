@@ -31,6 +31,7 @@ Lo que falta para lo que se pidió:
 | D1 | **No se cambia de sistema.** Se completa Payload, que ya está andando, en vez de traer otro panel. |
 | D2 | **Borrador y publicar.** Lo que se edita se guarda solo como borrador y se ve en la vista previa; el sitio cambia recién al tocar «Publicar». Hoy guardar es publicar. |
 | D3 | **Tipografías de una lista**, no cualquiera: las que combinan con la marca y están probadas con el diseño. Cada una ajusta sola su tamaño para que los títulos sigan entrando. |
+| D7 | **La letra se elige texto por texto** (fase 6), debajo de cada campo. Los ajustes globales de Diseño quedan sólo como base. |
 | D4 | **Los tamaños van por pasos** (chico, normal, grande…), no por un número libre: así nada se rompe en el celular. |
 | D5 | **El diseño de hoy es el valor por omisión.** Publicar este trabajo no cambia nada a la vista hasta que alguien toque el panel. |
 | D6 | **La app no entra acá.** Este panel es de la web; la app tiene su kit fijo. |
@@ -71,6 +72,28 @@ Lo que falta para lo que se pidió:
 - [x] `docs/web/web.md` al día.
 - [x] Publicar, con el visto bueno. En línea desde el 17 de diciembre de 2026 (commit `c89d065`).
 - [x] Cargar las fotos del kit en la biblioteca de producción, con el visto bueno. Son 10.
+
+### Fase 6 — La letra de cada texto, por separado
+Pedido después de probar la fase 2: los ajustes globales obligan a «andarle
+atinando», y no todos los títulos tienen el mismo tamaño ni la misma forma. Cada
+texto tiene que poder cambiarse solo.
+- [x] Debajo de cada título y cada texto, en Portada y en Página de inicio, un
+      desplegable «Letra» con: tipografía, tamaño, grosor, mayúsculas y color.
+- [x] Vale sólo para ese texto. Lo que no se toca queda «como está».
+- [x] Textos con letra propia. En Portada: título, antetítulo y bajada del
+      inicio; frase grande, primer párrafo y texto de Sobre mí; nombres y textos
+      de los servicios; título, títulos de los pilares, textos y frase grande del
+      método; título y citas de los testimonios; la cinta; título y texto del
+      cierre. En Página de inicio: nombre, frase y botones.
+- [x] El tamaño es relativo al del diseño («más chico», «más grande»), así sigue
+      adaptándose al celular.
+- [x] Diseño queda como la base de todo el sitio, para quien quiera cambiar todo
+      de una vez. No hace falta tocarlo.
+- [x] Migración, vista previa probada en un navegador, prueba en 19 de 19 y build.
+- [ ] Publicar, con el visto bueno.
+
+Son 20 desplegables: 17 en Portada y 3 en Página de inicio. El campo del panel está
+en `src/globals/letra.ts` y lo aplica `src/sitio/letra.ts`.
 
 ## 4. Lo que queda afuera
 

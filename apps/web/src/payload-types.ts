@@ -1591,14 +1591,54 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
   createdAt?: T;
 }
 /**
- * Lo primero que se ve al entrar, y lo que va en la bio de Instagram: la foto, la frase y los botones.
+ * Lo primero que se ve al entrar, y lo que va en la bio de Instagram: la foto, la frase y los botones. Debajo de cada texto hay un desplegable «Letra» para cambiarle la tipografía, el tamaño, el grosor y el color sólo a ese texto.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "links".
  */
 export interface Link {
   id: number;
+  letraNombre?: {
+    fuente?:
+      | (
+          | 'anton'
+          | 'bebas'
+          | 'oswald'
+          | 'montserrat'
+          | 'playfair'
+          | 'cormorant'
+          | 'instrument'
+          | 'hanken'
+          | 'dm'
+          | 'serif'
+        )
+      | null;
+    tamano?: ('60' | '80' | '90' | '110' | '125' | '150') | null;
+    grosor?: ('300' | '400' | '500' | '600' | '700' | '800') | null;
+    caja?: ('mayusculas' | 'normal') | null;
+    color?: ('#201C18' | '#9E4F6B' | '#B4587A' | '#80602F' | '#6B625B') | null;
+  };
   frase: string;
+  letraFrase?: {
+    fuente?:
+      | (
+          | 'anton'
+          | 'bebas'
+          | 'oswald'
+          | 'montserrat'
+          | 'playfair'
+          | 'cormorant'
+          | 'instrument'
+          | 'hanken'
+          | 'dm'
+          | 'serif'
+        )
+      | null;
+    tamano?: ('60' | '80' | '90' | '110' | '125' | '150') | null;
+    grosor?: ('300' | '400' | '500' | '600' | '700' | '800') | null;
+    caja?: ('mayusculas' | 'normal') | null;
+    color?: ('#201C18' | '#9E4F6B' | '#B4587A' | '#80602F' | '#6B625B') | null;
+  };
   /**
    * Cuadrada. Si no hay ninguna, se usa la del sitio original.
    */
@@ -1616,12 +1656,32 @@ export interface Link {
         id?: string | null;
       }[]
     | null;
+  letraBotones?: {
+    fuente?:
+      | (
+          | 'anton'
+          | 'bebas'
+          | 'oswald'
+          | 'montserrat'
+          | 'playfair'
+          | 'cormorant'
+          | 'instrument'
+          | 'hanken'
+          | 'dm'
+          | 'serif'
+        )
+      | null;
+    tamano?: ('60' | '80' | '90' | '110' | '125' | '150') | null;
+    grosor?: ('300' | '400' | '500' | '600' | '700' | '800') | null;
+    caja?: ('mayusculas' | 'normal') | null;
+    color?: ('#201C18' | '#9E4F6B' | '#B4587A' | '#80602F' | '#6B625B') | null;
+  };
   _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
 /**
- * Los textos y la foto de «Mi sitio web» (/sitio).
+ * Los textos y la foto de «Mi sitio web» (/sitio). Debajo de cada texto hay un desplegable «Letra» para cambiarle la tipografía, el tamaño, el grosor y el color sólo a ese texto.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "portada".
@@ -1630,24 +1690,164 @@ export interface Portada {
   id: number;
   inicio: {
     antetitulo: string;
+    letraAntetitulo?: {
+      fuente?:
+        | (
+            | 'anton'
+            | 'bebas'
+            | 'oswald'
+            | 'montserrat'
+            | 'playfair'
+            | 'cormorant'
+            | 'instrument'
+            | 'hanken'
+            | 'dm'
+            | 'serif'
+          )
+        | null;
+      tamano?: ('60' | '80' | '90' | '110' | '125' | '150') | null;
+      grosor?: ('300' | '400' | '500' | '600' | '700' | '800') | null;
+      caja?: ('mayusculas' | 'normal') | null;
+      color?: ('#201C18' | '#9E4F6B' | '#B4587A' | '#80602F' | '#6B625B') | null;
+    };
     titulo1: string;
     titulo2: string;
     titulo3: string;
+    letraTitulo?: {
+      fuente?:
+        | (
+            | 'anton'
+            | 'bebas'
+            | 'oswald'
+            | 'montserrat'
+            | 'playfair'
+            | 'cormorant'
+            | 'instrument'
+            | 'hanken'
+            | 'dm'
+            | 'serif'
+          )
+        | null;
+      tamano?: ('60' | '80' | '90' | '110' | '125' | '150') | null;
+      grosor?: ('300' | '400' | '500' | '600' | '700' | '800') | null;
+      caja?: ('mayusculas' | 'normal') | null;
+      color?: ('#201C18' | '#9E4F6B' | '#B4587A' | '#80602F' | '#6B625B') | null;
+    };
     bajada: string;
+    letraBajada?: {
+      fuente?:
+        | (
+            | 'anton'
+            | 'bebas'
+            | 'oswald'
+            | 'montserrat'
+            | 'playfair'
+            | 'cormorant'
+            | 'instrument'
+            | 'hanken'
+            | 'dm'
+            | 'serif'
+          )
+        | null;
+      tamano?: ('60' | '80' | '90' | '110' | '125' | '150') | null;
+      grosor?: ('300' | '400' | '500' | '600' | '700' | '800') | null;
+      caja?: ('mayusculas' | 'normal') | null;
+      color?: ('#201C18' | '#9E4F6B' | '#B4587A' | '#80602F' | '#6B625B') | null;
+    };
     etiqueta: string;
     /**
      * Elegí una de la biblioteca o subí otra. Para que no se corte lo importante, abrí la foto, tocá «Editar imagen» y marcá el punto de foco.
      */
     foto?: (number | null) | Media;
     boton: string;
+    letraCinta?: {
+      fuente?:
+        | (
+            | 'anton'
+            | 'bebas'
+            | 'oswald'
+            | 'montserrat'
+            | 'playfair'
+            | 'cormorant'
+            | 'instrument'
+            | 'hanken'
+            | 'dm'
+            | 'serif'
+          )
+        | null;
+      tamano?: ('60' | '80' | '90' | '110' | '125' | '150') | null;
+      grosor?: ('300' | '400' | '500' | '600' | '700' | '800') | null;
+      caja?: ('mayusculas' | 'normal') | null;
+      color?: ('#201C18' | '#9E4F6B' | '#B4587A' | '#80602F' | '#6B625B') | null;
+    };
     botonMensaje: string;
   };
   sobreMi: {
     frase: string;
+    letraFrase?: {
+      fuente?:
+        | (
+            | 'anton'
+            | 'bebas'
+            | 'oswald'
+            | 'montserrat'
+            | 'playfair'
+            | 'cormorant'
+            | 'instrument'
+            | 'hanken'
+            | 'dm'
+            | 'serif'
+          )
+        | null;
+      tamano?: ('60' | '80' | '90' | '110' | '125' | '150') | null;
+      grosor?: ('300' | '400' | '500' | '600' | '700' | '800') | null;
+      caja?: ('mayusculas' | 'normal') | null;
+      color?: ('#201C18' | '#9E4F6B' | '#B4587A' | '#80602F' | '#6B625B') | null;
+    };
     /**
      * Una línea en blanco separa los párrafos.
      */
     texto: string;
+    letraEntrada?: {
+      fuente?:
+        | (
+            | 'anton'
+            | 'bebas'
+            | 'oswald'
+            | 'montserrat'
+            | 'playfair'
+            | 'cormorant'
+            | 'instrument'
+            | 'hanken'
+            | 'dm'
+            | 'serif'
+          )
+        | null;
+      tamano?: ('60' | '80' | '90' | '110' | '125' | '150') | null;
+      grosor?: ('300' | '400' | '500' | '600' | '700' | '800') | null;
+      caja?: ('mayusculas' | 'normal') | null;
+      color?: ('#201C18' | '#9E4F6B' | '#B4587A' | '#80602F' | '#6B625B') | null;
+    };
+    letraTexto?: {
+      fuente?:
+        | (
+            | 'anton'
+            | 'bebas'
+            | 'oswald'
+            | 'montserrat'
+            | 'playfair'
+            | 'cormorant'
+            | 'instrument'
+            | 'hanken'
+            | 'dm'
+            | 'serif'
+          )
+        | null;
+      tamano?: ('60' | '80' | '90' | '110' | '125' | '150') | null;
+      grosor?: ('300' | '400' | '500' | '600' | '700' | '800') | null;
+      caja?: ('mayusculas' | 'normal') | null;
+      color?: ('#201C18' | '#9E4F6B' | '#B4587A' | '#80602F' | '#6B625B') | null;
+    };
     datos?:
       | {
           numero: string;
@@ -1658,6 +1858,26 @@ export interface Portada {
   };
   metodo: {
     titulo: string;
+    letraTitulo?: {
+      fuente?:
+        | (
+            | 'anton'
+            | 'bebas'
+            | 'oswald'
+            | 'montserrat'
+            | 'playfair'
+            | 'cormorant'
+            | 'instrument'
+            | 'hanken'
+            | 'dm'
+            | 'serif'
+          )
+        | null;
+      tamano?: ('60' | '80' | '90' | '110' | '125' | '150') | null;
+      grosor?: ('300' | '400' | '500' | '600' | '700' | '800') | null;
+      caja?: ('mayusculas' | 'normal') | null;
+      color?: ('#201C18' | '#9E4F6B' | '#B4587A' | '#80602F' | '#6B625B') | null;
+    };
     pilares?:
       | {
           titulo: string;
@@ -1665,10 +1885,70 @@ export interface Portada {
           id?: string | null;
         }[]
       | null;
+    letraPilares?: {
+      fuente?:
+        | (
+            | 'anton'
+            | 'bebas'
+            | 'oswald'
+            | 'montserrat'
+            | 'playfair'
+            | 'cormorant'
+            | 'instrument'
+            | 'hanken'
+            | 'dm'
+            | 'serif'
+          )
+        | null;
+      tamano?: ('60' | '80' | '90' | '110' | '125' | '150') | null;
+      grosor?: ('300' | '400' | '500' | '600' | '700' | '800') | null;
+      caja?: ('mayusculas' | 'normal') | null;
+      color?: ('#201C18' | '#9E4F6B' | '#B4587A' | '#80602F' | '#6B625B') | null;
+    };
+    letraTexto?: {
+      fuente?:
+        | (
+            | 'anton'
+            | 'bebas'
+            | 'oswald'
+            | 'montserrat'
+            | 'playfair'
+            | 'cormorant'
+            | 'instrument'
+            | 'hanken'
+            | 'dm'
+            | 'serif'
+          )
+        | null;
+      tamano?: ('60' | '80' | '90' | '110' | '125' | '150') | null;
+      grosor?: ('300' | '400' | '500' | '600' | '700' | '800') | null;
+      caja?: ('mayusculas' | 'normal') | null;
+      color?: ('#201C18' | '#9E4F6B' | '#B4587A' | '#80602F' | '#6B625B') | null;
+    };
     /**
      * Lo que pongas entre *asteriscos* sale destacado en color.
      */
     frase: string;
+    letraFrase?: {
+      fuente?:
+        | (
+            | 'anton'
+            | 'bebas'
+            | 'oswald'
+            | 'montserrat'
+            | 'playfair'
+            | 'cormorant'
+            | 'instrument'
+            | 'hanken'
+            | 'dm'
+            | 'serif'
+          )
+        | null;
+      tamano?: ('60' | '80' | '90' | '110' | '125' | '150') | null;
+      grosor?: ('300' | '400' | '500' | '600' | '700' | '800') | null;
+      caja?: ('mayusculas' | 'normal') | null;
+      color?: ('#201C18' | '#9E4F6B' | '#B4587A' | '#80602F' | '#6B625B') | null;
+    };
   };
   servicios: {
     titulo: string;
@@ -1684,6 +1964,46 @@ export interface Portada {
       boton: string;
       mensaje: string;
     };
+    letraTitulo?: {
+      fuente?:
+        | (
+            | 'anton'
+            | 'bebas'
+            | 'oswald'
+            | 'montserrat'
+            | 'playfair'
+            | 'cormorant'
+            | 'instrument'
+            | 'hanken'
+            | 'dm'
+            | 'serif'
+          )
+        | null;
+      tamano?: ('60' | '80' | '90' | '110' | '125' | '150') | null;
+      grosor?: ('300' | '400' | '500' | '600' | '700' | '800') | null;
+      caja?: ('mayusculas' | 'normal') | null;
+      color?: ('#201C18' | '#9E4F6B' | '#B4587A' | '#80602F' | '#6B625B') | null;
+    };
+    letraTexto?: {
+      fuente?:
+        | (
+            | 'anton'
+            | 'bebas'
+            | 'oswald'
+            | 'montserrat'
+            | 'playfair'
+            | 'cormorant'
+            | 'instrument'
+            | 'hanken'
+            | 'dm'
+            | 'serif'
+          )
+        | null;
+      tamano?: ('60' | '80' | '90' | '110' | '125' | '150') | null;
+      grosor?: ('300' | '400' | '500' | '600' | '700' | '800') | null;
+      caja?: ('mayusculas' | 'normal') | null;
+      color?: ('#201C18' | '#9E4F6B' | '#B4587A' | '#80602F' | '#6B625B') | null;
+    };
   };
   testimonios: {
     sinTestimonios: string;
@@ -1697,11 +2017,91 @@ export interface Portada {
           id?: string | null;
         }[]
       | null;
+    letraTitulo?: {
+      fuente?:
+        | (
+            | 'anton'
+            | 'bebas'
+            | 'oswald'
+            | 'montserrat'
+            | 'playfair'
+            | 'cormorant'
+            | 'instrument'
+            | 'hanken'
+            | 'dm'
+            | 'serif'
+          )
+        | null;
+      tamano?: ('60' | '80' | '90' | '110' | '125' | '150') | null;
+      grosor?: ('300' | '400' | '500' | '600' | '700' | '800') | null;
+      caja?: ('mayusculas' | 'normal') | null;
+      color?: ('#201C18' | '#9E4F6B' | '#B4587A' | '#80602F' | '#6B625B') | null;
+    };
+    letraCitas?: {
+      fuente?:
+        | (
+            | 'anton'
+            | 'bebas'
+            | 'oswald'
+            | 'montserrat'
+            | 'playfair'
+            | 'cormorant'
+            | 'instrument'
+            | 'hanken'
+            | 'dm'
+            | 'serif'
+          )
+        | null;
+      tamano?: ('60' | '80' | '90' | '110' | '125' | '150') | null;
+      grosor?: ('300' | '400' | '500' | '600' | '700' | '800') | null;
+      caja?: ('mayusculas' | 'normal') | null;
+      color?: ('#201C18' | '#9E4F6B' | '#B4587A' | '#80602F' | '#6B625B') | null;
+    };
   };
   cierre: {
     titulo1: string;
     titulo2: string;
+    letraTitulo?: {
+      fuente?:
+        | (
+            | 'anton'
+            | 'bebas'
+            | 'oswald'
+            | 'montserrat'
+            | 'playfair'
+            | 'cormorant'
+            | 'instrument'
+            | 'hanken'
+            | 'dm'
+            | 'serif'
+          )
+        | null;
+      tamano?: ('60' | '80' | '90' | '110' | '125' | '150') | null;
+      grosor?: ('300' | '400' | '500' | '600' | '700' | '800') | null;
+      caja?: ('mayusculas' | 'normal') | null;
+      color?: ('#201C18' | '#9E4F6B' | '#B4587A' | '#80602F' | '#6B625B') | null;
+    };
     texto: string;
+    letraTexto?: {
+      fuente?:
+        | (
+            | 'anton'
+            | 'bebas'
+            | 'oswald'
+            | 'montserrat'
+            | 'playfair'
+            | 'cormorant'
+            | 'instrument'
+            | 'hanken'
+            | 'dm'
+            | 'serif'
+          )
+        | null;
+      tamano?: ('60' | '80' | '90' | '110' | '125' | '150') | null;
+      grosor?: ('300' | '400' | '500' | '600' | '700' | '800') | null;
+      caja?: ('mayusculas' | 'normal') | null;
+      color?: ('#201C18' | '#9E4F6B' | '#B4587A' | '#80602F' | '#6B625B') | null;
+    };
     boton: string;
     mensaje: string;
   };
@@ -1710,7 +2110,7 @@ export interface Portada {
   createdAt?: string | null;
 }
 /**
- * La letra, los tamaños y el color de todo el sitio. Probá tranquila: a la derecha ves cómo queda, y nada cambia para la gente hasta que toques «Publicar».
+ * La base de todo el sitio, por si querés cambiar todo de una vez. No hace falta tocarla: cada texto tiene su propio «Letra» en Página de inicio y en Portada.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "diseno".
@@ -1770,7 +2170,25 @@ export interface Ajuste {
  * via the `definition` "links_select".
  */
 export interface LinksSelect<T extends boolean = true> {
+  letraNombre?:
+    | T
+    | {
+        fuente?: T;
+        tamano?: T;
+        grosor?: T;
+        caja?: T;
+        color?: T;
+      };
   frase?: T;
+  letraFrase?:
+    | T
+    | {
+        fuente?: T;
+        tamano?: T;
+        grosor?: T;
+        caja?: T;
+        color?: T;
+      };
   foto?: T;
   items?:
     | T
@@ -1781,6 +2199,15 @@ export interface LinksSelect<T extends boolean = true> {
         icono?: T;
         destacado?: T;
         id?: T;
+      };
+  letraBotones?:
+    | T
+    | {
+        fuente?: T;
+        tamano?: T;
+        grosor?: T;
+        caja?: T;
+        color?: T;
       };
   _status?: T;
   updatedAt?: T;
@@ -1796,20 +2223,83 @@ export interface PortadaSelect<T extends boolean = true> {
     | T
     | {
         antetitulo?: T;
+        letraAntetitulo?:
+          | T
+          | {
+              fuente?: T;
+              tamano?: T;
+              grosor?: T;
+              caja?: T;
+              color?: T;
+            };
         titulo1?: T;
         titulo2?: T;
         titulo3?: T;
+        letraTitulo?:
+          | T
+          | {
+              fuente?: T;
+              tamano?: T;
+              grosor?: T;
+              caja?: T;
+              color?: T;
+            };
         bajada?: T;
+        letraBajada?:
+          | T
+          | {
+              fuente?: T;
+              tamano?: T;
+              grosor?: T;
+              caja?: T;
+              color?: T;
+            };
         etiqueta?: T;
         foto?: T;
         boton?: T;
+        letraCinta?:
+          | T
+          | {
+              fuente?: T;
+              tamano?: T;
+              grosor?: T;
+              caja?: T;
+              color?: T;
+            };
         botonMensaje?: T;
       };
   sobreMi?:
     | T
     | {
         frase?: T;
+        letraFrase?:
+          | T
+          | {
+              fuente?: T;
+              tamano?: T;
+              grosor?: T;
+              caja?: T;
+              color?: T;
+            };
         texto?: T;
+        letraEntrada?:
+          | T
+          | {
+              fuente?: T;
+              tamano?: T;
+              grosor?: T;
+              caja?: T;
+              color?: T;
+            };
+        letraTexto?:
+          | T
+          | {
+              fuente?: T;
+              tamano?: T;
+              grosor?: T;
+              caja?: T;
+              color?: T;
+            };
         datos?:
           | T
           | {
@@ -1822,6 +2312,15 @@ export interface PortadaSelect<T extends boolean = true> {
     | T
     | {
         titulo?: T;
+        letraTitulo?:
+          | T
+          | {
+              fuente?: T;
+              tamano?: T;
+              grosor?: T;
+              caja?: T;
+              color?: T;
+            };
         pilares?:
           | T
           | {
@@ -1829,7 +2328,34 @@ export interface PortadaSelect<T extends boolean = true> {
               texto?: T;
               id?: T;
             };
+        letraPilares?:
+          | T
+          | {
+              fuente?: T;
+              tamano?: T;
+              grosor?: T;
+              caja?: T;
+              color?: T;
+            };
+        letraTexto?:
+          | T
+          | {
+              fuente?: T;
+              tamano?: T;
+              grosor?: T;
+              caja?: T;
+              color?: T;
+            };
         frase?: T;
+        letraFrase?:
+          | T
+          | {
+              fuente?: T;
+              tamano?: T;
+              grosor?: T;
+              caja?: T;
+              color?: T;
+            };
       };
   servicios?:
     | T
@@ -1851,6 +2377,24 @@ export interface PortadaSelect<T extends boolean = true> {
               boton?: T;
               mensaje?: T;
             };
+        letraTitulo?:
+          | T
+          | {
+              fuente?: T;
+              tamano?: T;
+              grosor?: T;
+              caja?: T;
+              color?: T;
+            };
+        letraTexto?:
+          | T
+          | {
+              fuente?: T;
+              tamano?: T;
+              grosor?: T;
+              caja?: T;
+              color?: T;
+            };
       };
   testimonios?:
     | T
@@ -1863,13 +2407,49 @@ export interface PortadaSelect<T extends boolean = true> {
               nombre?: T;
               id?: T;
             };
+        letraTitulo?:
+          | T
+          | {
+              fuente?: T;
+              tamano?: T;
+              grosor?: T;
+              caja?: T;
+              color?: T;
+            };
+        letraCitas?:
+          | T
+          | {
+              fuente?: T;
+              tamano?: T;
+              grosor?: T;
+              caja?: T;
+              color?: T;
+            };
       };
   cierre?:
     | T
     | {
         titulo1?: T;
         titulo2?: T;
+        letraTitulo?:
+          | T
+          | {
+              fuente?: T;
+              tamano?: T;
+              grosor?: T;
+              caja?: T;
+              color?: T;
+            };
         texto?: T;
+        letraTexto?:
+          | T
+          | {
+              fuente?: T;
+              tamano?: T;
+              grosor?: T;
+              caja?: T;
+              color?: T;
+            };
         boton?: T;
         mensaje?: T;
       };

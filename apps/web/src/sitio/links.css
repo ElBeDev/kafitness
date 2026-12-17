@@ -41,8 +41,9 @@ h1 .palabra > span { display: inline-block; animation: letra 0.75s var(--sale) b
 @keyframes letra { from { transform: translateY(125%); } }
 
 .role { color: var(--suave); }
-.tagline { margin-top: 0.7rem; font-family: var(--serif); font-stretch: 115%; font-weight: 250; font-size: 1.5rem; line-height: 1.15; letter-spacing: -0.06em; color: var(--rosa-hondo); }
+.tagline { margin-top: 0.7rem; font-family: var(--serif); font-stretch: 115%; font-weight: 250; font-size: calc(1.5rem * var(--escala, 1)); line-height: 1.15; letter-spacing: -0.06em; color: var(--rosa-hondo); }
 
+.escala { font-size: calc(1em * var(--escala, 1)); }
 .links { display: grid; gap: 0.5rem; margin-top: 2.2rem; text-align: left; }
 .link { display: flex; align-items: center; gap: 1rem; padding: 1rem 1.25rem; border: 1px solid var(--raya); border-radius: 6px; background: rgba(255, 255, 255, 0.62); line-height: 1.35; transition: background .3s, color .3s, border-color .3s; }
 .link:hover { background: var(--tinta); border-color: var(--tinta); color: var(--crema); }
@@ -51,7 +52,7 @@ h1 .palabra > span { display: inline-block; animation: letra 0.75s var(--sale) b
 .link .ico { display: grid; }
 .link .ico svg { width: 22px; height: 22px; fill: currentColor; }
 .link .txt { flex: 1; }
-.link small { display: block; font-size: 0.84rem; font-weight: 400; opacity: .68; }
+.link small { display: block; font-size: 0.84em; font-weight: 400; opacity: .68; }
 .link .arrow { transition: transform .3s var(--sale); }
 .link:hover .arrow { transform: translateX(5px); }
 

@@ -2,6 +2,7 @@ import type { GlobalConfig } from 'payload'
 
 import { adminOnly } from '@/access/adminOnly'
 import { conVistaPrevia } from './borrador'
+import { letra } from './letra'
 
 const { livePreview, ...borrador } = conVistaPrevia('/')
 
@@ -13,11 +14,14 @@ export const Links: GlobalConfig = {
   admin: {
     group: 'Sitio',
     livePreview,
-    description: 'Lo primero que se ve al entrar, y lo que va en la bio de Instagram: la foto, la frase y los botones.',
+    description:
+      'Lo primero que se ve al entrar, y lo que va en la bio de Instagram: la foto, la frase y los botones. Debajo de cada texto hay un desplegable «Letra» para cambiarle la tipografía, el tamaño, el grosor y el color sólo a ese texto.',
   },
   ...borrador,
   fields: [
+    letra('letraNombre', 'Letra del nombre'),
     { name: 'frase', type: 'text', label: 'Frase', defaultValue: 'El cambio que buscás es posible.', required: true },
+    letra('letraFrase', 'Letra de la frase'),
     {
       name: 'foto',
       type: 'upload',
@@ -74,5 +78,6 @@ export const Links: GlobalConfig = {
         { name: 'destacado', type: 'checkbox', label: 'Destacado (en oscuro)' },
       ],
     },
+    letra('letraBotones', 'Letra de los botones'),
   ],
 }

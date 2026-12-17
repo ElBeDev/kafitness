@@ -5,7 +5,8 @@ import React from 'react'
 import { Icono, type NombreIcono } from '@/sitio/Iconos'
 import { Telon } from '@/sitio/Telon'
 import { Titular } from '@/sitio/Titular'
-import { SITIO_PUBLICO, getAjustes, getLinks, linkWhatsapp } from '@/sitio/datos'
+import { SITIO_PUBLICO, getAjustes, getDiseno, getLinks, linkWhatsapp } from '@/sitio/datos'
+import { con, letraDeTexto, letraDeTitulo } from '@/sitio/letra'
 import { focoDe, srcDe } from '@/lib/imagen'
 import { getServerSideURL } from '@/utilities/getURL'
 
@@ -30,7 +31,7 @@ export const metadata: Metadata = {
  * en /sitio.
  */
 export default async function Inicio() {
-  const [links, ajustes] = await Promise.all([getLinks(), getAjustes()])
+  const [links, ajustes, diseno] = await Promise.all([getLinks(), getAjustes(), getDiseno()])
   return (
     <>
       <Telon />
@@ -38,11 +39,11 @@ export default async function Inicio() {
         <div className="avatar">
           <Image src={srcDe(links.foto, 'mediana') ?? '/karin-avatar.jpg'} alt="" width={240} height={240} priority style={focoDe(links.foto)} />
         </div>
-        <Titular como="h1" lineas="Karin Schröder" />
+        <Titular como="h1" lineas="Karin Schröder" style={letraDeTitulo(links.letraNombre, diseno).style} />
         <p className="role">Coach Fitness · Personal Trainer</p>
-        <p className="tagline">{links.frase}</p>
+        <p {...con('tagline', letraDeTexto(links.letraFrase, true))}>{links.frase}</p>
 
-        <div className="links">
+        <div {...con('links', letraDeTexto(links.letraBotones))}>
           {links.items?.map((l, i) => {
             const href = l.url === 'whatsapp' ? linkWhatsapp(ajustes.whatsapp, 'Hola Karin!') : l.url
             const afuera = /^https:/.test(href)

@@ -28,7 +28,7 @@ export const Diseno: GlobalConfig = {
   admin: {
     group: 'Sitio',
     description:
-      'La letra, los tamaños y el color de todo el sitio. Probá tranquila: a la derecha ves cómo queda, y nada cambia para la gente hasta que toques «Publicar».',
+      'La base de todo el sitio, por si querés cambiar todo de una vez. No hace falta tocarla: cada texto tiene su propio «Letra» en Página de inicio y en Portada.',
     livePreview,
   },
   ...borrador,

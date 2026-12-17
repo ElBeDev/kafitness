@@ -2,6 +2,7 @@ import type { Field, GlobalConfig } from 'payload'
 
 import { adminOnly } from '@/access/adminOnly'
 import { conVistaPrevia } from './borrador'
+import { letra } from './letra'
 
 const DESTACAR = 'Lo que pongas entre *asteriscos* sale destacado en color.'
 
@@ -34,7 +35,8 @@ export const Portada: GlobalConfig = {
   slug: 'portada',
   label: 'Portada',
   access: { read: () => true, update: adminOnly },
-  admin: { group: 'Sitio', description: 'Los textos y la foto de «Mi sitio web» (/sitio).', livePreview },
+  admin: { group: 'Sitio', description:
+      'Los textos y la foto de «Mi sitio web» (/sitio). Debajo de cada texto hay un desplegable «Letra» para cambiarle la tipografía, el tamaño, el grosor y el color sólo a ese texto.', livePreview },
   ...borrador,
   fields: [
     {
@@ -45,6 +47,7 @@ export const Portada: GlobalConfig = {
           label: 'Inicio',
           fields: [
             texto('antetitulo', 'Antetítulo', 'Coach Fitness · Personal Trainer'),
+            letra('letraAntetitulo', 'Letra del antetítulo'),
             {
               type: 'row',
               fields: [
@@ -53,11 +56,13 @@ export const Portada: GlobalConfig = {
                 texto('titulo3', 'Título, línea 3', 'es posible'),
               ],
             },
+            letra('letraTitulo', 'Letra del título'),
             parrafo(
               'bajada',
               'Bajada',
               'Entrenamiento, nutrición y mentalidad en un mismo lugar. Hábitos que se sostienen, resultados que duran.',
             ),
+            letra('letraBajada', 'Letra de la bajada'),
             texto('etiqueta', 'Etiqueta sobre la foto', 'Buenos Aires · Online y presencial'),
             {
               name: 'foto',
@@ -70,6 +75,7 @@ export const Portada: GlobalConfig = {
               },
             },
             texto('boton', 'Botón principal', 'Empezá hoy'),
+            letra('letraCinta', 'Letra de la cinta gigante (repite el texto del botón)'),
             texto('botonMensaje', 'Mensaje de WhatsApp del botón', 'Hola Karin! Quiero empezar a entrenar con vos.'),
           ],
         },
@@ -82,12 +88,15 @@ export const Portada: GlobalConfig = {
               'Frase grande',
               'Hace más de 6 años acompaño a personas de todas las edades a transformar sus hábitos, su salud y su bienestar.',
             ),
+            letra('letraFrase', 'Letra de la frase grande'),
             parrafo(
               'texto',
               'Texto',
               'Soy Karin Schröder, Coach Fitness y Personal Trainer. Mi enfoque combina entrenamiento, nutrición y mentalidad, porque una verdadera transformación necesita equilibrio entre los tres.\n\nMi objetivo es ayudarte a sentirte y verte mejor, ganar energía y construir hábitos que puedas sostener. Quiero demostrarte que el cambio que buscás es posible.',
               'Una línea en blanco separa los párrafos.',
             ),
+            letra('letraEntrada', 'Letra del primer párrafo'),
+            letra('letraTexto', 'Letra del resto del texto'),
             {
               name: 'datos',
               type: 'array',
@@ -116,6 +125,7 @@ export const Portada: GlobalConfig = {
           label: 'Método',
           fields: [
             texto('titulo', 'Título', 'Tres pilares, una transformación real.'),
+            letra('letraTitulo', 'Letra del título'),
             {
               name: 'pilares',
               type: 'array',
@@ -143,12 +153,15 @@ export const Portada: GlobalConfig = {
                 { name: 'texto', type: 'textarea', label: 'Texto', required: true },
               ],
             },
+            letra('letraPilares', 'Letra de los títulos de los pilares'),
+            letra('letraTexto', 'Letra de los textos de los pilares'),
             texto(
               'frase',
               'Frase entre secciones',
               'Tu mejor versión no llega de golpe. Se *construye*, hábito a hábito.',
               DESTACAR,
             ),
+            letra('letraFrase', 'Letra de la frase'),
           ],
         },
         {
@@ -186,6 +199,8 @@ export const Portada: GlobalConfig = {
                 texto('mensaje', 'Mensaje de WhatsApp', 'Hola Karin! Quiero asesoría en suplementos.'),
               ],
             },
+            letra('letraTitulo', 'Letra de los nombres de los servicios'),
+            letra('letraTexto', 'Letra de los textos de los servicios'),
           ],
         },
         {
@@ -211,6 +226,8 @@ export const Portada: GlobalConfig = {
                 { name: 'nombre', type: 'text', label: 'Nombre', required: true },
               ],
             },
+            letra('letraTitulo', 'Letra del título'),
+            letra('letraCitas', 'Letra de lo que dijeron'),
           ],
         },
         {
@@ -224,11 +241,13 @@ export const Portada: GlobalConfig = {
                 texto('titulo2', 'Título, línea 2', 'empieza hoy.'),
               ],
             },
+            letra('letraTitulo', 'Letra del título'),
             parrafo(
               'texto',
               'Texto',
               'Escribime por WhatsApp y armamos juntos el plan que mejor se adapte a vos. Sin apuro y a tu ritmo. El primer paso lo damos hoy.',
             ),
+            letra('letraTexto', 'Letra del texto'),
             texto('boton', 'Botón', 'Escribir a Karin'),
             texto('mensaje', 'Mensaje de WhatsApp', 'Hola Karin! Quiero empezar.'),
           ],
