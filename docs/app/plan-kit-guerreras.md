@@ -110,7 +110,7 @@ Ideas tomadas de la referencia, con lo que la app ya tiene.
 - [x] La semana a la vista, con los días entrenados marcados.
 - [x] Orden: rutina de hoy o entrenamiento en curso, después anillos y rango.
 
-### Fase 6 — Recetas
+### Fase 6 — Recetas ✅
 Pedida el 17 de diciembre de 2026: una sección de recetas en el menú de abajo.
 El Drive trae las portadas de las 8 categorías, pero **ninguna receta escrita**
 (se revisó dos veces: Recetas tiene sólo las 16 portadas; Nutrición, Extras y
@@ -124,7 +124,7 @@ Guía de uso están vacías). Por eso la sección se arma con el cargador inclui
 - [x] Cada alumna ve las recetas de su coach; sin coach, la invitación a sumarse.
 - [x] Textos en español e inglés.
 - [x] Prueba de humo ampliada, lint y build.
-- [ ] Publicar, con el visto bueno.
+- [x] Publicar, con el visto bueno. En línea desde el 17 de diciembre de 2026 (commit `c441f0d`).
 
 Dónde está cada cosa: las tablas `recipes` y `recipe_photos` en
 `src/db/schema.ts`; la regla de quién ve qué en `src/server/recetas.ts`; las
