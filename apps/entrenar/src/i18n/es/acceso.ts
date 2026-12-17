@@ -1,10 +1,11 @@
 /** Login, registro y la portada con la foto de Karin. */
 export const acceso = {
-  /** Los textos de la portada son los del sitio (docs/marca.md §3). */
+  /** Los textos de la portada son los del kit de la app (docs/marca.md §3). */
   portada: {
     rol: "Coach Fitness · Personal Trainer",
-    titulo: "El cambio que buscás",
-    destacado: "es posible",
+    titulo: "Entrenemos juntas,",
+    destacado: "guerrera",
+    empezar: "Empezá hoy",
     bajada: "Entrenamiento, nutrición y mentalidad en un mismo lugar. Hábitos que se sostienen, resultados que duran.",
     foto: "Karin Schröder, Coach Fitness y Personal Trainer",
     mensajeWhatsapp: "Hola Karin! Quiero empezar a entrenar con vos.",

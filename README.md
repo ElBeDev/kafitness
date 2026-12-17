@@ -5,7 +5,7 @@ Trainer de Buenos Aires. Son **dos productos separados** con la misma marca:
 
 | | La web | La app |
 |---|---|---|
-| Qué es | Su página de inicio, su sitio y su tienda, con panel para administrarlos | La app de sus alumnos: rutinas, entrenamiento, progreso y desafíos |
+| Qué es | Su página de inicio, su sitio y su tienda, con panel para administrarlos | **Guerreras Fit**, la app de sus alumnas: rutinas, entrenamiento, progreso y desafíos |
 | Carpeta | [apps/web](./apps/web) | [apps/entrenar](./apps/entrenar) |
 | Documentación | [docs/web](./docs/web/web.md) | [docs/app](./docs/app/producto.md) |
 | En línea | <https://kafitness-web.vercel.app> | <https://kafitness-seven.vercel.app> |

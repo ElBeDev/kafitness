@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { eq } from "drizzle-orm";
-import { Play, Plus, Dumbbell, ChevronRight, Flame, Timer } from "lucide-react";
+import { Play, Plus, Dumbbell, ChevronRight, Flame, Timer, Check } from "lucide-react";
 import { db } from "@/db";
 import { users } from "@/db/schema";
 import {
@@ -16,7 +16,7 @@ import { fmtKg, fmtNumber } from "@/lib/format";
 import { getDict, type Dict } from "@/i18n";
 import { Card, GroupedList, PageHeader, SectionTitle } from "@/components/ui";
 import { RingTrio, RingLegend, type RingDatum } from "@/components/Rings";
-import { ExerciseThumb } from "@/components/ExerciseThumb";
+import { MiniaturaRutina, PortadaRutina } from "@/components/PortadaRutina";
 import { DiscardSessionButton } from "@/components/DiscardSessionButton";
 import { CoachInbox } from "@/components/CoachComments";
 import { Avatar } from "@/components/Avatar";
@@ -55,6 +55,8 @@ export default async function HomePage() {
   ]);
 
   const today = todayWeekday();
+  const crudo = user?.displayName?.trim().split(/\s+/)[0] || user?.username || "";
+  const nombre = crudo.charAt(0).toUpperCase() + crudo.slice(1);
   const todayName = t.diaSemana(today);
   const planned = myRoutines.filter((r) => r.days.includes(today));
   const others = myRoutines.filter((r) => !r.days.includes(today));
@@ -90,7 +92,7 @@ export default async function HomePage() {
     <div className="flex flex-col gap-7">
       <PageHeader
         eyebrow={fmtDate(new Date(), { weekday: "long", day: "numeric", month: "long" }, dict.comun.intl)}
-        title={t.titulo}
+        title={t.hola(nombre)}
         right={
           <Link href="/perfil" aria-label={t.perfil} className="rounded-full transition active:scale-95">
             <Avatar userId={userId} name={user?.username ?? "?"} updatedAt={user?.avatarUpdatedAt} size={40} />
@@ -98,27 +100,30 @@ export default async function HomePage() {
         }
       />
 
-      <Card hero className="p-5">
-        <div className="flex items-center gap-5">
-          <RingTrio data={ringData} size={148} />
-          <RingLegend data={ringData} />
-        </div>
-        <div className="mt-4 flex items-center justify-between gap-3 border-t border-border pt-3">
-          <p className="text-[13px] text-muted">{weekRangeLabel(new Date(), dict.comun.intl)}</p>
-          {weekly.streakWeeks >= 2 ? (
-            <p className="inline-flex items-center gap-1 text-[13px] font-semibold text-load">
-              <Flame className="h-4 w-4" />
-              {t.rachaSemanas(weekly.streakWeeks)}
-            </p>
-          ) : (
-            <p className="text-[13px] font-semibold text-muted">
-              {t.porcentajeMetas(Math.round(Math.min(rings.overall, 9.99) * 100))}
-            </p>
-          )}
-        </div>
-      </Card>
-
-      <RankCard rank={rankFor(timeline.totalXp)} t={dict} href="/perfil#logros" />
+      {/* La semana a la vista: los días entrenados, en rosa. */}
+      <section aria-label={t.tuSemana} className="-mt-2 flex justify-between">
+        {[1, 2, 3, 4, 5, 6, 0].map((d) => {
+          const hecho = weekly.days.includes(d);
+          return (
+            <span key={d} className="flex flex-col items-center gap-1.5">
+              <span className={`text-[11px] font-bold ${d === today ? "text-foreground" : "text-faint"}`}>
+                {dict.rutinas.dias.corto(d)}
+              </span>
+              <span
+                className={`grid h-9 w-9 place-items-center rounded-full ${
+                  hecho
+                    ? "bg-accent text-accent-foreground"
+                    : d === today
+                      ? "border-2 border-foreground"
+                      : "bg-surface-2"
+                }`}
+              >
+                {hecho && <Check className="h-4 w-4" strokeWidth={3} />}
+              </span>
+            </span>
+          );
+        })}
+      </section>
 
       {openSession && (
         <Card className="border-accent/40 p-4">
@@ -146,6 +151,39 @@ export default async function HomePage() {
         </Card>
       )}
 
+      {planned.length > 0 && (
+        <section className="flex flex-col gap-3">
+          <SectionTitle>{t.hoyToca(todayName)}</SectionTitle>
+          <div className="flex flex-col gap-3">
+            {planned.map((routine) => (
+              <TodayCard key={routine.id} routine={routine} t={t} />
+            ))}
+          </div>
+        </section>
+      )}
+
+      <Card hero className="p-5">
+        <div className="flex items-center gap-5">
+          <RingTrio data={ringData} size={148} />
+          <RingLegend data={ringData} />
+        </div>
+        <div className="mt-4 flex items-center justify-between gap-3 border-t border-border pt-3">
+          <p className="text-[13px] text-muted">{weekRangeLabel(new Date(), dict.comun.intl)}</p>
+          {weekly.streakWeeks >= 2 ? (
+            <p className="inline-flex items-center gap-1 text-[13px] font-semibold text-load">
+              <Flame className="h-4 w-4" />
+              {t.rachaSemanas(weekly.streakWeeks)}
+            </p>
+          ) : (
+            <p className="text-[13px] font-semibold text-muted">
+              {t.porcentajeMetas(Math.round(Math.min(rings.overall, 9.99) * 100))}
+            </p>
+          )}
+        </div>
+      </Card>
+
+      <RankCard rank={rankFor(timeline.totalXp)} t={dict} href="/perfil#logros" />
+
       <CoachInbox comments={coachComments} t={dict} />
 
       {myRoutines.length === 0 ? (
@@ -167,17 +205,6 @@ export default async function HomePage() {
         </section>
       ) : (
         <>
-          {planned.length > 0 && (
-            <section className="flex flex-col gap-3">
-              <SectionTitle>{t.hoyToca(todayName)}</SectionTitle>
-              <div className="flex flex-col gap-3">
-                {planned.map((routine) => (
-                  <TodayCard key={routine.id} routine={routine} t={t} />
-                ))}
-              </div>
-            </section>
-          )}
-
           {others.length > 0 && (
             <section className="flex flex-col gap-3">
               <div className="flex items-baseline justify-between">
@@ -193,9 +220,7 @@ export default async function HomePage() {
                     href={`/rutinas/${routine.id}`}
                     className="flex items-center gap-3 p-3 transition active:bg-surface-2"
                   >
-                    <div className="h-11 w-11 shrink-0 overflow-hidden rounded-xl">
-                      <ExerciseThumb src={routine.thumbUrl} alt={routine.name} className="h-full w-full" />
-                    </div>
+                    <MiniaturaRutina rutina={routine} className="h-12 w-12 shrink-0 rounded-tile" />
                     <div className="min-w-0 flex-1">
                       <p className="truncate text-[17px] font-semibold">{routine.name}</p>
                       <p className="text-[13px] text-muted">
@@ -214,33 +239,31 @@ export default async function HomePage() {
   );
 }
 
-/** Tarjeta grande de la rutina del día: el CTA principal de la pantalla. */
+/** Tarjeta grande de la rutina del día, con su foto: el CTA principal de la pantalla. */
 function TodayCard({ routine, t }: { routine: RoutineSummary; t: Dict["hoy"] }) {
   return (
     <Card className="overflow-hidden">
+      <Link href={`/rutinas/${routine.id}`} className="block">
+        <PortadaRutina rutina={routine} banda className="aspect-[16/9]" />
+      </Link>
       <div className="flex items-center gap-3 p-3">
-        <Link href={`/rutinas/${routine.id}`} className="flex min-w-0 flex-1 items-center gap-3">
-          <div className="h-16 w-16 shrink-0 overflow-hidden rounded-2xl">
-            <ExerciseThumb src={routine.thumbUrl} alt={routine.name} className="h-full w-full" />
-          </div>
-          <div className="min-w-0 flex-1">
-            <p className="truncate font-display text-[20px] font-bold tracking-[-0.02em]">{routine.name}</p>
-            <p className="text-[13px] text-muted">
-              {t.ejerciciosYSeries(routine.exerciseCount, routine.totalSets)}
-            </p>
-            <p className="text-[13px] text-faint">
-              {t.ultimaVez(routine.lastDoneAt ? daysAgo(routine.lastDoneAt) : null)}
-            </p>
-          </div>
-        </Link>
+        <div className="min-w-0 flex-1">
+          <p className="text-[13px] font-semibold text-muted">
+            {t.ejerciciosYSeries(routine.exerciseCount, routine.totalSets)}
+          </p>
+          <p className="text-[13px] text-faint">
+            {t.ultimaVez(routine.lastDoneAt ? daysAgo(routine.lastDoneAt) : null)}
+          </p>
+        </div>
         <form action={startSession.bind(null, routine.id)}>
           <button
             type="submit"
             aria-label={t.empezarRutina(routine.name)}
             disabled={routine.exerciseCount === 0}
-            className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-accent text-accent-foreground transition active:scale-95 disabled:opacity-30"
+            className="flex h-12 items-center gap-2 rounded-full bg-accent px-5 text-[15px] font-bold uppercase text-accent-foreground transition active:scale-95 disabled:opacity-30"
           >
-            <Play className="h-5 w-5" fill="currentColor" />
+            <Play className="h-4 w-4" fill="currentColor" />
+            {t.empezar}
           </button>
         </form>
       </div>

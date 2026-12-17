@@ -69,7 +69,7 @@ export const vinculos: typeof Es = {
     copiarLiga: "Copy link",
     copiada: "Copied",
     whatsapp: "WhatsApp",
-    mensajeWhatsapp: (link) => `Hi! Join my group on KA Fitness and train with me: ${link}`,
+    mensajeWhatsapp: (link) => `Hi! Join my group on Guerreras Fit and train with me: ${link}`,
     alumnos: (n) => `${n} ${n === 1 ? "member" : "members"}`,
     qrAlt: "QR with the join link",
     solicitudesTitulo: "Want to train with you",

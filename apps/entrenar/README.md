@@ -1,4 +1,4 @@
-# KA Fitness · la app de entrenamiento
+# Guerreras Fit · la app de entrenamiento
 
 La app de [Karin Schröder](https://kafitness.com.ar), Coach Fitness y Personal
 Trainer de Buenos Aires, para sus alumnos. Es web, pensada para el celular, y

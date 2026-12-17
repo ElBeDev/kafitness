@@ -1,45 +1,56 @@
 # Diseño
 
-La marca ([marca.md](../marca.md)) llevada a una app que se usa con una mano y
-transpirando: las mismas letras y colores que la web, pero con números grandes y
-botones cómodos.
+El kit de Guerreras Fit ([marca.md](../marca.md)) llevado a una app que se usa con
+una mano y transpirando: blanco, negro y el rosa del casco, con las fotos de
+Karin, números grandes y botones cómodos. Congenia con la web en las formas, no
+en los colores.
 
 ## Tokens
 
 Viven en `src/app/globals.css` y se usan como clases de Tailwind (`bg-surface`,
-`text-muted`…). No se escriben colores a mano en los componentes.
+`text-muted`…). No se escriben colores a mano en los componentes; la excepción es
+lo que va encima de una foto, que es siempre blanco.
 
 | Token | Claro | Oscuro |
 |---|---|---|
-| `background` | `#F6F1E9` crema | `#201C18` tinta |
-| `surface` / `-2` / `-3` | `#FFFCF7` / `#EFE5D6` / `#E2D3BE` | `#2B2621` / `#39332C` / `#4B433A` |
-| `foreground` | `#201C18` | `#F6F1E9` |
-| `accent` | `#9E4F6B` | `#EDA9BE` |
-| `primary` (botón principal) | tinta sobre crema | crema sobre tinta |
-| `danger` / `danger-solid` | `#B3261E` | `#FF8A7A` como texto, `#B3372C` como fondo |
+| `background` | `#FFFFFF` | `#0B0B0B` |
+| `surface` / `-2` / `-3` | `#FFFFFF` / `#F2F2F3` / `#E4E4E7` | `#161616` / `#222224` / `#333336` |
+| `foreground` | `#0B0B0B` | `#FFFFFF` |
+| `accent` | `#D6066A` | `#F568A7` |
+| `primary` (botón principal) | negro sobre blanco | blanco sobre negro |
+| `danger` / `danger-solid` | `#C62828` | `#FF8A7A` como texto, `#B3372C` como fondo |
 
 ### Los tres datos
 
 | Dato | Color | Texto (`--ring-*`) claro / oscuro | Forma (`--arc-*`) |
 |---|---|---|---|
-| Carga | rosa | `#9E4F6B` / `#EDA9BE` | `#9E4F6B` → `#C2748C` |
-| Series | dorado | `#80602F` / `#D0B584` | `#B0894F` → `#D0B584` |
-| Días | tinta | `#201C18` / `#F6F1E9` | `#201C18` → `#59504A` |
+| Carga | rosa | `#D6066A` / `#F568A7` | `#EA0975` → `#F568A7` |
+| Series | negro (blanco en oscuro) | `#0B0B0B` / `#FFFFFF` | `#0B0B0B` → `#55555A` |
+| Días | gris | `#6B6B70` / `#A1A1A6` | `#8E8E93` → `#C7C7CC` |
 
-El dorado del sitio no tiene contraste suficiente como texto sobre crema: por eso
-el de texto es más oscuro que el de los anillos.
+El rosa del casco no llega al contraste mínimo como texto sobre blanco: por eso
+el de texto es apenas más oscuro que el de las formas.
 
 ## Reglas
 
-- **Títulos y números grandes** en Anton y en mayúsculas (`font-display`; los
-  `h1`, `h2` y `h3` ya lo traen). Anton tiene un solo peso: no ponerle negrita.
-  El resto en Instrument Sans.
-- **`.eyebrow`** es el antetítulo de la web: la serif fina con su punto. Uno por
-  pantalla, como mucho. **`.label`** es la etiqueta de sección y de métrica.
+- **Títulos y números grandes** en Montserrat extra negrita, cursiva y
+  mayúsculas (`font-display`; los `h1`, `h2` y `h3` ya lo traen). El resto, en
+  Montserrat normal.
+- **`.eyebrow`** es el antetítulo, con su punto. Uno por pantalla, como mucho.
+  **`.label`** es la etiqueta de sección y de métrica.
+- **`.boton-kit`** es el botón del kit: píldora con borde y mayúsculas. Va en la
+  portada; los demás botones son píldoras llenas.
+- **`.contorno`** deja una palabra sólo en borde, como «GUERRERA». Usa un filtro
+  que está en `Portada`: sólo funciona donde ese filtro está en la página.
 - **Esquinas** como en la web: tarjetas y campos apenas redondeados, botones de
   píldora.
-- **La portada** de las pantallas de entrada (`Portada`) es la de la web en chico:
-  la foto fundida con el fondo y el título en tinta, sin palabras de otro color.
+- **El casco** (`Casco`) va arriba a la izquierda en las pantallas principales,
+  siempre sobre un círculo blanco para que no se pierda en oscuro.
+- **La portada** de las pantallas de entrada (`Portada`) es la del kit: la foto,
+  la ola que la corta, el título con la última palabra en contorno y, en la de
+  login, las flechas y el botón «Empezá hoy».
+- **Cada rutina lleva foto** (`PortadaRutina`, `MiniaturaRutina`). La regla está
+  en `src/lib/portadas.ts`; no se guarda nada en la base.
 - Sobre `bg-sets`, `bg-load` y `bg-warning` el texto va en `text-background`, que
   da contraste en los dos temas. Sobre rojo, `bg-danger-solid` con blanco.
 - Rojo es sólo para errores, borrar y quien lleva mucho sin entrenar. El rosa es
@@ -52,8 +63,7 @@ el de texto es más oscuro que el de los anillos.
 
 ## Tema
 
-La app va en claro, como la web. En Perfil se puede elegir oscuro, o que siga al
-teléfono.
+La app va en claro. En Perfil se puede elegir oscuro, o que siga al teléfono.
 
 `data-theme="light"|"dark"` en `<html>` manda sobre la preferencia del sistema. Lo
 pone `src/lib/theme-script.ts` antes del primer pintado, para que no parpadee, y
@@ -67,7 +77,8 @@ La preferencia es por dispositivo y cerrar sesión la borra.
 | Archivo | Qué tiene |
 |---|---|
 | `src/components/ui.tsx` | Tarjetas, botones, campos, cabecera, tiles de métrica, listas |
-| `src/components/Marca.tsx` | `Firma` y `Portada` (foto, degradado y título) |
+| `src/components/Marca.tsx` | `Casco`, `Logo`, `Firma` y `Portada` (foto, ola y título) |
+| `src/components/PortadaRutina.tsx` | La foto de cada rutina, grande y en miniatura |
 | `src/components/Rings.tsx` | Anillos en SVG: trío, individual y miniatura |
 | `src/components/Juego.tsx` | Insignia de rango, tarjeta de rango y medallas |
 | `src/components/LegalFooter.tsx` | Pie con la firma, el contacto y los legales |

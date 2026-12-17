@@ -12,6 +12,9 @@ export const hoy: typeof Es = {
 
   // Cabecera
   titulo: "Summary",
+  hola: (nombre) => `Hi, ${nombre}`,
+  tuSemana: "Your week",
+  empezar: "Start",
   perfil: "Profile",
 
   // Anillos de la semana

@@ -4,10 +4,12 @@ import Link from "next/link";
 import { ChevronLeft, TrendingDown, TrendingUp, Minus } from "lucide-react";
 import type { ReactNode, ButtonHTMLAttributes } from "react";
 import { useT } from "@/i18n/client";
+import { MARCA } from "@/lib/marca";
+import { Casco } from "./Marca";
 
 /**
  * Primitivas del sistema visual (docs/app/diseno.md):
- * superficie cálida + hairline, títulos en Anton, y el color reservado
+ * superficie cálida + hairline, títulos en Montserrat, y el color reservado
  * para el acento y los datos (carga / series / días).
  *
  * El módulo es de cliente porque dos primitivas traen texto propio
@@ -161,16 +163,24 @@ export function PageHeader({
           {right}
         </div>
       )}
+      {/* Sin volver, arriba van el casco y la acción, como en las maquetas. */}
+      {!backHref && (
+        <div className="mb-2 flex h-11 items-center justify-between">
+          <Link href="/" aria-label={MARCA.app}>
+            <Casco size={40} />
+          </Link>
+          {right}
+        </div>
+      )}
       {eyebrow && <p className="eyebrow mb-1 text-accent">{eyebrow}</p>}
       <div className="flex items-end justify-between gap-3">
         <h1
-          className={`min-w-0 flex-1 truncate font-display text-[40px] leading-[1.1] tracking-[-0.03em] ${
+          className={`min-w-0 flex-1 truncate font-display text-[32px] leading-[1.15] tracking-[-0.02em] ${
             capitalize ? "capitalize" : ""
           }`}
         >
           {title}
         </h1>
-        {!backHref && right}
       </div>
       {subtitle && <p className="text-[15px] text-muted">{subtitle}</p>}
     </header>

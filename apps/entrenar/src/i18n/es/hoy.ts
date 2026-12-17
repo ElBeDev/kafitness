@@ -10,6 +10,9 @@ export const hoy = {
 
   // Cabecera
   titulo: "Resumen",
+  hola: (nombre: string) => `Hola, ${nombre}`,
+  tuSemana: "Tu semana",
+  empezar: "Empezar",
   perfil: "Perfil",
 
   // Anillos de la semana

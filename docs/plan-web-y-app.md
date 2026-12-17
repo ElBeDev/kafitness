@@ -10,6 +10,7 @@ KA Fitness pasa a ser **dos productos separados** con la misma marca:
 | | **La web** | **La app** |
 |---|---|---|
 | Para quién | Cualquiera que llega por Instagram o Google | Los alumnos de Karin |
+| Nombre | Karin Schröder | Guerreras Fit |
 | Qué hace | Presenta a Karin, publica y **vende** | Entrenar, ver el progreso, los desafíos |
 | Dirección | `kafitness.com.ar` | `app.kafitness.com.ar`, y después la App Store |
 | Quién la maneja | Karin, desde un panel tipo WordPress | Karin, desde `/coach` |
@@ -78,7 +79,7 @@ pueden comprar. Los reales los carga Karin.
 
 ### Fase 1 bis — Todo separado, misma marca ✅
 - [x] Documentación partida en `docs/web` y `docs/app`; arriba queda sólo lo común.
-- [x] La app con las letras, los colores y la portada de la web.
+- [x] La app con su identidad propia, Guerreras Fit ([plan](./app/plan-kit-guerreras.md)).
 
 ### Fase 2 — La web, copiada como está ✅
 - [x] Payload en `apps/web`, con base y almacenamiento propios.

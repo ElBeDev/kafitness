@@ -48,7 +48,7 @@ export function RankBadge({ rank, size = 20, t }: { rank: Rank; size?: number; t
           fontSize={rank.division === 3 ? 8.2 : 9.5}
           fontWeight="800"
           fill="#fff"
-          fontFamily="var(--font-texto), system-ui, sans-serif"
+          fontFamily="var(--font-montserrat), system-ui, sans-serif"
         >
           {ROMAN[rank.division]}
         </text>

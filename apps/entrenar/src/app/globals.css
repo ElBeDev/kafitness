@@ -1,14 +1,15 @@
 @import "tailwindcss";
 
 /*
- * Sistema visual de KA Fitness (docs/app/diseno.md): los colores y las letras de
- * la web de Karin. Lienzo crema, tinta marrón, rosa como acento y dorado de
- * apoyo. En oscuro, la tinta pasa a ser el lienzo.
+ * Sistema visual de Guerreras Fit (docs/app/diseno.md): el kit de la app. Blanco
+ * y gris de fondo, negro para leer y el rosa del casco como único acento. Las
+ * formas son las de la web de Karin: títulos grandes en mayúsculas, botones de
+ * píldora y esquinas apenas redondeadas.
  *
- * Los tres datos de la app usan los tres tonos de la marca: carga (rosa),
- * series (dorado) y días (tinta, o crema en oscuro).
+ * Los tres datos de la app usan los tres tonos del kit: carga (rosa), series
+ * (negro, o blanco en oscuro) y días (gris).
  *
- * La app va en claro, como la web. El oscuro se elige en Perfil:
+ * La app va en claro. El oscuro se elige en Perfil:
  * `data-theme="light"|"dark"` en <html> manda sobre la preferencia del
  * sistema. Sin atributo (antes de que corra el script) se sigue al sistema: por
  * eso el bloque oscuro aparece dos veces.
@@ -27,81 +28,82 @@
 
 :root {
   /* Lienzo y superficies */
-  --background: #f6f1e9;
-  --surface: #fffcf7;
-  --surface-2: #efe5d6;
-  --surface-3: #e2d3be;
+  --background: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #f2f2f3;
+  --surface-3: #e4e4e7;
 
-  /* Texto: tinta, tinta suave y tinta tenue */
-  --foreground: #201c18;
-  --muted: #59504a;
-  --faint: #8a7f75;
-  --border: rgba(32, 28, 24, 0.13);
+  /* Texto: negro, gris y gris tenue */
+  --foreground: #0b0b0b;
+  --muted: #5b5b60;
+  --faint: #8e8e93;
+  --border: rgba(0, 0, 0, 0.12);
 
   /* Los tres datos de la app, en el tono que se lee como texto */
-  --ring-load: #9e4f6b;   /* carga levantada: rosa profundo */
-  --ring-sets: #80602f;   /* series completadas: dorado, oscurecido para contraste */
-  --ring-days: #201c18;   /* días entrenados: tinta */
+  --ring-load: #d6066a;   /* carga levantada: el rosa del casco, apenas más oscuro para leerse */
+  --ring-sets: #0b0b0b;   /* series completadas: negro */
+  --ring-days: #6b6b70;   /* días entrenados: gris */
 
-  /* Los mismos tres para formas (anillos, gráficas), tal cual en el sitio */
-  --arc-load: #9e4f6b;
-  --arc-load-2: #c2748c;
-  --arc-sets: #b0894f;
-  --arc-sets-2: #d0b584;
-  --arc-days: #201c18;
-  --arc-days-2: #59504a;
+  /* Los mismos tres para formas (anillos, gráficas), tal cual en el kit */
+  --arc-load: #ea0975;
+  --arc-load-2: #f568a7;
+  --arc-sets: #0b0b0b;
+  --arc-sets-2: #55555a;
+  --arc-days: #8e8e93;
+  --arc-days-2: #c7c7cc;
 
   /* Semánticos */
   --accent: var(--ring-load);
-  --accent-foreground: #fffcf7;
-  --accent-strong: var(--ring-load);
-  --primary: #201c18;
-  --primary-foreground: #f6f1e9;
-  --danger: #b3261e;
-  --danger-solid: #b3261e;
-  --warning: #85540b;
+  --accent-foreground: #ffffff;
+  --accent-strong: #ea0975;
+  --primary: #0b0b0b;
+  --primary-foreground: #ffffff;
+  --danger: #c62828;
+  --danger-solid: #c62828;
+  --warning: #8a5300;
   --success: var(--ring-sets);
 
   /* Vidrio de la capa de navegación */
-  --glass: rgba(246, 241, 233, 0.85);
-  --glass-border: rgba(32, 28, 24, 0.1);
-  --shadow-hero: 0 1px 2px rgba(32, 28, 24, 0.04), 0 10px 30px rgba(32, 28, 24, 0.08);
+  --glass: rgba(255, 255, 255, 0.86);
+  --glass-border: rgba(0, 0, 0, 0.1);
+  --shadow-hero: 0 1px 2px rgba(0, 0, 0, 0.04), 0 10px 30px rgba(0, 0, 0, 0.08);
 
   color-scheme: light;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --background: #201c18;
-    --surface: #2b2621;
-    --surface-2: #39332c;
-    --surface-3: #4b433a;
+    --background: #0b0b0b;
+    --surface: #161616;
+    --surface-2: #222224;
+    --surface-3: #333336;
 
-    --foreground: #f6f1e9;
-    --muted: rgba(246, 241, 233, 0.7);
-    --faint: rgba(246, 241, 233, 0.42);
-    --border: rgba(246, 241, 233, 0.14);
+    --foreground: #ffffff;
+    --muted: rgba(255, 255, 255, 0.7);
+    --faint: rgba(255, 255, 255, 0.42);
+    --border: rgba(255, 255, 255, 0.14);
 
-    --ring-load: #eda9be;
-    --ring-sets: #d0b584;
-    --ring-days: #f6f1e9;
+    --ring-load: #f568a7;
+    --ring-sets: #ffffff;
+    --ring-days: #a1a1a6;
 
-    --arc-load: #c2748c;
-    --arc-load-2: #eda9be;
-    --arc-sets: #b0894f;
-    --arc-sets-2: #d0b584;
-    --arc-days: #d8cdbf;
-    --arc-days-2: #f6f1e9;
+    --arc-load: #ea0975;
+    --arc-load-2: #f568a7;
+    --arc-sets: #d4d4d8;
+    --arc-sets-2: #ffffff;
+    --arc-days: #6b6b70;
+    --arc-days-2: #a1a1a6;
 
-    --accent-foreground: #201c18;
-    --primary: #f6f1e9;
-    --primary-foreground: #201c18;
+    --accent-foreground: #0b0b0b;
+    --accent-strong: #f568a7;
+    --primary: #ffffff;
+    --primary-foreground: #0b0b0b;
     --danger: #ff8a7a;
     --danger-solid: #b3372c;
     --warning: #e8b85c;
 
-    --glass: rgba(43, 38, 33, 0.8);
-    --glass-border: rgba(246, 241, 233, 0.12);
+    --glass: rgba(22, 22, 22, 0.82);
+    --glass-border: rgba(255, 255, 255, 0.12);
     --shadow-hero: none;
 
     color-scheme: dark;
@@ -110,36 +112,37 @@
 
 /* …y se repite para el tema oscuro forzado desde Perfil. */
 :root[data-theme="dark"] {
-    --background: #201c18;
-    --surface: #2b2621;
-    --surface-2: #39332c;
-    --surface-3: #4b433a;
+    --background: #0b0b0b;
+    --surface: #161616;
+    --surface-2: #222224;
+    --surface-3: #333336;
 
-    --foreground: #f6f1e9;
-    --muted: rgba(246, 241, 233, 0.7);
-    --faint: rgba(246, 241, 233, 0.42);
-    --border: rgba(246, 241, 233, 0.14);
+    --foreground: #ffffff;
+    --muted: rgba(255, 255, 255, 0.7);
+    --faint: rgba(255, 255, 255, 0.42);
+    --border: rgba(255, 255, 255, 0.14);
 
-    --ring-load: #eda9be;
-    --ring-sets: #d0b584;
-    --ring-days: #f6f1e9;
+    --ring-load: #f568a7;
+    --ring-sets: #ffffff;
+    --ring-days: #a1a1a6;
 
-    --arc-load: #c2748c;
-    --arc-load-2: #eda9be;
-    --arc-sets: #b0894f;
-    --arc-sets-2: #d0b584;
-    --arc-days: #d8cdbf;
-    --arc-days-2: #f6f1e9;
+    --arc-load: #ea0975;
+    --arc-load-2: #f568a7;
+    --arc-sets: #d4d4d8;
+    --arc-sets-2: #ffffff;
+    --arc-days: #6b6b70;
+    --arc-days-2: #a1a1a6;
 
-    --accent-foreground: #201c18;
-    --primary: #f6f1e9;
-    --primary-foreground: #201c18;
+    --accent-foreground: #0b0b0b;
+    --accent-strong: #f568a7;
+    --primary: #ffffff;
+    --primary-foreground: #0b0b0b;
     --danger: #ff8a7a;
     --danger-solid: #b3372c;
     --warning: #e8b85c;
 
-    --glass: rgba(43, 38, 33, 0.8);
-    --glass-border: rgba(246, 241, 233, 0.12);
+    --glass: rgba(22, 22, 22, 0.82);
+    --glass-border: rgba(255, 255, 255, 0.12);
     --shadow-hero: none;
 
     color-scheme: dark;
@@ -167,13 +170,12 @@
   --color-sets: var(--ring-sets);
   --color-days: var(--ring-days);
 
-  --font-sans: var(--font-texto);
-  --font-display: var(--font-titulares), Impact, sans-serif;
-  --font-serif: var(--font-acentos), Georgia, serif;
+  --font-sans: var(--font-montserrat);
+  --font-display: var(--font-montserrat);
   /* Las esquinas de la web: paneles apenas redondeados y botones de píldora. */
-  --radius-card: 0.5rem;
-  --radius-tile: 0.375rem;
-  --radius-field: 0.375rem;
+  --radius-card: 0.625rem;
+  --radius-tile: 0.5rem;
+  --radius-field: 0.5rem;
 }
 
 body {
@@ -183,29 +185,31 @@ body {
     Helvetica, Arial, sans-serif;
   /* Números de ancho fijo en toda la app: los datos no bailan al contar. */
   font-feature-settings: "tnum" 1;
-  /* Anton tiene un solo peso: que el navegador no le invente una negrita. */
-  font-synthesis: style;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
 
-/* Títulos y números grandes: Anton, en mayúsculas, como en la web. */
+/* Títulos y números grandes como en el kit: Montserrat extra negrita, en
+   cursiva y mayúsculas. */
 h1,
 h2,
 h3,
 .font-display {
-  font-family: var(--font-titulares), Impact, sans-serif;
-  font-weight: 400;
+  font-family: var(--font-montserrat), system-ui, sans-serif;
+  font-weight: 800;
+  font-style: italic;
   text-transform: uppercase;
 }
 
-/* Cortado a un renglón, le hace lugar a las tildes de las mayúsculas. */
-:is(h1, h2, h3, .font-display).truncate {
-  padding-top: 0.14em;
+/* La palabra que va sólo en contorno, como «GUERRERA» en la portada. El filtro
+   (`Contorno`, en Marca.tsx) dibuja el borde por fuera de las letras: con
+   text-stroke, Montserrat muestra las uniones internas de cada trazo. */
+.contorno {
+  filter: url(#contorno);
 }
 
 ::selection {
-  background: #c2748c;
+  background: #ea0975;
   color: #ffffff;
 }
 
@@ -223,33 +227,46 @@ textarea::placeholder {
 
 /* Etiqueta de sección: mayúsculas espaciadas, siempre en la letra de texto. */
 .label {
-  font-family: var(--font-texto), system-ui, sans-serif;
+  font-family: var(--font-montserrat), system-ui, sans-serif;
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
-/* El antetítulo de la web: la serif fina, con su punto adelante. */
+/* El antetítulo: con su punto adelante, como en la web. */
 .eyebrow {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  font-family: var(--font-acentos), Georgia, serif;
-  font-stretch: 115%;
-  font-size: 17px;
-  font-weight: 300;
+  font-size: 13px;
+  font-weight: 600;
   line-height: 1.2;
-  letter-spacing: -0.05em;
 }
 
 .eyebrow::before {
   content: "";
-  width: 0.42em;
-  height: 0.42em;
+  width: 0.5em;
+  height: 0.5em;
   flex-shrink: 0;
   border-radius: 50%;
   background: currentColor;
+}
+
+/* El botón del kit: píldora con borde, en mayúsculas. */
+.boton-kit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  height: 3rem;
+  padding-inline: 2rem;
+  border: 2px solid currentColor;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
 }
 
 /* Capa de navegación (nav, sheets, HUD): lo único de vidrio. */

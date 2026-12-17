@@ -72,7 +72,7 @@ export const vinculos = {
     copiarLiga: "Copiar link",
     copiada: "Copiado",
     whatsapp: "WhatsApp",
-    mensajeWhatsapp: (link: string) => `¡Hola! Sumate a mi grupo en KA Fitness y entrená conmigo: ${link}`,
+    mensajeWhatsapp: (link: string) => `¡Hola! Sumate a mi grupo en Guerreras Fit y entrená conmigo: ${link}`,
     alumnos: (n: number) => `${n} ${n === 1 ? "alumno" : "alumnos"}`,
     qrAlt: "QR con el link para unirse",
     solicitudesTitulo: "Quieren entrenar con vos",

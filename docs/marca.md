@@ -1,41 +1,61 @@
 # Marca
 
-Todo sale de <https://kafitness.com.ar> (la portada y `/links`), revisado el 16
-de diciembre de 2026.
-Es una sola para la web y la app. En la app, los datos viven en `src/lib/marca.ts` y los
-colores en `src/app/globals.css`; en la web, en `src/sitio/sitio.css`.
+Karin tiene **dos identidades**, una por producto:
+
+| | La web | La app |
+|---|---|---|
+| Nombre | Karin Schröder | **Guerreras Fit** |
+| De dónde sale | <https://kafitness.com.ar> (la portada y `/links`), revisado el 16 de diciembre de 2026 | El kit de la carpeta de Drive «APP FIT», del 17 de diciembre de 2026 ([plan](./app/plan-kit-guerreras.md)) |
+| Dónde vive | `apps/web/src/sitio/sitio.css` | `apps/entrenar/src/lib/marca.ts` y `src/app/globals.css` |
+
+Cambian los colores y la letra, pero comparten las formas: títulos grandes en
+mayúsculas, antetítulo con punto, botones de píldora, esquinas apenas
+redondeadas, superficies planas y un solo color de acento.
 
 ## 1. Nombre y voz
 
-- **KA Fitness** es la app: pestaña, pantalla de inicio, notificaciones y
-  archivos que se descargan. Sale del dominio y del mail de Karin; el sitio en sí
-  se firma "Karin Schröder". Se cambia en una sola línea (`MARCA.app`).
-- **Karin Schröder** es la firma, en la letra de los titulares, igual que en la
-  barra de la web (`Firma` en `src/components/Marca.tsx`).
-- **Voz**: de vos, cálida y concreta. Sin promesas exageradas ni jerga.
+- **Guerreras Fit** es la app: pestaña, pantalla de inicio, notificaciones y
+  archivos que se descargan. Se cambia en una sola línea (`MARCA.app`).
+- **Karin Schröder** es la firma, en la letra de los títulos (`Firma` en
+  `src/components/Marca.tsx`), y el nombre de la web.
+- **Voz**: de vos, cálida y concreta. Sin promesas exageradas ni jerga. En la
+  app le habla a «guerrera».
 
-Frases del sitio que usa la app:
+Frases que usa la app:
 
 | Frase | Dónde |
 |---|---|
-| El cambio que buscás es posible | Portada de login y del link de invitación, descripción al compartir |
-| Entrenamiento, nutrición y mentalidad en un mismo lugar. Hábitos que se sostienen, resultados que duran. | Portada de login |
+| Entrenemos juntas, guerrera | Portada de login y del link de invitación, imagen al compartir |
+| Empezá hoy | Botón de la portada |
 | Tu mejor versión se construye hábito a hábito | Recordatorio diario |
-| Coach Fitness · Personal Trainer | Portada y pie |
+| Coach Fitness · Personal Trainer | Pie |
+
+No se usan las cifras de las portadas del kit («+500 entrenamientos, +100
+recetas»): la app todavía no las tiene.
 
 ## 2. Letras y colores
 
-Las mismas en la web y en la app:
+| Para qué | Web | App |
+|---|---|---|
+| Títulos y números grandes | **Anton**, en mayúsculas | **Montserrat** extra negrita, cursiva y mayúsculas |
+| Acentos: etiquetas, entradas, precios | **Roboto Serif** ancha y fina | — |
+| Todo lo demás | **Instrument Sans** | **Montserrat** |
 
-| Para qué | Letra |
-|---|---|
-| Títulos y números grandes | **Anton**, en mayúsculas |
-| Acentos: etiquetas, antetítulos, entradas, precios | **Roboto Serif** ancha y fina |
-| Todo lo demás | **Instrument Sans** |
+### La app
 
-Los colores también. Las dos van sobre crema, con la letra en tinta y el rosa
-profundo como acento. En la web, el panel de contacto es el único bloque oscuro;
-en la app, el oscuro existe sólo si la persona lo elige en Perfil.
+| Color | Valor | Uso |
+|---|---|---|
+| Rosa del casco | `#EA0975` | Acento en formas: anillos, botones, lo activo |
+| Rosa para leer | `#D6066A` | El mismo, apenas más oscuro, cuando es texto sobre blanco |
+| Rosa claro | `#F568A7` | El del botón del kit; acento en el tema oscuro |
+| Negro | `#0B0B0B` | Texto, botón principal y fondo del tema oscuro |
+| Blanco | `#FFFFFF` | Fondo |
+| Grises | `#F2F2F3`, `#E4E4E7`, `#8E8E93` | Superficies y texto tenue |
+
+### La web
+
+La web va sobre crema, con la letra en tinta y el rosa profundo como acento; el
+panel de contacto es el único bloque oscuro.
 
 | Color | Valor | Uso en el sitio |
 |---|---|---|
@@ -48,27 +68,26 @@ en la app, el oscuro existe sólo si la persona lo elige en Perfil.
 | Dorado | `#B0894F` | Apoyo |
 | Dorado suave | `#D0B584` | Apoyo sobre oscuro |
 
-## 3. Foto
+## 3. Fotos
 
-`public/marca/karin.jpg` es un recorte (cabeza y hombros) de la foto de la
-portada del sitio; el original está en `docs/marca/karin-original.jpg`. Para
-rehacerlo:
+**La app** usa las fotos del kit, achicadas, en `apps/entrenar/public/marca/`
+(el detalle de cada archivo está en el [plan](./app/plan-kit-guerreras.md)). Los
+originales quedan en el Drive. Cada rutina lleva una: la de su programa si el
+nombre coincide (Start, Train, Moove, Fast, Booty, Extras) o una foto de Karin
+sin texto (`src/lib/portadas.ts`).
 
-```bash
-magick ../../docs/marca/karin-original.jpg -crop 558x745+0+45 +repage -quality 86 public/marca/karin.jpg
-```
-
-⚠️ **Es temporal.** El código del sitio aclara que se tomó del Instagram de Karin
-hasta que mande una foto profesional. Cuando llegue, se reemplaza el archivo con
-el mismo nombre y se sube `VERSION` en `public/sw.js`.
+**La web** usa `apps/web/public/karin.jpg`, la foto de la portada del sitio
+original (`docs/marca/karin-original.jpg`). ⚠️ Es temporal: se tomó del Instagram
+de Karin hasta que haya una profesional. Las del kit de la app sirven.
 
 ## 4. Íconos e imagen para compartir
 
-- El ícono es el monograma **KS** del favicon del sitio
-  (`docs/marca/monograma.svg`), en degradado rosa a dorado sobre tinta. Se
-  regeneran todos con `node scripts/marca/generar.mjs`.
-- `src/app/opengraph-image.jpg` es la misma imagen que usa el sitio al
-  compartirlo.
+- **App:** el ícono es el casco de Guerreras Fit sobre blanco
+  (`docs/marca/casco-1024.png`). Se regeneran todos con
+  `node scripts/marca/generar.mjs`. `src/app/opengraph-image.jpg` es una foto del
+  kit con «Entrenemos juntas, guerrera».
+- **Web:** el monograma **KS** (`docs/marca/monograma.svg`), en degradado rosa a
+  dorado sobre tinta.
 
 ## 5. Contacto
 

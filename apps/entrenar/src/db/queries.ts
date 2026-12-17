@@ -136,6 +136,8 @@ export async function getRoutineSummaries(userId: string): Promise<RoutineSummar
 export type WeeklyStats = {
   thisWeek: number;
   streakWeeks: number;
+  /** Días de esta semana con un entrenamiento terminado: 0 = domingo … 6 = sábado. */
+  days: number[];
 };
 
 /** Sessions this week and how many consecutive weeks (incl. this one) had ≥1 session. */
@@ -155,7 +157,9 @@ export async function getWeeklyStats(userId: string): Promise<WeeklyStats> {
 
   const weekKeys = new Set(rows.map((r) => weekKey(localDate(r.startedAt))));
   const now = localDate(new Date());
-  const thisWeek = rows.filter((r) => weekKey(localDate(r.startedAt)) === weekKey(now)).length;
+  const estaSemana = rows.map((r) => localDate(r.startedAt)).filter((d) => weekKey(d) === weekKey(now));
+  const thisWeek = estaSemana.length;
+  const days = [...new Set(estaSemana.map((d) => d.getUTCDay()))];
 
   let streakWeeks = 0;
   const cursor = new Date(now);
@@ -166,7 +170,7 @@ export async function getWeeklyStats(userId: string): Promise<WeeklyStats> {
     streakWeeks += 1;
     cursor.setDate(cursor.getDate() - 7);
   }
-  return { thisWeek, streakWeeks };
+  return { thisWeek, streakWeeks, days };
 }
 
 /* ── Anillos, tendencias y récords (docs/app/diseno.md) ───────── */

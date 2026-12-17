@@ -1,11 +1,11 @@
 import Link from "next/link";
-import { ChevronRight, Dumbbell } from "lucide-react";
+import { Dumbbell } from "lucide-react";
 import { getRoutineSummaries } from "@/db/queries";
 import { requireUserId } from "@/lib/session";
 import { daysAgo } from "@/lib/dates";
 import { getDict } from "@/i18n";
-import { Card, GroupedList, PageHeader } from "@/components/ui";
-import { ExerciseThumb } from "@/components/ExerciseThumb";
+import { Card, PageHeader } from "@/components/ui";
+import { PortadaRutina } from "@/components/PortadaRutina";
 import { NewRoutineSheet } from "./NewRoutineSheet";
 
 export const dynamic = "force-dynamic";
@@ -35,45 +35,36 @@ export default async function RutinasPage() {
           <p className="text-[15px] text-muted">{t.rutinas.lista.vacio}</p>
         </Card>
       ) : (
-        <GroupedList>
+        <div className="grid grid-cols-2 gap-x-3 gap-y-5">
           {myRoutines.map((routine) => {
             const days = routine.days
               .map((d) => t.rutinas.dias.corto(d))
               .filter(Boolean)
               .join(" · ");
             return (
-              <Link
-                key={routine.id}
-                href={`/rutinas/${routine.id}`}
-                className="flex items-center gap-3 p-3 transition active:bg-surface-2"
-              >
-                <div className="h-14 w-14 shrink-0 overflow-hidden rounded-xl">
-                  <ExerciseThumb
-                    src={routine.thumbUrl}
-                    alt={routine.name}
-                    className="h-full w-full"
-                  />
-                </div>
-                <div className="min-w-0 flex-1">
-                  <p className="truncate text-[17px] font-semibold">{routine.name}</p>
+              <Link key={routine.id} href={`/rutinas/${routine.id}`} className="flex flex-col gap-2 transition active:opacity-80">
+                <div className="relative">
+                  <PortadaRutina rutina={routine} className="aspect-[4/5] rounded-card" />
                   {routine.fromCoach && (
-                    <p className="text-[12px] font-semibold text-accent">{t.coach.deTuCoach}</p>
+                    <span className="absolute left-2 top-2 rounded-full bg-accent px-2.5 py-1 text-[11px] font-bold text-accent-foreground">
+                      {t.coach.deTuCoach}
+                    </span>
                   )}
-                  <p className="text-[13px] text-muted">
+                </div>
+                <div className="min-w-0">
+                  <p className="truncate text-[15px] font-bold">{routine.name}</p>
+                  <p className="text-[12px] text-muted">
                     {t.rutinas.lista.ejerciciosYSeries(routine.exerciseCount, routine.totalSets)}
                   </p>
-                  <p className="text-[13px] text-faint">
+                  <p className="text-[12px] text-faint">
                     {days ? `${days} · ` : ""}
-                    {t.rutinas.lista.ultimaVez(
-                      routine.lastDoneAt ? daysAgo(routine.lastDoneAt) : null,
-                    )}
+                    {t.rutinas.lista.ultimaVez(routine.lastDoneAt ? daysAgo(routine.lastDoneAt) : null)}
                   </p>
                 </div>
-                <ChevronRight className="h-5 w-5 shrink-0 text-faint" />
               </Link>
             );
           })}
-        </GroupedList>
+        </div>
       )}
     </div>
   );

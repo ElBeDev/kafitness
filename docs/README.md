@@ -22,6 +22,7 @@ Las rutas como `src/…` son dentro de `apps/entrenar`.
 
 | Documento | Qué tiene |
 |---|---|
+| **[app/plan-kit-guerreras.md](./app/plan-kit-guerreras.md)** | **En curso:** la app con el kit «Guerreras Fit» (logo, fotos, colores), fase por fase |
 | [app/producto.md](./app/producto.md) | Para quién es la app, qué hace cada pantalla y las decisiones de producto |
 | [app/diseno.md](./app/diseno.md) | Cómo se aplica la marca en la app: tokens, componentes y reglas |
 | [app/coach-y-grupo.md](./app/coach-y-grupo.md) | Karin y sus alumnos: alta, invitación, permisos, panel, comentarios, ranking y desafíos |

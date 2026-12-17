@@ -21,7 +21,7 @@ export default async function LoginPage({
       <p className="text-[15px] text-muted">{t.acceso.login.subtitulo}</p>
 
       <Card className="p-4">
-        <form action={loginAction} className="flex flex-col gap-3">
+        <form id="entrar" action={loginAction} className="flex scroll-mt-6 flex-col gap-3">
           {error && (
             <p className="rounded-xl bg-danger/10 px-4 py-3 text-[14px] font-semibold text-danger">
               {errores[error] ?? t.acceso.errorGenerico}

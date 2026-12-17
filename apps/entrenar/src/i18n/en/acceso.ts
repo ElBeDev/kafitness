@@ -4,8 +4,9 @@ import type { acceso as Es } from "../es/acceso";
 export const acceso: typeof Es = {
   portada: {
     rol: "Fitness Coach · Personal Trainer",
-    titulo: "The change you're looking for",
-    destacado: "is possible",
+    titulo: "Let's train together,",
+    destacado: "warrior",
+    empezar: "Start today",
     bajada: "Training, nutrition and mindset in one place. Habits that stick, results that last.",
     foto: "Karin Schröder, fitness coach and personal trainer",
     mensajeWhatsapp: "Hi Karin! I'd like to start training with you.",

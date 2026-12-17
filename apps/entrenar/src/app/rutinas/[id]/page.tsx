@@ -12,6 +12,7 @@ import { timeUnit } from "@/lib/measure";
 import { normalizeLoadUnit } from "@/lib/suggest";
 import { blobConfigured } from "@/lib/blob";
 import { getDict } from "@/i18n";
+import { PortadaRutina } from "@/components/PortadaRutina";
 import { Card, GroupedList, PageHeader, PrimaryButton, SectionTitle } from "@/components/ui";
 import { ExerciseThumb } from "@/components/ExerciseThumb";
 import { ExerciseInfoSheet } from "@/components/ExerciseInfoSheet";
@@ -95,6 +96,8 @@ export default async function RutinaDetailPage({
         title={routine.name}
         backHref={isOwner ? "/rutinas" : `/coach/usuarios/${routine.userId}`}
       />
+
+      <PortadaRutina rutina={routine} banda sinNombre className="-mt-2 aspect-[16/9] rounded-card" />
 
       {!isOwner && (
         <p className="flex items-center gap-2 rounded-xl bg-accent/12 px-4 py-3 text-[14px] font-semibold text-accent">

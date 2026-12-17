@@ -9,10 +9,10 @@ export default function manifest(): MetadataRoute.Manifest {
     lang: "es-AR",
     start_url: "/",
     display: "standalone",
-    // El manifest no admite variantes claro/oscuro: va el crema del sitio, que
+    // El manifest no admite variantes claro/oscuro: va el blanco del kit, que
     // es el modo claro y la primera impresión de la marca.
-    background_color: "#f6f1e9",
-    theme_color: "#f6f1e9",
+    background_color: "#ffffff",
+    theme_color: "#ffffff",
     icons: [
       { src: "/icon-192.png", sizes: "192x192", type: "image/png" },
       { src: "/icon-512.png", sizes: "512x512", type: "image/png" },

@@ -4,7 +4,7 @@
  */
 export const MARCA = {
   /** Nombre de la app: pestaña, pantalla de inicio y notificaciones. No se traduce. */
-  app: "KA Fitness",
+  app: "Guerreras Fit",
   coach: "Karin Schröder",
   whatsapp: "5491160531533",
   instagram: "https://instagram.com/_karinschroder",
