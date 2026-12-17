@@ -46,6 +46,12 @@ export const rutinas = {
     sinRutinas: "Armá tu primera rutina",
     cuantasRutinas: (n: number): string => `${n} ${n === 1 ? "rutina" : "rutinas"}`,
     vacio: "Tocá el + de arriba para crear tu primera rutina.",
+    programas: "Programas",
+    programasCoach: "Tocá uno y queda creada la rutina con su portada. Después le sumás los ejercicios y se la copiás a quien quieras.",
+    programasAlumna: "Elegí el tuyo y pedíselo a Karin: te lo arma a tu medida y aparece acá.",
+    armarPrograma: (programa: string): string => `Armar ${programa}`,
+    pedirPrograma: (programa: string): string => `Pedir ${programa}`,
+    mensajePrograma: (programa: string): string => `Hola Karin! Quiero el programa ${programa}.`,
     ejerciciosYSeries: (ejercicios: number, series: number): string =>
       `${ejercicios} ${ejercicios === 1 ? "ejercicio" : "ejercicios"} · ${series} ${
         series === 1 ? "serie" : "series"

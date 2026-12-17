@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { eq } from "drizzle-orm";
-import { Play, Plus, Dumbbell, ChevronRight, Flame, Timer, Check } from "lucide-react";
+import { Play, ChevronRight, Flame, Timer, Check } from "lucide-react";
 import { db } from "@/db";
 import { users } from "@/db/schema";
 import {
@@ -189,18 +189,18 @@ export default async function HomePage() {
       {myRoutines.length === 0 ? (
         <section className="flex flex-col gap-3">
           <SectionTitle>{t.tusRutinas}</SectionTitle>
-          <Card className="flex flex-col items-center gap-3 p-8 text-center">
-            <div className="flex h-14 w-14 items-center justify-center rounded-full bg-surface-2 text-muted">
-              <Dumbbell className="h-6 w-6" />
+          <Card className="overflow-hidden">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/marca/fotos/patada.webp" alt="" className="aspect-[16/9] w-full object-cover object-[center_35%]" />
+            <div className="flex flex-col items-start gap-3 p-4">
+              <p className="text-[15px] text-muted">{t.sinRutinas}</p>
+              <Link
+                href="/rutinas"
+                className="inline-flex h-11 items-center rounded-full bg-accent px-5 text-[15px] font-bold uppercase text-accent-foreground"
+              >
+                {t.verProgramas}
+              </Link>
             </div>
-            <p className="text-[15px] text-muted">{t.sinRutinas}</p>
-            <Link
-              href="/rutinas"
-              className="inline-flex h-11 items-center gap-1.5 rounded-full bg-accent px-5 text-[15px] font-semibold text-accent-foreground"
-            >
-              <Plus className="h-4 w-4" />
-              {t.crearRutina}
-            </Link>
           </Card>
         </section>
       ) : (

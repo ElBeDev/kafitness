@@ -46,6 +46,12 @@ export const rutinas: typeof Es = {
     sinRutinas: "Build your first routine",
     cuantasRutinas: (n: number): string => `${n} ${n === 1 ? "routine" : "routines"}`,
     vacio: "Tap + up top to create your first routine.",
+    programas: "Programs",
+    programasCoach: "Tap one to create the routine with its cover. Then add the exercises and copy it to whoever you want.",
+    programasAlumna: "Pick yours and ask Karin for it: she builds it for you and it shows up here.",
+    armarPrograma: (programa: string): string => `Set up ${programa}`,
+    pedirPrograma: (programa: string): string => `Ask for ${programa}`,
+    mensajePrograma: (programa: string): string => `Hi Karin! I'd like the ${programa} programme.`,
     ejerciciosYSeries: (ejercicios: number, series: number): string =>
       `${ejercicios} ${ejercicios === 1 ? "exercise" : "exercises"} · ${series} ${
         series === 1 ? "set" : "sets"

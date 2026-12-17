@@ -51,6 +51,9 @@ el de texto es apenas más oscuro que el de las formas.
   login, las flechas y el botón «Empezá hoy».
 - **Cada rutina lleva foto** (`PortadaRutina`, `MiniaturaRutina`). La regla está
   en `src/lib/portadas.ts`; no se guarda nada en la base.
+- **Rutinas nunca queda vacía:** debajo van los programas del kit con su portada
+  (`src/app/rutinas/Programas.tsx`). El coach toca uno y queda creada la rutina;
+  una alumna sin rutinas se lo pide a Karin por WhatsApp.
 - Sobre `bg-sets`, `bg-load` y `bg-warning` el texto va en `text-background`, que
   da contraste en los dos temas. Sobre rojo, `bg-danger-solid` con blanco.
 - Rojo es sólo para errores, borrar y quien lleva mucho sin entrenar. El rosa es

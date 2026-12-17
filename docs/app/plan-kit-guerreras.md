@@ -121,6 +121,21 @@ Ideas tomadas de la referencia, con lo que la app ya tiene.
 - [x] Capturas de cada pantalla, claro y oscuro.
 - [x] Publicar, con el visto bueno. En línea desde el 17 de diciembre de 2026 (commit `0001293`).
 
+### Fase 8 — Que no se vea vacía ✅
+Una cuenta sin rutinas no mostraba ninguna foto: las portadas sólo salían con las
+rutinas. Lo notó el primer uso real, con la cuenta de Karin recién creada.
+- [x] En Rutinas, los programas del kit a la vista (Start, Train, Moove, Fast,
+      Booty y Extras, con Home y Gym) aunque no haya ninguna rutina.
+- [x] Para el coach, tocar un programa crea la rutina con ese nombre y su portada.
+      Los que ya creó no se repiten.
+- [x] Para una alumna sin rutinas, tocar un programa se lo pide a Karin por WhatsApp.
+- [x] En Inicio, sin rutinas, una foto y el acceso a los programas en vez del
+      recuadro vacío.
+- [x] Prueba en 31 de 31 y capturas de las dos vistas (coach y alumna).
+
+Los programas son los diez del nivel 1 (`PROGRAMAS`, en `src/lib/portadas.ts`). El
+nivel 2 se arma creando la rutina con el mismo nombre y un «2» al final.
+
 ## 4. Lo que muestra la referencia y la app no tiene
 
 No entra en este plan. Queda anotado para decidir después, una cosa por vez.

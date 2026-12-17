@@ -34,6 +34,7 @@ export const hoy = {
   tusRutinas: "Tus rutinas",
   sinRutinas: "Todavía no tenés rutinas. Karin te arma la tuya, o creá la primera vos.",
   crearRutina: "Crear rutina",
+  verProgramas: "Ver programas",
   hoyToca: (dia: string) => `Hoy toca · ${dia}`,
   otrasRutinas: "Otras rutinas",
   verTodas: "Ver todas",

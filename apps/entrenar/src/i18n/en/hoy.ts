@@ -36,6 +36,7 @@ export const hoy: typeof Es = {
   tusRutinas: "Your routines",
   sinRutinas: "You don't have any routines yet. Create your first one to get started.",
   crearRutina: "New routine",
+  verProgramas: "See programmes",
   hoyToca: (dia: string) => `Today · ${dia}`,
   otrasRutinas: "Other routines",
   verTodas: "See all",

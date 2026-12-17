@@ -13,17 +13,30 @@ const SIN_TEXTO = [
   "start-2", "train-4", "fast-2", "patada", "train-2", "fast-4", "moove-2", "start-4",
 ];
 
+/**
+ * Los programas del kit, con el nombre que hay que ponerle a la rutina para que
+ * lleve su portada. Son los del nivel 1; el nivel 2 se arma agregando «2».
+ */
+export const PROGRAMAS = [
+  "Start Home", "Start Gym", "Train Home", "Train Gym", "Moove",
+  "Fast Home", "Fast Gym", "Booty Home", "Booty Gym", "Extras",
+] as const;
+
+/** Compara nombres sin mayúsculas, tildes ni espacios de más. */
+export const mismoNombre = (a: string, b: string) => limpiar(a).trim() === limpiar(b).trim();
+
 export type PortadaRutina = {
   src: string;
   /** La foto ya dice el nombre del programa: no hace falta escribirlo encima. */
   conNombre: boolean;
 };
 
-const limpiar = (texto: string) =>
-  texto
+function limpiar(texto: string) {
+  return texto
     .toLowerCase()
     .normalize("NFD")
-    .replace(/[̀-ͯ]/g, "");
+    .replace(/[\u0300-\u036f]/g, "");
+}
 
 function numeroDe(id: string): number {
   let n = 0;

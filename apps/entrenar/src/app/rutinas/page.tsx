@@ -1,12 +1,14 @@
 import Link from "next/link";
-import { Dumbbell } from "lucide-react";
 import { getRoutineSummaries } from "@/db/queries";
 import { requireUserId } from "@/lib/session";
 import { daysAgo } from "@/lib/dates";
 import { getDict } from "@/i18n";
-import { Card, PageHeader } from "@/components/ui";
+import { PageHeader } from "@/components/ui";
+import { esCoach } from "@/server/acceso";
+import { PROGRAMAS, mismoNombre } from "@/lib/portadas";
 import { PortadaRutina } from "@/components/PortadaRutina";
 import { NewRoutineSheet } from "./NewRoutineSheet";
+import { Programas } from "./Programas";
 
 export const dynamic = "force-dynamic";
 
@@ -14,6 +16,11 @@ export default async function RutinasPage() {
   const userId = await requireUserId();
   const myRoutines = await getRoutineSummaries(userId);
   const t = await getDict();
+  // Los programas del kit: el coach ve los que le falta armar; una alumna, todos
+  // mientras no tenga ninguna rutina (docs/app/plan-kit-guerreras.md, fase 8).
+  const coach = await esCoach(userId);
+  const faltan = PROGRAMAS.filter((p) => !myRoutines.some((r) => mismoNombre(r.name, p)));
+  const programas = coach ? faltan : myRoutines.length === 0 ? [...PROGRAMAS] : [];
 
   return (
     <div className="flex flex-col gap-6">
@@ -27,14 +34,7 @@ export default async function RutinasPage() {
         right={<NewRoutineSheet />}
       />
 
-      {myRoutines.length === 0 ? (
-        <Card className="flex flex-col items-center gap-3 p-8 text-center">
-          <div className="flex h-14 w-14 items-center justify-center rounded-full bg-surface-2 text-muted">
-            <Dumbbell className="h-6 w-6" />
-          </div>
-          <p className="text-[15px] text-muted">{t.rutinas.lista.vacio}</p>
-        </Card>
-      ) : (
+      {myRoutines.length > 0 && (
         <div className="grid grid-cols-2 gap-x-3 gap-y-5">
           {myRoutines.map((routine) => {
             const days = routine.days
@@ -66,6 +66,8 @@ export default async function RutinasPage() {
           })}
         </div>
       )}
+
+      {programas.length > 0 && <Programas nombres={programas} coach={coach} t={t} />}
     </div>
   );
 }
