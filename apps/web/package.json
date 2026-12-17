@@ -18,10 +18,12 @@
     "admin:alta": "payload run scripts/admin-alta.ts",
     "local": "zsh scripts/local.sh",
     "seed": "payload run scripts/seed.ts",
+    "fotos:kit": "payload run scripts/fotos-kit.ts",
     "smoke": "payload run tests/smoke.ts"
   },
   "dependencies": {
     "@payloadcms/db-postgres": "3.97.0",
+    "@payloadcms/live-preview-react": "3.97.0",
     "@payloadcms/next": "3.97.0",
     "@payloadcms/plugin-ecommerce": "3.97.0",
     "@payloadcms/plugin-form-builder": "3.97.0",
@@ -37,6 +39,7 @@
     "class-variance-authority": "^0.7.0",
     "clsx": "^2.1.0",
     "cross-env": "^7.0.3",
+    "graphql": "^16.8.2",
     "lucide-react": "0.563.0",
     "next": "16.4.6",
     "payload": "3.97.0",
@@ -44,8 +47,7 @@
     "react-dom": "19.2.9",
     "react-hook-form": "7.71.1",
     "sharp": "^0.35.4",
-    "tailwind-merge": "^3.4.0",
-    "graphql": "^16.8.2"
+    "tailwind-merge": "^3.4.0"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3.2.0",

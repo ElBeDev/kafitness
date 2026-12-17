@@ -5,9 +5,9 @@
   color-scheme: light;
   --tinta: #201C18; --crema: #F6F1E9; --rosa: #EDA9BE; --rosa-hondo: #9E4F6B; --rosa-lavado: #F0DCE0;
   --suave: rgba(32, 28, 24, 0.7); --raya: rgba(32, 28, 24, 0.16);
-  --display: var(--font-titulares), Impact, sans-serif;
+  --display: var(--font-anton), Impact, sans-serif;
   --serif: var(--font-acentos), Georgia, serif;
-  --sans: var(--font-texto), system-ui, sans-serif;
+  --sans: var(--font-instrument), system-ui, sans-serif;
   --sale: cubic-bezier(0.215, 0.61, 0.355, 1);
 }
 html { background: #EFE4D4; }
@@ -34,7 +34,7 @@ a { color: inherit; text-decoration: none; }
 .avatar img { width: 100%; height: 100%; object-fit: cover; }
 
 /* El nombre entra letra por letra, como los titulares del sitio */
-h1 { font-family: var(--display); font-weight: 400; font-size: min(4.75rem, (100vw - 2.5rem) / 5.8); line-height: 1.13; letter-spacing: -0.032em; word-spacing: -0.04em; text-transform: uppercase; white-space: nowrap; }
+h1 { font-family: var(--display); font-weight: var(--titulo-peso, 400); font-size: calc(min(4.75rem, (100vw - 2.5rem) / 5.8) * var(--titulo-escala, 1)); line-height: 1.13; letter-spacing: var(--titulo-espacio, -0.032em); word-spacing: -0.04em; text-transform: var(--titulo-caja, uppercase); white-space: nowrap; }
 .titular__linea { display: block; }
 h1 .palabra { display: inline-block; clip-path: inset(-0.14em -0.1em 0 -0.1em); }
 h1 .palabra > span { display: inline-block; animation: letra 0.75s var(--sale) both; animation-delay: calc(var(--entrada) + var(--i) / var(--n) * 0.3s); }

@@ -14,6 +14,7 @@ acá arriba sólo lo que es de las dos.
 
 | Documento | Qué tiene |
 |---|---|
+| **[web/plan-panel-diseno.md](./web/plan-panel-diseno.md)** | **En curso:** manejar la web desde el panel, con vista previa, tipografía y fotos |
 | [web/web.md](./web/web.md) | La página de inicio, el sitio y la tienda: el panel, el diseño, cómo funciona una compra y cómo se desarrolla |
 
 ## La app (`apps/entrenar`)

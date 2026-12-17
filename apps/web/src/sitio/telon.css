@@ -11,7 +11,7 @@
 }
 @keyframes telon { to { transform: translateY(-101%); visibility: hidden; } }
 
-.telon__nombre { font-family: var(--display); font-weight: 400; font-size: min(15.6vw, 300px); line-height: 1.13; letter-spacing: -0.032em; word-spacing: -0.04em; text-transform: uppercase; white-space: nowrap; }
+.telon__nombre { font-family: var(--display); font-weight: var(--titulo-peso, 400); font-size: calc(min(15.6vw, 300px) * var(--titulo-escala, 1)); line-height: 1.13; letter-spacing: var(--titulo-espacio, -0.032em); word-spacing: -0.04em; text-transform: var(--titulo-caja, uppercase); white-space: nowrap; }
 .telon .palabra { display: inline-block; clip-path: inset(-0.16em -0.1em 0 -0.1em); }
 .telon .palabra > span { display: inline-block; animation: telon-letra 0.6s var(--sale) both; animation-delay: calc(0.08s + var(--i) * 24ms); }
 @keyframes telon-letra { from { transform: translateY(125%); } }
@@ -25,9 +25,13 @@
 /* En el celular, una palabra por renglón para que entre bien grande */
 @media (max-width: 699px) {
   .telon { place-items: center start; padding-inline: var(--margen, 1.25rem); }
-  .telon__nombre { font-size: 25.5vw; line-height: 1.04; }
+  .telon__nombre { font-size: calc(25.5vw * var(--titulo-escala, 1)); line-height: 1.04; }
   /* Aire entre nombre y apellido: la diéresis de la Ö no toca la N de arriba. */
   .telon .palabra { display: block; }
   .telon .palabra + .palabra { margin-top: 0.2em; }
 }
 @media (prefers-reduced-motion: reduce) { .telon { display: none; } }
+
+/* Aviso de que se está viendo el borrador y no lo publicado (VistaPrevia.tsx). */
+.aviso-borrador { position: fixed; left: 50%; bottom: 1rem; z-index: 400; transform: translateX(-50%); padding: 0.7rem 1.2rem; border-radius: 999px; background: var(--tinta); color: var(--crema); font-family: var(--sans); font-size: 0.9rem; white-space: nowrap; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25); }
+.aviso-borrador b { margin-left: 0.4rem; text-decoration: underline; }

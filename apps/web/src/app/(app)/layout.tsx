@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { draftMode } from 'next/headers'
 import React from 'react'
 
 import { Proveedores } from '@/providers'
@@ -6,7 +7,9 @@ import { Barra } from '@/sitio/Barra'
 import { Interacciones } from '@/sitio/Interacciones'
 import { Pie } from '@/sitio/Pie'
 import { TelonUnaVez } from '@/sitio/Telon'
-import { SITIO_PUBLICO, getAjustes, linkWhatsapp } from '@/sitio/datos'
+import { SITIO_PUBLICO, getAjustes, getDiseno, linkWhatsapp } from '@/sitio/datos'
+import { estiloDe } from '@/sitio/estilo'
+import { VistaPrevia } from '@/sitio/VistaPrevia'
 import { fuentes } from '@/sitio/fuentes'
 import { getServerSideURL } from '@/utilities/getURL'
 import './globals.css'
@@ -30,9 +33,9 @@ export const metadata: Metadata = {
 }
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const ajustes = await getAjustes()
+  const [ajustes, diseno, { isEnabled: borrador }] = await Promise.all([getAjustes(), getDiseno(), draftMode()])
   return (
-    <html lang="es-AR" className={fuentes} data-scroll-behavior="smooth" suppressHydrationWarning>
+    <html lang="es-AR" className={fuentes} style={estiloDe(diseno)} data-scroll-behavior="smooth" suppressHydrationWarning>
       <head><TelonUnaVez /></head>
       <body>
         <Proveedores>
@@ -47,6 +50,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           <main>{children}</main>
           <Pie ajustes={ajustes} />
           <Interacciones />
+          {borrador && <VistaPrevia />}
         </Proveedores>
       </body>
     </html>

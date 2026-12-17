@@ -17,8 +17,10 @@ export const Inicio: React.FC<{ payload: Payload }> = async ({ payload }) => {
       texto: 'Ver quién compró y marcar lo pagado y lo entregado.',
     },
     { href: '/admin/collections/products/create', titulo: 'Agregar un producto', texto: 'Un plan, una asesoría o algo con envío.' },
-    { href: '/admin/globals/portada', titulo: 'Editar la portada', texto: 'Textos, foto y testimonios.' },
-    { href: '/admin/globals/links', titulo: 'Links de Instagram', texto: 'La página que está en tu bio.' },
+    { href: '/admin/globals/links', titulo: 'Página de inicio', texto: 'Lo primero que se ve: foto, frase y botones.' },
+    { href: '/admin/globals/portada', titulo: 'Mi sitio web', texto: 'Textos, foto de portada y testimonios.' },
+    { href: '/admin/globals/diseno', titulo: 'Diseño', texto: 'La letra, los tamaños y el color, viendo cómo queda.' },
+    { href: '/admin/collections/media', titulo: 'Fotos', texto: 'La biblioteca: subir, elegir y encuadrar.' },
     { href: '/', titulo: 'Ver el sitio', texto: 'Como lo ve la gente.' },
   ]
 

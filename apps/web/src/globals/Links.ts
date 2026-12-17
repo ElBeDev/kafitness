@@ -1,7 +1,9 @@
 import type { GlobalConfig } from 'payload'
 
 import { adminOnly } from '@/access/adminOnly'
-import { revalidarSitio } from './revalidar'
+import { conVistaPrevia } from './borrador'
+
+const { livePreview, ...borrador } = conVistaPrevia('/')
 
 /** La página de inicio: la foto, la frase y los botones. Es la de la bio de Instagram. */
 export const Links: GlobalConfig = {
@@ -10,9 +12,10 @@ export const Links: GlobalConfig = {
   access: { read: () => true, update: adminOnly },
   admin: {
     group: 'Sitio',
+    livePreview,
     description: 'Lo primero que se ve al entrar, y lo que va en la bio de Instagram: la foto, la frase y los botones.',
   },
-  hooks: { afterChange: [({ req }) => revalidarSitio(req)] },
+  ...borrador,
   fields: [
     { name: 'frase', type: 'text', label: 'Frase', defaultValue: 'El cambio que buscás es posible.', required: true },
     {

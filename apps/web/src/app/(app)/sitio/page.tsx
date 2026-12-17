@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import React from 'react'
 
-import { srcDe } from '@/lib/imagen'
+import { focoDe, srcDe } from '@/lib/imagen'
 import { Escribile } from '@/sitio/Escribile'
 import { Flecha, FlechaLarga, Icono } from '@/sitio/Iconos'
 import { Testimonios } from '@/sitio/Testimonios'
@@ -31,7 +31,8 @@ export default async function Sitio() {
             alt="Karin Schröder, Coach Fitness y Personal Trainer"
             fill
             priority
-            sizes="(max-width: 899px) 100vw, 52vw"
+            sizes="(max-width: 899px) 100vw, 54vw"
+            style={focoDe(inicio.foto)}
           />
         </div>
         <div className="hero__cuerpo">

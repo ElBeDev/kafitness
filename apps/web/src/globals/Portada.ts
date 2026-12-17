@@ -1,7 +1,7 @@
 import type { Field, GlobalConfig } from 'payload'
 
 import { adminOnly } from '@/access/adminOnly'
-import { revalidarSitio } from './revalidar'
+import { conVistaPrevia } from './borrador'
 
 const DESTACAR = 'Lo que pongas entre *asteriscos* sale destacado en color.'
 
@@ -22,6 +22,8 @@ const parrafo = (name: string, label: string, defaultValue: string, description?
   ...(description ? { admin: { description } } : {}),
 })
 
+const { livePreview, ...borrador } = conVistaPrevia('/sitio')
+
 /**
  * «Mi sitio web» (/sitio), a donde lleva el botón de la página de inicio.
  * La portada del sitio de Karin, sección por sección. Los valores por omisión
@@ -32,8 +34,8 @@ export const Portada: GlobalConfig = {
   slug: 'portada',
   label: 'Portada',
   access: { read: () => true, update: adminOnly },
-  admin: { group: 'Sitio', description: 'Los textos y la foto de «Mi sitio web» (/sitio).' },
-  hooks: { afterChange: [({ req }) => revalidarSitio(req)] },
+  admin: { group: 'Sitio', description: 'Los textos y la foto de «Mi sitio web» (/sitio).', livePreview },
+  ...borrador,
   fields: [
     {
       type: 'tabs',
@@ -62,7 +64,10 @@ export const Portada: GlobalConfig = {
               type: 'upload',
               relationTo: 'media',
               label: 'Foto',
-              admin: { description: 'Vertical. Si no hay ninguna, se usa la del sitio original.' },
+              admin: {
+                description:
+                  'Elegí una de la biblioteca o subí otra. Para que no se corte lo importante, abrí la foto, tocá «Editar imagen» y marcá el punto de foco.',
+              },
             },
             texto('boton', 'Botón principal', 'Empezá hoy'),
             texto('botonMensaje', 'Mensaje de WhatsApp del botón', 'Hola Karin! Quiero empezar a entrenar con vos.'),

@@ -6,7 +6,7 @@ import { Icono, type NombreIcono } from '@/sitio/Iconos'
 import { Telon } from '@/sitio/Telon'
 import { Titular } from '@/sitio/Titular'
 import { SITIO_PUBLICO, getAjustes, getLinks, linkWhatsapp } from '@/sitio/datos'
-import { srcDe } from '@/lib/imagen'
+import { focoDe, srcDe } from '@/lib/imagen'
 import { getServerSideURL } from '@/utilities/getURL'
 
 export const metadata: Metadata = {
@@ -36,7 +36,7 @@ export default async function Inicio() {
       <Telon />
       <main className="card">
         <div className="avatar">
-          <Image src={srcDe(links.foto, 'mediana') ?? '/karin-avatar.jpg'} alt="" width={240} height={240} priority />
+          <Image src={srcDe(links.foto, 'mediana') ?? '/karin-avatar.jpg'} alt="" width={240} height={240} priority style={focoDe(links.foto)} />
         </div>
         <Titular como="h1" lineas="Karin Schröder" />
         <p className="role">Coach Fitness · Personal Trainer</p>

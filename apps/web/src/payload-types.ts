@@ -124,13 +124,15 @@ export interface Config {
   };
   fallbackLocale: null;
   globals: {
-    portada: Portada;
     links: Link;
+    portada: Portada;
+    diseno: Diseno;
     ajustes: Ajuste;
   };
   globalsSelect: {
-    portada: PortadaSelect<false> | PortadaSelect<true>;
     links: LinksSelect<false> | LinksSelect<true>;
+    portada: PortadaSelect<false> | PortadaSelect<true>;
+    diseno: DisenoSelect<false> | DisenoSelect<true>;
     ajustes: AjustesSelect<false> | AjustesSelect<true>;
   };
   locale: null;
@@ -1589,6 +1591,36 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
   createdAt?: T;
 }
 /**
+ * Lo primero que se ve al entrar, y lo que va en la bio de Instagram: la foto, la frase y los botones.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "links".
+ */
+export interface Link {
+  id: number;
+  frase: string;
+  /**
+   * Cuadrada. Si no hay ninguna, se usa la del sitio original.
+   */
+  foto?: (number | null) | Media;
+  items?:
+    | {
+        titulo: string;
+        detalle?: string | null;
+        /**
+         * Un link completo, una página del sitio (/sitio, /tienda) o la palabra whatsapp.
+         */
+        url: string;
+        icono?: ('whatsapp' | 'casa' | 'pesa' | 'bolsa') | null;
+        destacado?: boolean | null;
+        id?: string | null;
+      }[]
+    | null;
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
  * Los textos y la foto de «Mi sitio web» (/sitio).
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1604,7 +1636,7 @@ export interface Portada {
     bajada: string;
     etiqueta: string;
     /**
-     * Vertical. Si no hay ninguna, se usa la del sitio original.
+     * Elegí una de la biblioteca o subí otra. Para que no se corte lo importante, abrí la foto, tocá «Editar imagen» y marcá el punto de foco.
      */
     foto?: (number | null) | Media;
     boton: string;
@@ -1673,35 +1705,36 @@ export interface Portada {
     boton: string;
     mensaje: string;
   };
+  _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
 /**
- * Lo primero que se ve al entrar, y lo que va en la bio de Instagram: la foto, la frase y los botones.
+ * La letra, los tamaños y el color de todo el sitio. Probá tranquila: a la derecha ves cómo queda, y nada cambia para la gente hasta que toques «Publicar».
  *
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "links".
+ * via the `definition` "diseno".
  */
-export interface Link {
+export interface Diseno {
   id: number;
-  frase: string;
   /**
-   * Cuadrada. Si no hay ninguna, se usa la del sitio original.
+   * Para algo más delicado probá Bebas Neue, Oswald con grosor fino o Cormorant.
    */
-  foto?: (number | null) | Media;
-  items?:
-    | {
-        titulo: string;
-        detalle?: string | null;
-        /**
-         * Un link completo, una página del sitio (/sitio, /tienda) o la palabra whatsapp.
-         */
-        url: string;
-        icono?: ('whatsapp' | 'casa' | 'pesa' | 'bolsa') | null;
-        destacado?: boolean | null;
-        id?: string | null;
-      }[]
-    | null;
+  letraTitulos: 'anton' | 'bebas' | 'oswald' | 'montserrat' | 'playfair' | 'cormorant';
+  /**
+   * Anton y Bebas Neue tienen un solo grosor: ahí no cambia nada.
+   */
+  grosorTitulos: '300' | '400' | '500' | '600' | '700' | '800';
+  tamanoTitulos: '70' | '85' | '100' | '112';
+  espacioTitulos: '-0.032em' | '0em' | '0.04em';
+  mayusculas?: boolean | null;
+  letraTexto: 'instrument' | 'montserrat' | 'hanken' | 'dm';
+  tamanoTexto: '94' | '100' | '109' | '118';
+  /**
+   * El de los puntos, los números y las frases destacadas.
+   */
+  acento: '#9E4F6B' | '#B4587A' | '#80602F' | '#201C18';
+  _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -1728,8 +1761,31 @@ export interface Ajuste {
         id?: string | null;
       }[]
     | null;
+  _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
   createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "links_select".
+ */
+export interface LinksSelect<T extends boolean = true> {
+  frase?: T;
+  foto?: T;
+  items?:
+    | T
+    | {
+        titulo?: T;
+        detalle?: T;
+        url?: T;
+        icono?: T;
+        destacado?: T;
+        id?: T;
+      };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1817,27 +1873,25 @@ export interface PortadaSelect<T extends boolean = true> {
         boton?: T;
         mensaje?: T;
       };
+  _status?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "links_select".
+ * via the `definition` "diseno_select".
  */
-export interface LinksSelect<T extends boolean = true> {
-  frase?: T;
-  foto?: T;
-  items?:
-    | T
-    | {
-        titulo?: T;
-        detalle?: T;
-        url?: T;
-        icono?: T;
-        destacado?: T;
-        id?: T;
-      };
+export interface DisenoSelect<T extends boolean = true> {
+  letraTitulos?: T;
+  grosorTitulos?: T;
+  tamanoTitulos?: T;
+  espacioTitulos?: T;
+  mayusculas?: T;
+  letraTexto?: T;
+  tamanoTexto?: T;
+  acento?: T;
+  _status?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
@@ -1859,6 +1913,7 @@ export interface AjustesSelect<T extends boolean = true> {
         url?: T;
         id?: T;
       };
+  _status?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

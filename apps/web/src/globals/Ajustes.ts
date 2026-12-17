@@ -1,15 +1,17 @@
 import type { GlobalConfig } from 'payload'
 
 import { adminOnly } from '@/access/adminOnly'
-import { revalidarSitio } from './revalidar'
+import { conVistaPrevia } from './borrador'
+
+const { livePreview, ...borrador } = conVistaPrevia('/sitio')
 
 /** Contacto, redes y menú: lo que se repite en todo el sitio. */
 export const Ajustes: GlobalConfig = {
   slug: 'ajustes',
   label: 'Contacto y menú',
   access: { read: () => true, update: adminOnly },
-  admin: { group: 'Sitio', description: 'Se usa en todo el sitio: botones de WhatsApp, pie de página y menú.' },
-  hooks: { afterChange: [({ req }) => revalidarSitio(req)] },
+  admin: { group: 'Sitio', description: 'Se usa en todo el sitio: botones de WhatsApp, pie de página y menú.', livePreview },
+  ...borrador,
   fields: [
     {
       name: 'whatsapp',

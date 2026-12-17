@@ -18,7 +18,7 @@
   --breakpoint-md: 48rem;
   --breakpoint-lg: 64rem;
   --breakpoint-xl: 80rem;
-  --font-sans: var(--font-texto);
+  --font-sans: var(--sans);
 }
 
 /* Los nombres que usan los bloques de la plantilla, con la paleta del sitio. */

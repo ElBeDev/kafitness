@@ -8,6 +8,8 @@ import { NextRequest } from 'next/server'
 
 import configPromise from '@payload-config'
 
+import { secretoDeVistaPrevia } from '@/utilities/vistaPrevia'
+
 export type PreviewSearchParams = {
   path: string
   previewSecret: string
@@ -21,7 +23,7 @@ export async function GET(req: NextRequest): Promise<Response> {
   const path = searchParams.get('path')
   const previewSecret = searchParams.get('previewSecret')
 
-  if (previewSecret !== process.env.PREVIEW_SECRET) {
+  if (previewSecret !== secretoDeVistaPrevia()) {
     return new Response('You are not allowed to preview this page', { status: 403 })
   }
 

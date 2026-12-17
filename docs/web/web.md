@@ -40,11 +40,38 @@ Payload deja que el primero que llega se haga administrador. Está cerrado en
 | Tienda → Categorías | Los filtros de la tienda |
 | Sitio → Página de inicio | Lo primero que se ve al entrar (`/`): foto, frase y botones. Es la de la bio de Instagram |
 | Sitio → Portada | Textos, foto y testimonios de «Mi sitio web» (`/sitio`) |
+| Sitio → Diseño | La letra, los tamaños y el color de acento de todo el sitio |
+| Sitio → Imágenes | La biblioteca de fotos. Ahí se marca el punto de foco de cada una |
 | Sitio → Contacto y menú | WhatsApp, mail, redes y menú |
 | Sitio → Páginas | Páginas nuevas, con bloques |
 | Sitio → Formularios y Respuestas | Formularios para poner en una página |
 
-Lo que se guarda se ve al momento en el sitio.
+### Borrador, vista previa y publicar
+
+Página de inicio, Portada, Diseño y Contacto y menú se editan con **vista previa**:
+el botón del ojo abre el sitio al lado del formulario, en tamaño de celular,
+tablet o computadora. Lo que se escribe se guarda solo como **borrador** y la
+vista previa lo muestra al instante; el sitio de verdad cambia recién al tocar
+**«Publicar cambios»**. En «Versiones» queda el historial para volver atrás.
+
+Quien usó la vista previa sigue viendo el borrador en ese navegador, con un aviso
+abajo y un «Salir». Los productos, los pedidos y las categorías no tienen
+borrador: lo que se guarda ahí se ve al momento.
+
+### Diseño
+
+Se elige de listas cerradas (`src/sitio/opciones.ts`): letra de los títulos y del
+texto, grosor, tamaño, espacio entre letras, mayúsculas y color de acento. Los
+valores por omisión son el diseño original. Cada letra de títulos sabe cuánto más
+ancha es que la original y se achica sola para que los títulos sigan entrando.
+Para sumar una letra: agregarla en `opciones.ts` y en `src/sitio/fuentes.ts`.
+
+### Fotos
+
+En Imágenes, al abrir una foto y tocar «Editar imagen», se marca el **punto de
+foco**: es lo que queda a la vista cuando la foto se recorta (en la portada cambia
+mucho entre celular y computadora). `npm run fotos:kit` carga en la biblioteca las
+10 fotos de Karin del kit de Drive.
 
 ## Cómo funciona una compra
 
@@ -64,7 +91,7 @@ confirma consultando el pago a Mercado Pago, nunca por la vuelta del navegador.
 ## Dónde está cada cosa
 
 ```
-src/globals/        Portada, Links y Ajustes, con los textos originales por omisión
+src/globals/        Portada, Links, Diseño y Ajustes, con el diseño y los textos originales por omisión
 src/collections/    Productos, categorías, páginas, imágenes y equipo
 src/plugins/        Configuración de la tienda, los formularios y las fotos
 src/pagos/          Medios de pago y validación de la compra
