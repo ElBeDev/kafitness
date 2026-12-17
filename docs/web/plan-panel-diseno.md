@@ -22,7 +22,7 @@ Lo que falta para lo que se pidió:
 | Cambiar tipografía y tamaños | Están fijos en el código |
 | Elegir bien el encuadre de una foto | La foto se recorta siempre desde arriba |
 | Las fotos del kit a mano | La biblioteca del panel está vacía |
-| Una cuenta para entrar | En producción no hay ninguna: se crea con `zsh crear-acceso.sh` |
+| Una cuenta para entrar | En producción no hay ninguna: se crea con `zsh crear-acceso.sh`. **Sigue pendiente** |
 
 ## 2. Decisiones
 
@@ -64,13 +64,13 @@ Lo que falta para lo que se pidió:
 - [x] Textos de ayuda en cada campo, en castellano.
 - [x] El nombre y el ícono del panel al día.
 
-### Fase 5 — Cierre
+### Fase 5 — Cierre ✅
 - [x] Migración de la base y tipos generados.
 - [x] `npm run smoke` en 19 de 19, lint y build.
 - [x] Probado en un navegador: editar, ver la vista previa, publicar y ver el sitio.
 - [x] `docs/web/web.md` al día.
-- [ ] Publicar, con el visto bueno.
-- [ ] Cargar las fotos del kit en la biblioteca de producción, con el visto bueno.
+- [x] Publicar, con el visto bueno. En línea desde el 17 de diciembre de 2026 (commit `c89d065`).
+- [x] Cargar las fotos del kit en la biblioteca de producción, con el visto bueno. Son 10.
 
 ## 4. Lo que queda afuera
 
