@@ -4,7 +4,7 @@ import { MARCA } from "@/lib/marca";
  * Los datos de la responsable para la política de privacidad y los términos.
  * Nombre y mail salen del sitio de Karin; el domicilio legal lo tiene que dar
  * ella: no se inventa. Mientras falte alguno, /terminos y /privacidad muestran
- * arriba que son un borrador (docs/pendientes.md).
+ * arriba que son un borrador (docs/app/pendientes.md).
  */
 export const RESPONSABLE = {
   /** Nombre completo o razón social de quien ofrece la app. */

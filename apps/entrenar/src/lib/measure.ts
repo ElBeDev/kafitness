@@ -1,6 +1,6 @@
 /**
  * Cómo se mide una serie. Vive en `exercises.measure`; en los tres por tiempo,
- * `set_logs.reps` guarda el tiempo (docs/arquitectura.md).
+ * `set_logs.reps` guarda el tiempo (docs/app/arquitectura.md).
  *
  * - `reps`: repeticiones con carga, lo normal.
  * - `seconds`: estiramientos y rodillo. Cuentan el día, no suman series.

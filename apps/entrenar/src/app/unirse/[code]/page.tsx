@@ -15,7 +15,7 @@ const primaryClass =
   "flex h-12 w-full items-center justify-center gap-2 rounded-full bg-primary px-5 text-[15px] font-semibold text-primary-foreground transition active:scale-[0.98] disabled:opacity-70";
 
 /**
- * El link que comparte Karin (docs/coach-y-grupo.md §2). Se abre con o
+ * El link que comparte Karin (docs/app/coach-y-grupo.md §2). Se abre con o
  * sin sesión: sin sesión lleva a crear cuenta o a entrar con el código
  * guardado; con sesión, une al alumno (y si ya tenía coach, pregunta).
  */

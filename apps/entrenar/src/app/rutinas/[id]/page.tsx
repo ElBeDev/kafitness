@@ -85,7 +85,7 @@ export default async function RutinaDetailPage({
 
   const hasContent = isSwim ? blocks.length > 0 : items.length > 0;
   // Un coach puede copiar cualquier rutina que pueda ver (la suya o la de un
-  // alumno) a varios alumnos de una vez (docs/coach-y-grupo.md).
+  // alumno) a varios alumnos de una vez (docs/app/coach-y-grupo.md).
   const puedeCopiar = hasContent && (await esCoach(userId));
   const deSuCoach = isOwner && routine.createdBy !== null && routine.createdBy !== userId;
 

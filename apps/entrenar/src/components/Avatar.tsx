@@ -14,7 +14,7 @@ function toneFor(userId: string): string {
   return TONES[h % TONES.length];
 }
 
-/** Foto de perfil redonda, o la inicial si no hay (docs/gamificacion.md). */
+/** Foto de perfil redonda, o la inicial si no hay (docs/app/gamificacion.md). */
 export function Avatar({
   userId,
   name,

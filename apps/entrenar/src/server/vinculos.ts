@@ -6,7 +6,7 @@ import { DICCIONARIOS } from "@/i18n/dicts";
 import { coachPorCodigo, coachPorId, coachPorUsuario, type CoachPublico } from "@/server/coaches";
 
 /**
- * El vínculo alumno ↔ coach (docs/coach-y-grupo.md §2): unirse con link o código,
+ * El vínculo alumno ↔ coach (docs/app/coach-y-grupo.md §2): unirse con link o código,
  * pedir unirse por nombre de usuario, aceptar, rechazar y desligarse.
  *
  * Los avisos push no se mandan aquí: se devuelven como datos y los manda

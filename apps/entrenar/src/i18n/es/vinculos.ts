@@ -1,4 +1,4 @@
-/** Alumno ↔ Karin: link para unirse, "Mi coach", invitar y copiar rutinas (docs/coach-y-grupo.md). */
+/** Alumno ↔ Karin: link para unirse, "Mi coach", invitar y copiar rutinas (docs/app/coach-y-grupo.md). */
 export const vinculos = {
   // Notificaciones push (las manda el servidor; van en español, como el
   // recordatorio, porque el idioma vive en una cookie del teléfono)

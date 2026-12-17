@@ -1,22 +1,34 @@
 # Documentación de KA Fitness
 
+Está separada como el código: lo de la web en `web/`, lo de la app en `app/`, y
+acá arriba sólo lo que es de las dos.
+
+## De las dos
+
 | Documento | Qué tiene |
 |---|---|
 | **[plan-web-y-app.md](./plan-web-y-app.md)** | **El plan en curso**: la web con tienda, la app aparte y el camino a la App Store |
-| [web.md](./web.md) | El sitio y la tienda: el panel, cómo funciona una compra y cómo se desarrolla |
+| [marca.md](./marca.md) | Nombre, voz, letras, colores, foto, íconos y datos de contacto. Es la misma en la web y en la app |
 
-De la app de entrenamiento (las rutas como `src/…` son dentro de `apps/entrenar`):
+## La web (`apps/web`)
 
 | Documento | Qué tiene |
 |---|---|
-| [producto.md](./producto.md) | Para quién es la app, qué hace cada pantalla y las decisiones de producto |
-| [marca.md](./marca.md) | Lo que se tomó de kafitness.com.ar: nombre, voz, letras, colores, foto, íconos y datos de contacto |
-| [diseno.md](./diseno.md) | Cómo se aplica la marca en la app: tokens, componentes y reglas |
-| [coach-y-grupo.md](./coach-y-grupo.md) | Karin y sus alumnos: alta, invitación, permisos, panel, comentarios, ranking y desafíos |
-| [gamificacion.md](./gamificacion.md) | XP, rangos, medallas y foto de perfil |
-| [natacion.md](./natacion.md) | Las rutinas de natación por bloques |
-| [arquitectura.md](./arquitectura.md) | Mapa del código, modelo de datos y lo que hay que saber de la infraestructura |
-| [pendientes.md](./pendientes.md) | Lo que falta, empezando por lo que bloquea la publicación |
+| [web/web.md](./web/web.md) | La página de inicio, el sitio y la tienda: el panel, el diseño, cómo funciona una compra y cómo se desarrolla |
+
+## La app (`apps/entrenar`)
+
+Las rutas como `src/…` son dentro de `apps/entrenar`.
+
+| Documento | Qué tiene |
+|---|---|
+| [app/producto.md](./app/producto.md) | Para quién es la app, qué hace cada pantalla y las decisiones de producto |
+| [app/diseno.md](./app/diseno.md) | Cómo se aplica la marca en la app: tokens, componentes y reglas |
+| [app/coach-y-grupo.md](./app/coach-y-grupo.md) | Karin y sus alumnos: alta, invitación, permisos, panel, comentarios, ranking y desafíos |
+| [app/gamificacion.md](./app/gamificacion.md) | XP, rangos, medallas y foto de perfil |
+| [app/natacion.md](./app/natacion.md) | Las rutinas de natación por bloques |
+| [app/arquitectura.md](./app/arquitectura.md) | Mapa del código, modelo de datos y lo que hay que saber de la infraestructura |
+| [app/pendientes.md](./app/pendientes.md) | Lo que falta, empezando por lo que bloquea la publicación |
 
 ## Convenciones
 

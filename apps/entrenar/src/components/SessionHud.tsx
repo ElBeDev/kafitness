@@ -40,7 +40,7 @@ const avisar = () => oyentes.forEach((fn) => fn());
 /**
  * HUD del entrenamiento: un solo número dominante y un anillo que dice de un
  * vistazo cómo vas. Verde = series de la sesión; cian y en cuenta regresiva
- * mientras descansas (docs/diseno.md).
+ * mientras descansas (docs/app/diseno.md).
  */
 export function SessionHud({
   sessionId,

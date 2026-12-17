@@ -2,7 +2,7 @@ import type { juego as Es } from "../es/juego";
 
 const fmt = (n: number) => new Intl.NumberFormat("en-US").format(n);
 
-/** XP, ranks and medals (docs/gamificacion.md). Rank names stay in Spanish on purpose. */
+/** XP, ranks and medals (docs/app/gamificacion.md). Rank names stay in Spanish on purpose. */
 export const juego: typeof Es = {
   rangos: {
     bronce: "Bronce",

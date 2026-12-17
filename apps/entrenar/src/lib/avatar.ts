@@ -1,5 +1,5 @@
 /**
- * Foto de perfil (docs/gamificacion.md). Vive en `user_avatars` y se sirve
+ * Foto de perfil (docs/app/gamificacion.md). Vive en `user_avatars` y se sirve
  * en `/api/avatar/<id>`; la versión en la URL es `users.avatar_updated_at`,
  * así la caché del navegador puede ser larga y aun así cambiar al subir otra.
  */

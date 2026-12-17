@@ -8,7 +8,7 @@ import { puedeVerPerfilPublico } from "@/server/acceso";
 /**
  * La foto de perfil de alguien. Sólo con sesión iniciada, y sólo dentro de su
  * grupo; la de quien se ocultó del ranking, sólo esa persona y su coach
- * (docs/gamificacion.md, docs/coach-y-grupo.md).
+ * (docs/app/gamificacion.md, docs/app/coach-y-grupo.md).
  * La URL lleva `?v=` con la fecha de la foto, así que se puede guardar un año.
  */
 export async function GET(_req: NextRequest, ctx: RouteContext<"/api/avatar/[userId]">) {

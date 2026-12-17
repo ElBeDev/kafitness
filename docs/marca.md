@@ -2,16 +2,16 @@
 
 Todo sale de <https://kafitness.com.ar> (la portada y `/links`), revisado el 16
 de diciembre de 2026.
-En la
-app, los datos viven en `src/lib/marca.ts` y los colores en `src/app/globals.css`.
+Es una sola para la web y la app. En la app, los datos viven en `src/lib/marca.ts` y los
+colores en `src/app/globals.css`; en la web, en `src/sitio/sitio.css`.
 
 ## 1. Nombre y voz
 
 - **KA Fitness** es la app: pestaña, pantalla de inicio, notificaciones y
   archivos que se descargan. Sale del dominio y del mail de Karin; el sitio en sí
   se firma "Karin Schröder". Se cambia en una sola línea (`MARCA.app`).
-- **Karin Schröder** es la firma, con el apellido en más peso, igual que en la
-  barra del sitio (`Firma` en `src/components/Marca.tsx`).
+- **Karin Schröder** es la firma, en la letra de los titulares, igual que en la
+  barra de la web (`Firma` en `src/components/Marca.tsx`).
 - **Voz**: de vos, cálida y concreta. Sin promesas exageradas ni jerga.
 
 Frases del sitio que usa la app:
@@ -25,15 +25,17 @@ Frases del sitio que usa la app:
 
 ## 2. Letras y colores
 
-| | App | Web |
-|---|---|---|
-| Títulos y números grandes | **Bricolage Grotesque** | **Anton**, en mayúsculas |
-| Acentos: etiquetas, entradas, precios | — | **Roboto Serif** ancha y fina |
-| Todo lo demás | **Hanken Grotesk** | **Instrument Sans** |
+Las mismas en la web y en la app:
 
-Los colores son los mismos en las dos. La web va sobre crema, con la letra en
-tinta y el rosa profundo como acento; el panel de contacto es el único bloque
-oscuro.
+| Para qué | Letra |
+|---|---|
+| Títulos y números grandes | **Anton**, en mayúsculas |
+| Acentos: etiquetas, antetítulos, entradas, precios | **Roboto Serif** ancha y fina |
+| Todo lo demás | **Instrument Sans** |
+
+Los colores también. Las dos van sobre crema, con la letra en tinta y el rosa
+profundo como acento. En la web, el panel de contacto es el único bloque oscuro;
+en la app, el oscuro existe sólo si la persona lo elige en Perfil.
 
 | Color | Valor | Uso en el sitio |
 |---|---|---|

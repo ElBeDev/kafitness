@@ -76,6 +76,10 @@ pueden comprar. Los reales los carga Karin.
 - [x] La app pasa a `apps/entrenar`, sin cambios para quien la usa.
 - [x] Vercel publica la app desde esa carpeta.
 
+### Fase 1 bis — Todo separado, misma marca ✅
+- [x] Documentación partida en `docs/web` y `docs/app`; arriba queda sólo lo común.
+- [x] La app con las letras, los colores y la portada de la web.
+
 ### Fase 2 — La web, copiada como está ✅
 - [x] Payload en `apps/web`, con base y almacenamiento propios.
 - [x] La portada y `/links` iguales al sitio actual. Comparadas píxel a píxel:

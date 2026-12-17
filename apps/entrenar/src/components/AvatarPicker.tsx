@@ -10,7 +10,7 @@ import { Avatar } from "./Avatar";
 
 /**
  * Recorta al centro y reduce a 256 × 256 en JPEG antes de subir: una foto del
- * iPhone pesa varios MB y aquí queda en unos 15 KB (docs/gamificacion.md).
+ * iPhone pesa varios MB y aquí queda en unos 15 KB (docs/app/gamificacion.md).
  * El navegador ya aplica la orientación EXIF al dibujar la imagen.
  */
 async function toSquareJpeg(file: File): Promise<Blob> {

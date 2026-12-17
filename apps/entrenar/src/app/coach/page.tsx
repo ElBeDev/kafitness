@@ -20,7 +20,7 @@ import { Card, GroupedList, PageHeader, SectionTitle } from "@/components/ui";
 export const dynamic = "force-dynamic";
 
 /**
- * Panel del coach (docs/coach-y-grupo.md §3): sus alumnos,
+ * Panel del coach (docs/app/coach-y-grupo.md §3): sus alumnos,
  * quién lleva días sin venir arriba, en rojo, y el resto después, del más
  * reciente al más viejo. Desde aquí se entra a la ficha de cada uno.
  */
@@ -37,7 +37,7 @@ export default async function CoachPage() {
     solicitudesDe(coachId),
     origen(),
   ]);
-  // El link y su QR (docs/coach-y-grupo.md §2). El QR va negro sobre blanco aun
+  // El link y su QR (docs/app/coach-y-grupo.md §2). El QR va negro sobre blanco aun
   // en modo oscuro: los lectores no leen los invertidos.
   const link = coach ? `${base}/unirse/${coach.code}` : null;
   const qr = link ? await QRCode.toString(link, { type: "svg", margin: 1, width: 168 }) : null;

@@ -8,7 +8,7 @@ import { mandarAvisos } from "@/lib/avisos";
 import { normalizarCodigo } from "@/server/coaches";
 import { ligarConCodigo } from "@/server/vinculos";
 
-/** Sin sesión: guarda el código y manda a crear cuenta o a entrar (docs/coach-y-grupo.md). */
+/** Sin sesión: guarda el código y manda a crear cuenta o a entrar (docs/app/coach-y-grupo.md). */
 export async function irConInvitacion(code: string, destino: "registro" | "login") {
   await guardarInvitacion(normalizarCodigo(code));
   redirect(destino === "registro" ? "/registro" : "/login");

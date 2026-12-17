@@ -1,7 +1,7 @@
 # Pendientes de la app
 
 Lo de la web, la tienda y el iPhone está en
-[plan-web-y-app.md](./plan-web-y-app.md).
+[plan-web-y-app.md](../plan-web-y-app.md).
 
 ## 1. Para entregársela a Karin
 
@@ -16,7 +16,7 @@ Lo de la web, la tienda y el iPhone está en
 - [ ] **Nombre de la app**: se usó "KA Fitness" por el dominio. El sitio se firma
       "Karin Schröder" y el monograma es KS.
 - [ ] **Foto profesional**, para reemplazar la temporal
-      ([marca.md](./marca.md)).
+      ([marca.md](../marca.md)).
 - [ ] **Domicilio legal** para `/terminos` y `/privacidad`
       (`src/lib/legal.ts`). Mientras falte, las dos dicen que son un borrador.
 - [ ] **Revisión de un abogado** de los dos textos, escritos sobre la Ley 25.326.

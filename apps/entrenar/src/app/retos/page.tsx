@@ -36,7 +36,7 @@ export const dynamic = "force-dynamic";
 const PODIUM = 3;
 
 /**
- * Retos (docs/coach-y-grupo.md): los retos que armó el coach y el ranking del
+ * Retos (docs/app/coach-y-grupo.md): los retos que armó el coach y el ranking del
  * gimnasio de la semana o del mes. Todo se calcula al vuelo de las series y
  * bloques ya registrados; no hay puntos guardados que se puedan desincronizar.
  */
@@ -50,11 +50,11 @@ export default async function RetosPage({
   const { p, m } = await searchParams;
   const period: Period = (PERIODS as readonly string[]).includes(p ?? "") ? (p as Period) : "mes";
   // XP por omisión: premia venir (100 por día) y el trabajo, no cuánto
-  // levantas, así que cualquiera puede ganar (docs/gamificacion.md).
+  // levantas, así que cualquiera puede ganar (docs/app/gamificacion.md).
   const metric: Metric = isMetric(m) ? m : "xp";
 
   const range = periodRange(period);
-  // Todo es del grupo: el de su coach, o el suyo si es coach (docs/coach-y-grupo.md).
+  // Todo es del grupo: el de su coach, o el suyo si es coach (docs/app/coach-y-grupo.md).
   const grupo = await grupoDe(userId);
   const [[me], board, challenges, ranks] = await Promise.all([
     db.select({ showInRanking: users.showInRanking }).from(users).where(eq(users.id, userId)),
@@ -122,7 +122,7 @@ export default async function RetosPage({
       {!grupo.coachId ? (
         <section className="flex flex-col gap-3">
           <SectionTitle>{t.retos.ranking}</SectionTitle>
-          {/* Sin coach no hay grupo con quién competir (docs/coach-y-grupo.md). */}
+          {/* Sin coach no hay grupo con quién competir (docs/app/coach-y-grupo.md). */}
           <Card className="flex items-center gap-3 p-4 text-[15px] text-muted">
             <Users className="h-5 w-5 shrink-0" />
             {t.retos.sinCoach}

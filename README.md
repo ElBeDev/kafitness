@@ -1,16 +1,26 @@
 # KA Fitness
 
 Lo digital de [Karin Schröder](https://kafitness.com.ar), Coach Fitness y Personal
-Trainer de Buenos Aires. Son dos productos con la misma marca:
+Trainer de Buenos Aires. Son **dos productos separados** con la misma marca:
 
-| Carpeta | Qué es | Dónde está |
+| | La web | La app |
 |---|---|---|
-| [apps/entrenar](./apps/entrenar) | La app de sus alumnos: rutinas, entrenamiento, progreso y desafíos | <https://kafitness-seven.vercel.app> |
-| [apps/web](./apps/web) | Su sitio y su tienda, con panel para administrarlos | Ver [docs/web.md](./docs/web.md) |
+| Qué es | Su página de inicio, su sitio y su tienda, con panel para administrarlos | La app de sus alumnos: rutinas, entrenamiento, progreso y desafíos |
+| Carpeta | [apps/web](./apps/web) | [apps/entrenar](./apps/entrenar) |
+| Documentación | [docs/web](./docs/web/web.md) | [docs/app](./docs/app/producto.md) |
+| En línea | <https://kafitness-web.vercel.app> | <https://kafitness-seven.vercel.app> |
+| Proyecto de Vercel | `kafitness-web` | `kafitness` |
+| Base | Neon `kafitness-web-db` | La suya, aparte |
 
-Cada carpeta es un proyecto independiente: tiene sus dependencias, su base y su
-proyecto de Vercel. No hay nada que instalar en la raíz.
+Cada carpeta es un proyecto independiente: tiene sus dependencias, su base, sus
+pruebas y su proyecto de Vercel, y ninguna importa código de la otra. Un cambio
+en una no vuelve a publicar la otra. No hay nada que instalar en la raíz.
+
+Lo único que comparten:
+
+- **La marca**: letras, colores y voz, en [docs/marca.md](./docs/marca.md).
+- **`crear-acceso.sh`**, que crea la cuenta de Karin en los dos paneles de una vez.
 
 **Qué se está haciendo ahora:**
-[docs/plan-web-y-app.md](./docs/plan-web-y-app.md). El resto de la documentación
+[docs/plan-web-y-app.md](./docs/plan-web-y-app.md). El índice de la documentación
 está en [docs/](./docs).

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, Hanken_Grotesk } from "next/font/google";
+import { Anton, Instrument_Sans, Roboto_Serif } from "next/font/google";
 import { BottomNav } from "@/components/BottomNav";
 import { Connectivity } from "@/components/Connectivity";
 import { MARCA } from "@/lib/marca";
@@ -8,18 +8,11 @@ import { getDict, getLocale } from "@/i18n";
 import { I18nProvider } from "@/i18n/client";
 import "./globals.css";
 
-// Las dos letras del sitio de Karin (docs/marca.md §2): Bricolage Grotesque
-// para títulos y números, Hanken Grotesk para todo lo demás.
-const bricolage = Bricolage_Grotesque({
-  variable: "--font-bricolage",
-  subsets: ["latin"],
-  axes: ["opsz"],
-});
-
-const hanken = Hanken_Grotesk({
-  variable: "--font-hanken",
-  subsets: ["latin"],
-});
+// Las mismas letras que la web de Karin (docs/marca.md §2): Anton para títulos
+// y números, Roboto Serif fina para los acentos e Instrument Sans para leer.
+const titulares = Anton({ variable: "--font-titulares", subsets: ["latin"], weight: "400" });
+const acentos = Roboto_Serif({ variable: "--font-acentos", subsets: ["latin"], axes: ["wdth"] });
+const texto = Instrument_Sans({ variable: "--font-texto", subsets: ["latin"] });
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getDict();
@@ -60,7 +53,7 @@ export const viewport: Viewport = {
 export default async function RootLayout({ children }: LayoutProps<"/">) {
   const locale = await getLocale();
   return (
-    <html lang={locale} className={`${bricolage.variable} ${hanken.variable} h-full antialiased`} suppressHydrationWarning>
+    <html lang={locale} className={`${titulares.variable} ${acentos.variable} ${texto.variable} h-full antialiased`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>

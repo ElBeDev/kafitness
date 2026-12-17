@@ -42,7 +42,7 @@ async function createUser() {
 }
 
 /**
- * Aislamiento entre coaches (docs/coach-y-grupo.md): el coach A no puede ver
+ * Aislamiento entre coaches (docs/app/coach-y-grupo.md): el coach A no puede ver
  * nada del alumno del coach B, ni entrando a la URL directa; a su propio
  * alumno sí, aunque esté oculto del ranking. Y por grupos (§5): un alumno
  * visible de A sólo compite con su grupo y no ve la foto ni la tarjeta del
@@ -132,7 +132,7 @@ async function isolation(browser) {
 }
 
 /**
- * El grupo de Karin (docs/coach-y-grupo.md), como lo haría una persona: alta
+ * El grupo de Karin (docs/app/coach-y-grupo.md), como lo haría una persona: alta
  * de coach con el script, alumno nuevo que entra por el link, solicitud por usuario que el
  * coach acepta, copiar una rutina a los dos ("De Karin") y dejar al coach.
  * Todo con un sufijo propio y borrado al final.
@@ -333,7 +333,7 @@ async function main() {
     await ready(page);
     check("finish session → progreso", (await page.textContent("body")).includes("Smoke Push"));
 
-    // Gamificación (docs/gamificacion.md): la sesión da XP y Hoy enseña el rango.
+    // Gamificación (docs/app/gamificacion.md): la sesión da XP y Hoy enseña el rango.
     await page.goto(`${BASE}/`, { waitUntil: "networkidle" });
     check("rank on Hoy", /Bronce I{1,3}/.test(await page.textContent("body")));
 

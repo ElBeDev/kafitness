@@ -1,5 +1,5 @@
 /**
- * XP, rangos y medallas (docs/gamificacion.md). Todo puro: recibe las
+ * XP, rangos y medallas (docs/app/gamificacion.md). Todo puro: recibe las
  * series y bloques ya registrados y arma la línea de tiempo. No se guarda nada,
  * así que corregir o borrar una serie corrige el XP sola, y cambiar una regla
  * de aquí es cambiar código, sin migrar datos.
@@ -159,7 +159,7 @@ function kgOf(s: SetInput): number {
 
 /**
  * Recorre series y bloques en orden y reparte XP y medallas. Mismos criterios
- * que los anillos y el ranking (docs/coach-y-grupo.md): un día cuenta con una
+ * que los anillos y el ranking (docs/app/coach-y-grupo.md): un día cuenta con una
  * serie o un bloque, los estiramientos (`seconds`) no suman series, las placas
  * no suman carga. Un récord es como el aviso en vivo: superar una marca que ya
  * existía (la primera vez que haces un ejercicio no es récord).

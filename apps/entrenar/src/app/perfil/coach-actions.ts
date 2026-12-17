@@ -7,7 +7,7 @@ import { mandarAvisos } from "@/lib/avisos";
 import { normalizarCodigo } from "@/server/coaches";
 import { cancelarSolicitud, ligarConCodigo, solicitarCoach, terminarVinculo } from "@/server/vinculos";
 
-/** Perfil → Mi coach (docs/coach-y-grupo.md). Los errores vuelven a la sección. */
+/** Perfil → Mi coach (docs/app/coach-y-grupo.md). Los errores vuelven a la sección. */
 function volver(params: string): never {
   revalidatePath("/", "layout");
   redirect(`/perfil?${params}#mi-coach`);

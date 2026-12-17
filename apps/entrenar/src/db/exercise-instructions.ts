@@ -6,7 +6,7 @@ import { exercises } from "@/db/schema";
  * en inglés de ExerciseDB. Mismo patrón que `exerciseGif`, para que ninguna
  * pantalla tenga que acordarse de elegir.
  *
- * Cuando la app sea bilingüe (docs/arquitectura.md) esto pasará a
+ * Cuando la app sea bilingüe (docs/app/arquitectura.md) esto pasará a
  * elegir por idioma en vez de por disponibilidad.
  */
 export const exerciseInstructions =

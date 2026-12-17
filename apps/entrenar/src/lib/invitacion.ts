@@ -2,7 +2,7 @@ import { cookies } from "next/headers";
 
 /**
  * El código del link `/unirse/[code]` mientras la persona crea su cuenta o
- * inicia sesión (docs/coach-y-grupo.md). Una hora basta para registrarse; se
+ * inicia sesión (docs/app/coach-y-grupo.md). Una hora basta para registrarse; se
  * borra en cuanto se usa. Escribirla y borrarla sólo funciona en una server
  * action o un route handler.
  */

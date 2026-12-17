@@ -369,7 +369,7 @@ function Stat({
 }
 
 /**
- * Lo que ganaste en esta sesión (docs/gamificacion.md): XP, si subiste de
+ * Lo que ganaste en esta sesión (docs/app/gamificacion.md): XP, si subiste de
  * escalón y las medallas que salieron. Todo se deduce del historial, así que
  * editar o borrar una serie después lo corrige.
  */

@@ -1,13 +1,13 @@
 # Diseño
 
-La marca ([marca.md](./marca.md)) llevada a una app que se usa con una mano y
-transpirando: cálida como el sitio, pero con números grandes y botones cómodos.
+La marca ([marca.md](../marca.md)) llevada a una app que se usa con una mano y
+transpirando: las mismas letras y colores que la web, pero con números grandes y
+botones cómodos.
 
 ## Tokens
 
 Viven en `src/app/globals.css` y se usan como clases de Tailwind (`bg-surface`,
-`text-muted`…). No se escriben colores a mano en los componentes; la excepción es
-la portada, que va sobre una foto y no cambia con el tema.
+`text-muted`…). No se escriben colores a mano en los componentes.
 
 | Token | Claro | Oscuro |
 |---|---|---|
@@ -31,10 +31,15 @@ el de texto es más oscuro que el de los anillos.
 
 ## Reglas
 
-- **Títulos y números grandes** en Bricolage (`font-display`; los `h1`, `h2` y
-  `h3` ya lo traen). El resto en Hanken.
-- **`.eyebrow`** es el antetítulo del sitio, con su rayita. Uno por pantalla, como
-  mucho. **`.label`** es la etiqueta de sección y de métrica.
+- **Títulos y números grandes** en Anton y en mayúsculas (`font-display`; los
+  `h1`, `h2` y `h3` ya lo traen). Anton tiene un solo peso: no ponerle negrita.
+  El resto en Instrument Sans.
+- **`.eyebrow`** es el antetítulo de la web: la serif fina con su punto. Uno por
+  pantalla, como mucho. **`.label`** es la etiqueta de sección y de métrica.
+- **Esquinas** como en la web: tarjetas y campos apenas redondeados, botones de
+  píldora.
+- **La portada** de las pantallas de entrada (`Portada`) es la de la web en chico:
+  la foto fundida con el fondo y el título en tinta, sin palabras de otro color.
 - Sobre `bg-sets`, `bg-load` y `bg-warning` el texto va en `text-background`, que
   da contraste en los dos temas. Sobre rojo, `bg-danger-solid` con blanco.
 - Rojo es sólo para errores, borrar y quien lleva mucho sin entrenar. El rosa es
@@ -46,6 +51,9 @@ el de texto es más oscuro que el de los anillos.
 - El estado nunca se dice sólo con color: lleva ícono o texto.
 
 ## Tema
+
+La app va en claro, como la web. En Perfil se puede elegir oscuro, o que siga al
+teléfono.
 
 `data-theme="light"|"dark"` en `<html>` manda sobre la preferencia del sistema. Lo
 pone `src/lib/theme-script.ts` antes del primer pintado, para que no parpadee, y

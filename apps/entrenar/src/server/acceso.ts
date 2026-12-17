@@ -3,7 +3,7 @@ import { db } from "@/db";
 import { coachClients, coaches, users } from "@/db/schema";
 
 /**
- * Quién puede ver y tocar qué (docs/coach-y-grupo.md). Es el único lugar que
+ * Quién puede ver y tocar qué (docs/app/coach-y-grupo.md). Es el único lugar que
  * decide permisos entre personas: las páginas, las server actions y, más
  * adelante, la API de la app nativa preguntan aquí. No lee cookies ni
  * redirige; recibe a quién lo pide.
@@ -68,7 +68,7 @@ export function puedeEditarRutinasDe(viewerId: string, ownerId: string): Promise
   return puedeVerSocio(viewerId, ownerId);
 }
 
-/* ── Grupos: ranking, retos, fotos y tarjetas (docs/coach-y-grupo.md) ─────── */
+/* ── Grupos: ranking, retos, fotos y tarjetas (docs/app/coach-y-grupo.md) ─────── */
 
 /** Todos los coaches que alguien ha tenido, vínculos terminados incluidos. */
 export async function coachesHistoricosDe(clientId: string): Promise<string[]> {

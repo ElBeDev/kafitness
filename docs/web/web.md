@@ -79,7 +79,7 @@ src/migrations/     Cambios de la base
 ## Diseño
 
 Toma como referencia <https://www.sebastianlundberg.dk>, con los colores y los
-textos de Karin. Las letras están en [marca.md](./marca.md).
+textos de Karin. Las letras están en [marca.md](../marca.md).
 
 - `src/sitio/sitio.css` tiene la base y la portada; `src/tienda/tienda.css`, la
   tienda.
@@ -137,4 +137,4 @@ Ctrl+C lo apaga y borrar `apps/web/.local` empieza de cero.
 
 El sitio se esconde de Google hasta que la variable `SITIO_PUBLICO` valga `1` en
 Vercel. Se prende junto con el cambio de dominio (fase 5 del
-[plan](./plan-web-y-app.md)).
+[plan](../plan-web-y-app.md)).

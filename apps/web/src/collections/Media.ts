@@ -48,7 +48,7 @@ export const Media: CollectionConfig = {
     // Las fotos del celular pesan varios MB: se guardan ya achicadas.
     resizeOptions: { width: 2000, height: 2000, fit: 'inside', withoutEnlargement: true },
     // Los tamaños se hacen al subir. El optimizador de Vercel no se usa: tiene un
-    // cupo por mes y, cuando se acaba, las fotos dejan de verse (docs/web.md).
+    // cupo por mes y, cuando se acaba, las fotos dejan de verse (docs/web/web.md).
     imageSizes: [
       { name: 'chica', width: 200, formatOptions: { format: 'webp', options: { quality: 78 } } },
       { name: 'mediana', width: 900, formatOptions: { format: 'webp', options: { quality: 80 } } },

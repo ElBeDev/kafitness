@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 
 /**
- * Los tres anillos de la semana (docs/diseno.md):
+ * Los tres anillos de la semana (docs/app/diseno.md):
  * track del mismo color al 22 %, arco con degradado, extremos redondeados y
  * una segunda vuelta dibujada encima cuando pasas del 100 %.
  *

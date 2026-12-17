@@ -1,4 +1,4 @@
-/** Retos: ranking del grupo y desafíos que arma Karin (docs/coach-y-grupo.md). */
+/** Retos: ranking del grupo y desafíos que arma Karin (docs/app/coach-y-grupo.md). */
 export const retos = {
   titulo: "Desafíos",
   subtitulo: "El grupo de Karin",

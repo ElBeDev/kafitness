@@ -5,7 +5,7 @@ import { coachClients, coaches, users } from "@/db/schema";
 import { publicName } from "@/db/gym";
 
 /**
- * Alta y datos del coach (docs/coach-y-grupo.md). La app es de Karin: no hay
+ * Alta y datos del coach (docs/app/coach-y-grupo.md). La app es de Karin: no hay
  * registro público de coaches, el alta se hace con `scripts/alta-coach.ts`.
  * Sin cookies ni redirects.
  */

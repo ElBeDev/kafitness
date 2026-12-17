@@ -6,8 +6,8 @@ import type { ReactNode, ButtonHTMLAttributes } from "react";
 import { useT } from "@/i18n/client";
 
 /**
- * Primitivas del sistema visual (docs/diseno.md):
- * superficie cálida + hairline, títulos en Bricolage, y el color reservado
+ * Primitivas del sistema visual (docs/app/diseno.md):
+ * superficie cálida + hairline, títulos en Anton, y el color reservado
  * para el acento y los datos (carga / series / días).
  *
  * El módulo es de cliente porque dos primitivas traen texto propio
@@ -164,7 +164,7 @@ export function PageHeader({
       {eyebrow && <p className="eyebrow mb-1 text-accent">{eyebrow}</p>}
       <div className="flex items-end justify-between gap-3">
         <h1
-          className={`min-w-0 flex-1 truncate font-display text-[34px] font-bold leading-[1.1] tracking-[-0.02em] ${
+          className={`min-w-0 flex-1 truncate font-display text-[40px] leading-[1.1] tracking-[-0.03em] ${
             capitalize ? "capitalize" : ""
           }`}
         >

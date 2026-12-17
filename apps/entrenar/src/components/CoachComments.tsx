@@ -9,7 +9,7 @@ import { addCoachComment, deleteCoachComment } from "@/app/coach/coach-actions";
 import { markCoachCommentsRead } from "@/app/comentarios/actions";
 
 /**
- * Comentarios del coach (docs/coach-y-grupo.md). Componentes de servidor: el
+ * Comentarios del coach (docs/app/coach-y-grupo.md). Componentes de servidor: el
  * diccionario tiene funciones y no cruza al cliente, así que viene por prop.
  */
 

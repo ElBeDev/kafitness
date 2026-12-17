@@ -13,7 +13,7 @@ import { copiarRutina } from "./actions";
 
 export const dynamic = "force-dynamic";
 
-/** Elegir a qué alumnos se copia una rutina (docs/coach-y-grupo.md). */
+/** Elegir a qué alumnos se copia una rutina (docs/app/coach-y-grupo.md). */
 export default async function CopiarRutinaPage({
   params,
   searchParams,

@@ -15,7 +15,7 @@ import { MEDALS } from "@/lib/xp";
 export const dynamic = "force-dynamic";
 
 /**
- * Tarjeta de un alumno (docs/gamificacion.md): foto, rango, racha y
+ * Tarjeta de un alumno (docs/app/gamificacion.md): foto, rango, racha y
  * medallas. Nada de pesos ni sesiones, que son suyos y de su coach. Sólo la
  * ven los de su grupo; si se ocultó del ranking, sólo él y su coach.
  */

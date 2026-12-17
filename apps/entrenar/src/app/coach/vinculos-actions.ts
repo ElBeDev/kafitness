@@ -6,7 +6,7 @@ import { requireCoach, requireCoachDe } from "@/lib/coach";
 import { mandarAvisos } from "@/lib/avisos";
 import { responderSolicitud, terminarVinculo } from "@/server/vinculos";
 
-/** Aceptar o rechazar a quien pidió unirse (docs/coach-y-grupo.md). */
+/** Aceptar o rechazar a quien pidió unirse (docs/app/coach-y-grupo.md). */
 export async function responder(vinculoId: string, aceptar: boolean) {
   const coachId = await requireCoach();
   const r = await responderSolicitud(coachId, vinculoId, aceptar);

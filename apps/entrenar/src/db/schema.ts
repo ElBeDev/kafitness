@@ -26,7 +26,7 @@ export const users = pgTable("users", {
   // da acceso a los datos de nadie; el coach es `role`.
   isAdmin: boolean("is_admin").notNull().default(false),
   // "member" (entrena) o "coach" (Karin: además tiene alumnos, con su
-  // fila en `coaches`). Ver docs/coach-y-grupo.md
+  // fila en `coaches`). Ver docs/app/coach-y-grupo.md
   role: text("role").notNull().default("member"),
   failedLogins: integer("failed_logins").notNull().default(0),
   lockedUntil: timestamp("locked_until"),
@@ -88,7 +88,7 @@ export const exercises = pgTable(
     // segundos en los otros). Los "seconds" (estiramientos, rodillo) no suman
     // a series, carga, récords ni ranking; los "hold" (isométricos y cardio
     // corto) y "minutes" (cardio) sí suman series, pero no carga ni récords
-    // (ver docs/arquitectura.md).
+    // (ver docs/app/arquitectura.md).
     measure: text("measure").notNull().default("reps"),
   },
   (table) => [
@@ -106,7 +106,7 @@ export const routines = pgTable("routines", {
   days: integer("days").array().notNull().default([]),
   // "fuerza" o "natacion": decide si el contenido vive en routine_exercises
   // o en swim_blocks, y qué pantalla de entrenamiento usar. No cambia
-  // después de creada (ver docs/natacion.md).
+  // después de creada (ver docs/app/natacion.md).
   kind: text("kind").notNull().default("fuerza"),
   // Quién la armó, si no fue el dueño: su coach ("De Karin"). Null en las
   // que se hizo uno mismo.
@@ -142,7 +142,7 @@ export const routineExercises = pgTable(
  * El plan de una rutina de natación: una secuencia de bloques (calentamiento,
  * serie principal, patada, drill, enfriamiento), cada uno con su propio
  * estilo, repeticiones, distancia y descanso — reemplaza a routine_exercises
- * cuando routines.kind = 'natacion'. Ver docs/natacion.md sobre por qué no
+ * cuando routines.kind = 'natacion'. Ver docs/app/natacion.md sobre por qué no
  * se estiró el modelo de pesas en vez de esto.
  */
 export const swimBlocks = pgTable(
@@ -214,7 +214,7 @@ export const setLogs = pgTable(
  * Lo que de verdad se nadó de cada bloque planeado — equivalente a set_logs,
  * pero por bloque en vez de por serie: en la pileta el teléfono no entra al
  * agua, así que el logueo real es "marqué el bloque hecho al salir", no
- * serie por serie en vivo (docs/natacion.md).
+ * serie por serie en vivo (docs/app/natacion.md).
  */
 export const swimBlockLogs = pgTable(
   "swim_block_logs",
@@ -301,7 +301,7 @@ const bytea = customType<{ data: Buffer; driverData: Buffer }>({
 });
 
 /**
- * La foto de perfil, en la base y no en Blob (docs/gamificacion.md): el
+ * La foto de perfil, en la base y no en Blob (docs/app/gamificacion.md): el
  * teléfono la manda ya recortada a 256 × 256 en JPEG (unos 15 KB). Tabla
  * aparte para que leer `users` no arrastre imágenes.
  */
@@ -314,12 +314,12 @@ export const userAvatars = pgTable("user_avatars", {
   updatedAt: timestamp("updated_at").defaultNow().notNull(),
 });
 
-/* ── Coach y grupo (docs/coach-y-grupo.md) ─────────────────────────── */
+/* ── Coach y grupo (docs/app/coach-y-grupo.md) ─────────────────────────── */
 
 /**
  * Perfil de coach: una fila por `users.role = 'coach'`, o sea la de Karin.
  * Las columnas de plan y cobro no se usan: la app no cobra. Quitarlas es una
- * migración pendiente de tener base propia (docs/pendientes.md).
+ * migración pendiente de tener base propia (docs/app/pendientes.md).
  */
 export const coaches = pgTable("coaches", {
   userId: uuid("user_id")
@@ -374,7 +374,7 @@ export const coachClients = pgTable(
   ]
 );
 
-/** Sin uso: la app no cobra (docs/pendientes.md). */
+/** Sin uso: la app no cobra (docs/app/pendientes.md). */
 export const stripeEvents = pgTable("stripe_events", {
   id: text("id").primaryKey(),
   receivedAt: timestamp("received_at").defaultNow().notNull(),

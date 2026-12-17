@@ -12,7 +12,7 @@ const smallButton =
   "flex h-11 shrink-0 items-center justify-center rounded-full bg-primary px-4 text-[15px] font-semibold text-primary-foreground transition active:scale-[0.98] disabled:opacity-70";
 
 /**
- * Perfil → "Mi coach" (docs/coach-y-grupo.md §2): con quién entrenas, la
+ * Perfil → "Mi coach" (docs/app/coach-y-grupo.md §2): con quién entrenas, la
  * solicitud que está esperando, o cómo unirte. Sólo para alumnos: un coach
  * no tiene coach.
  */

@@ -12,7 +12,7 @@ export const dynamic = "force-dynamic";
 const selectClass =
   "w-full appearance-none rounded-xl bg-surface-2 px-4 py-3.5 text-[17px] text-foreground outline-none focus:ring-2 focus:ring-accent";
 
-/** Alta y baja de los retos del grupo del coach (docs/coach-y-grupo.md). */
+/** Alta y baja de los retos del grupo del coach (docs/app/coach-y-grupo.md). */
 export default async function AdminChallengesPage({
   searchParams,
 }: {

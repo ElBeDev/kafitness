@@ -169,7 +169,7 @@ export async function getWeeklyStats(userId: string): Promise<WeeklyStats> {
   return { thisWeek, streakWeeks };
 }
 
-/* ── Anillos, tendencias y récords (docs/diseno.md) ───────── */
+/* ── Anillos, tendencias y récords (docs/app/diseno.md) ───────── */
 
 type CompletedSet = {
   weight: string | null;
@@ -630,7 +630,7 @@ export type SessionSummary = {
 /**
  * Sesiones terminadas con sus totales, para la lista de Progreso — respeta el
  * rango elegido arriba (`since`), con un tope de filas como red de seguridad
- * para el rango "Año". (Decisión B de docs/arquitectura.md: "Por
+ * para el rango "Año". (Decisión B de docs/app/arquitectura.md: "Por
  * ejercicio" sigue siendo de toda la vida siempre, porque un récord filtrado
  * por rango deja de ser un récord — sólo la lista de sesiones se acorta.)
  */

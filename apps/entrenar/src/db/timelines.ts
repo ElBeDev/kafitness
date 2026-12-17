@@ -5,10 +5,10 @@ import { users, exercises, setLogs, swimBlockLogs, workoutSessions } from "@/db/
 import { buildTimeline, type SetInput, type SwimInput, type Timeline } from "@/lib/xp";
 
 /**
- * La línea de tiempo de XP de un grupo de cuentas (docs/gamificacion.md).
+ * La línea de tiempo de XP de un grupo de cuentas (docs/app/gamificacion.md).
  * Se arma de todo su historial cada vez, y así nada se desincroniza. Sólo de
  * quienes se piden: el XP sólo se compara dentro del grupo, y armar la de
- * todas las cuentas en cada página ya no escala (docs/coach-y-grupo.md).
+ * todas las cuentas en cada página ya no escala (docs/app/coach-y-grupo.md).
  *
  * `cache` hace que una página que la pide varias veces (ranking, retos,
  * tarjetas) la lea una sola. Va por una clave de texto porque `cache` compara

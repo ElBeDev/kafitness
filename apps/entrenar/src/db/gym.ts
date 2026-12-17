@@ -17,9 +17,9 @@ import { xpBetween } from "@/lib/xp";
 import { getTimelines } from "@/db/timelines";
 import { participantesDe } from "@/server/acceso";
 
-/* ── Métricas del ranking y de los retos (docs/coach-y-grupo.md) ──────────── */
+/* ── Métricas del ranking y de los retos (docs/app/coach-y-grupo.md) ──────────── */
 
-// XP primero: es la métrica por omisión del ranking (docs/gamificacion.md).
+// XP primero: es la métrica por omisión del ranking (docs/app/gamificacion.md).
 export const METRICS = ["xp", "days", "volume", "sets", "distance"] as const;
 export type Metric = (typeof METRICS)[number];
 
@@ -94,7 +94,7 @@ export async function getActivity(
   until: Date,
   { includeHidden = false, userIds }: { includeHidden?: boolean; userIds: string[] }
 ): Promise<ActivityRow[]> {
-  // Siempre de un grupo (docs/coach-y-grupo.md): nunca de toda la base.
+  // Siempre de un grupo (docs/app/coach-y-grupo.md): nunca de toda la base.
   if (userIds.length === 0) return [];
   // Las tres consultas de series y natación cruzan con workout_sessions, así
   // que el filtro por grupo va sobre su user_id.

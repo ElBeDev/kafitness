@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Dict } from "@/i18n";
 
-/** "Al crear tu cuenta aceptas…", bajo el botón de los dos registros (docs/coach-y-grupo.md). */
+/** "Al crear tu cuenta aceptas…", bajo el botón de los dos registros (docs/app/coach-y-grupo.md). */
 export function Consentimiento({ t }: { t: Dict }) {
   const l = t.publico.legal;
   return (

@@ -40,7 +40,7 @@ export async function registerAction(formData: FormData) {
   await createSession(userId);
 
   // Llegó por el link de Karin (/unirse/[code]): queda en su grupo de una
-  // vez, porque una cuenta nueva no tiene coach que cambiar (docs/coach-y-grupo.md).
+  // vez, porque una cuenta nueva no tiene coach que cambiar (docs/app/coach-y-grupo.md).
   const invitacion = await tomarInvitacion();
   if (invitacion) {
     const r = await ligarConCodigo(userId, invitacion, { source: "link" });

@@ -10,7 +10,7 @@ type Db = ReturnType<typeof drizzle<typeof schema>>;
  * de Node, las consultas que una página lanza en paralelo (`Promise.all`)
  * terminaban una tras otra: después de la primera ronda todas viajaban por una
  * sola conexión, y Progreso tardaba lo de 11 consultas seguidas (medido el
- * 2026-10-15, ver docs/arquitectura.md, notas de infra). Un pool propio con varias
+ * 2026-10-15, ver docs/app/arquitectura.md, notas de infra). Un pool propio con varias
  * conexiones HTTP/1.1 vivas las deja ir de verdad en paralelo.
  */
 const pool = new Agent({ connections: 16, keepAliveTimeout: 30_000, allowH2: false });

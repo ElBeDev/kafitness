@@ -99,7 +99,7 @@ export function daysAgo(date: Date, now = new Date()): number {
  * Formato de fecha, siempre en la zona horaria de la app (el servidor corre en
  * UTC). El idioma entra por parámetro: cambiar la app a inglés cambia cómo se
  * escribe la fecha, **no** la zona horaria — esa es la del grupo, no la del
- * usuario (ver docs/arquitectura.md).
+ * usuario (ver docs/app/arquitectura.md).
  */
 export function fmtDate(
   date: Date,

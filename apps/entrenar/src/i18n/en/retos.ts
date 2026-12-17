@@ -1,6 +1,6 @@
 import type { retos as Es } from "../es/retos";
 
-/** Challenges: the group's leaderboard and Karin's challenges (docs/coach-y-grupo.md). */
+/** Challenges: the group's leaderboard and Karin's challenges (docs/app/coach-y-grupo.md). */
 export const retos: typeof Es = {
   titulo: "Challenges",
   subtitulo: "Karin's group",

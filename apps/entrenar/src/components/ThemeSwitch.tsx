@@ -7,9 +7,9 @@ import { useT } from "@/i18n/client";
 type Tema = "sistema" | "claro" | "oscuro";
 
 const OPCIONES: { id: Tema; Icono: typeof Sun }[] = [
-  { id: "sistema", Icono: Smartphone },
   { id: "claro", Icono: Sun },
   { id: "oscuro", Icono: Moon },
+  { id: "sistema", Icono: Smartphone },
 ];
 
 declare global {
@@ -25,8 +25,8 @@ const suscribir = (fn: () => void) => {
   oyentes.add(fn);
   return () => oyentes.delete(fn);
 };
-const leer = (): Tema => (window.__tema?.leer() as Tema) ?? "sistema";
-const enServidor = (): Tema => "sistema";
+const leer = (): Tema => (window.__tema?.leer() as Tema) ?? "claro";
+const enServidor = (): Tema => "claro";
 
 /**
  * Selector de apariencia. El tema lo aplica `themeScript` (que corre antes del

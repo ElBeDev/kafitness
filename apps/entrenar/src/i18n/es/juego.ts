@@ -1,4 +1,4 @@
-/** XP, rangos y medallas (docs/gamificacion.md). */
+/** XP, rangos y medallas (docs/app/gamificacion.md). */
 const fmt = (n: number) => new Intl.NumberFormat("es-AR").format(n);
 
 export const juego = {

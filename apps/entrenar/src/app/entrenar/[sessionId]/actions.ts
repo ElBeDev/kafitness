@@ -49,7 +49,7 @@ export type LogSetResult = { isRecord: boolean };
 /**
  * Guarda la serie y dice si acaba de romper el récord del ejercicio, para que
  * la fila lo celebre en el momento — que es el único instante en que importa
- * (ver docs/arquitectura.md). Sólo cuenta como récord si YA había una
+ * (ver docs/app/arquitectura.md). Sólo cuenta como récord si YA había una
  * marca previa que superar: la primera vez que haces un ejercicio no es "un
  * récord roto", es sólo el primer dato.
  */
@@ -201,7 +201,7 @@ export async function saveNotes(sessionId: string, formData: FormData) {
 /**
  * Marca (o desmarca) un bloque de natación como hecho, con la distancia real
  * si se ajustó. En la pileta el teléfono no entra al agua, así que esto se
- * llena al salir, no serie por serie en vivo (docs/natacion.md).
+ * llena al salir, no serie por serie en vivo (docs/app/natacion.md).
  */
 export async function logSwimBlock(sessionId: string, swimBlockId: string, formData: FormData) {
   await requireOwnedSession(sessionId);

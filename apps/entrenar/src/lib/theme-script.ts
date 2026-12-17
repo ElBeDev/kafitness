@@ -1,15 +1,16 @@
 /**
  * Se inyecta en <head> y corre antes del primer pintado, así que el tema
  * elegido se aplica sin parpadeo. Deja `window.__tema` para que el selector de
- * Perfil lo cambie sin recargar, y sigue al sistema cuando la preferencia es
- * "sistema" (incluso si el sistema cambia con la app abierta).
+ * Perfil lo cambie sin recargar. La app va en claro, como la web, salvo que en
+ * Perfil se elija "oscuro" o "sistema" (que sigue al teléfono, incluso si
+ * cambia con la app abierta).
  */
 export const TEMA_STORAGE_KEY = "kafitness:tema";
 
 export const themeScript = `(function(){
   var K="${TEMA_STORAGE_KEY}";
   var mq=window.matchMedia("(prefers-color-scheme: dark)");
-  function leer(){try{return localStorage.getItem(K)||"sistema"}catch(e){return "sistema"}}
+  function leer(){try{return localStorage.getItem(K)||"claro"}catch(e){return "claro"}}
   function aplicar(){
     var pref=leer();
     var oscuro=pref==="oscuro"||(pref==="sistema"&&mq.matches);

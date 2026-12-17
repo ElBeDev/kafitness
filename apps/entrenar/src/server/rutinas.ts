@@ -4,7 +4,7 @@ import { routineExercises, routines, swimBlocks } from "@/db/schema";
 import { esCoachDe, puedeEditarRutinasDe } from "@/server/acceso";
 
 /**
- * Copiar una rutina a varios alumnos (docs/coach-y-grupo.md): el coach la arma
+ * Copiar una rutina a varios alumnos (docs/app/coach-y-grupo.md): el coach la arma
  * una vez y la reparte. Cada copia es una rutina nueva del alumno, con el
  * mismo nombre, días y contenido, marcada como "De tu coach" (`created_by`).
  * Nunca pisa una rutina existente. Devuelve a cuántos se copió: los destinos

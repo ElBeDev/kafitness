@@ -18,7 +18,7 @@ type Block = {
  * Fila de un bloque planeado en el modo entrenamiento de natación: se marca
  * "Hecho" al salir de la pileta, con la distancia real si se quiere ajustar
  * — no hay logueo en vivo, serie por serie, porque el teléfono no entra al
- * agua (docs/natacion.md).
+ * agua (docs/app/natacion.md).
  */
 export function SwimBlockRow({
   sessionId,

@@ -12,7 +12,7 @@ const linkPrivacidad = (
   </Link>
 );
 
-/** Términos de uso. Borrador para revisión de un abogado (docs/pendientes.md). */
+/** Términos de uso. Borrador para revisión de un abogado (docs/app/pendientes.md). */
 export default function TerminosPage() {
   return (
     <LegalPage
