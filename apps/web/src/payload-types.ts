@@ -1614,6 +1614,9 @@ export interface Link {
         )
       | null;
     tamano?: ('60' | '80' | '90' | '110' | '125' | '150') | null;
+    /**
+     * Si la tipografía no tiene ese grosor, se usa una parecida que sí.
+     */
     grosor?: ('300' | '400' | '500' | '600' | '700' | '800') | null;
     caja?: ('mayusculas' | 'normal') | null;
     color?: ('#201C18' | '#9E4F6B' | '#B4587A' | '#80602F' | '#6B625B') | null;
@@ -1635,6 +1638,9 @@ export interface Link {
         )
       | null;
     tamano?: ('60' | '80' | '90' | '110' | '125' | '150') | null;
+    /**
+     * Si la tipografía no tiene ese grosor, se usa una parecida que sí.
+     */
     grosor?: ('300' | '400' | '500' | '600' | '700' | '800') | null;
     caja?: ('mayusculas' | 'normal') | null;
     color?: ('#201C18' | '#9E4F6B' | '#B4587A' | '#80602F' | '#6B625B') | null;
@@ -1672,6 +1678,9 @@ export interface Link {
         )
       | null;
     tamano?: ('60' | '80' | '90' | '110' | '125' | '150') | null;
+    /**
+     * Si la tipografía no tiene ese grosor, se usa una parecida que sí.
+     */
     grosor?: ('300' | '400' | '500' | '600' | '700' | '800') | null;
     caja?: ('mayusculas' | 'normal') | null;
     color?: ('#201C18' | '#9E4F6B' | '#B4587A' | '#80602F' | '#6B625B') | null;
@@ -1706,6 +1715,9 @@ export interface Portada {
           )
         | null;
       tamano?: ('60' | '80' | '90' | '110' | '125' | '150') | null;
+      /**
+       * Si la tipografía no tiene ese grosor, se usa una parecida que sí.
+       */
       grosor?: ('300' | '400' | '500' | '600' | '700' | '800') | null;
       caja?: ('mayusculas' | 'normal') | null;
       color?: ('#201C18' | '#9E4F6B' | '#B4587A' | '#80602F' | '#6B625B') | null;
@@ -1729,6 +1741,9 @@ export interface Portada {
           )
         | null;
       tamano?: ('60' | '80' | '90' | '110' | '125' | '150') | null;
+      /**
+       * Si la tipografía no tiene ese grosor, se usa una parecida que sí.
+       */
       grosor?: ('300' | '400' | '500' | '600' | '700' | '800') | null;
       caja?: ('mayusculas' | 'normal') | null;
       color?: ('#201C18' | '#9E4F6B' | '#B4587A' | '#80602F' | '#6B625B') | null;
@@ -1750,6 +1765,9 @@ export interface Portada {
           )
         | null;
       tamano?: ('60' | '80' | '90' | '110' | '125' | '150') | null;
+      /**
+       * Si la tipografía no tiene ese grosor, se usa una parecida que sí.
+       */
       grosor?: ('300' | '400' | '500' | '600' | '700' | '800') | null;
       caja?: ('mayusculas' | 'normal') | null;
       color?: ('#201C18' | '#9E4F6B' | '#B4587A' | '#80602F' | '#6B625B') | null;
@@ -1776,6 +1794,9 @@ export interface Portada {
           )
         | null;
       tamano?: ('60' | '80' | '90' | '110' | '125' | '150') | null;
+      /**
+       * Si la tipografía no tiene ese grosor, se usa una parecida que sí.
+       */
       grosor?: ('300' | '400' | '500' | '600' | '700' | '800') | null;
       caja?: ('mayusculas' | 'normal') | null;
       color?: ('#201C18' | '#9E4F6B' | '#B4587A' | '#80602F' | '#6B625B') | null;
@@ -1800,6 +1821,9 @@ export interface Portada {
           )
         | null;
       tamano?: ('60' | '80' | '90' | '110' | '125' | '150') | null;
+      /**
+       * Si la tipografía no tiene ese grosor, se usa una parecida que sí.
+       */
       grosor?: ('300' | '400' | '500' | '600' | '700' | '800') | null;
       caja?: ('mayusculas' | 'normal') | null;
       color?: ('#201C18' | '#9E4F6B' | '#B4587A' | '#80602F' | '#6B625B') | null;
@@ -1824,6 +1848,9 @@ export interface Portada {
           )
         | null;
       tamano?: ('60' | '80' | '90' | '110' | '125' | '150') | null;
+      /**
+       * Si la tipografía no tiene ese grosor, se usa una parecida que sí.
+       */
       grosor?: ('300' | '400' | '500' | '600' | '700' | '800') | null;
       caja?: ('mayusculas' | 'normal') | null;
       color?: ('#201C18' | '#9E4F6B' | '#B4587A' | '#80602F' | '#6B625B') | null;
@@ -1844,6 +1871,9 @@ export interface Portada {
           )
         | null;
       tamano?: ('60' | '80' | '90' | '110' | '125' | '150') | null;
+      /**
+       * Si la tipografía no tiene ese grosor, se usa una parecida que sí.
+       */
       grosor?: ('300' | '400' | '500' | '600' | '700' | '800') | null;
       caja?: ('mayusculas' | 'normal') | null;
       color?: ('#201C18' | '#9E4F6B' | '#B4587A' | '#80602F' | '#6B625B') | null;
@@ -1874,6 +1904,9 @@ export interface Portada {
           )
         | null;
       tamano?: ('60' | '80' | '90' | '110' | '125' | '150') | null;
+      /**
+       * Si la tipografía no tiene ese grosor, se usa una parecida que sí.
+       */
       grosor?: ('300' | '400' | '500' | '600' | '700' | '800') | null;
       caja?: ('mayusculas' | 'normal') | null;
       color?: ('#201C18' | '#9E4F6B' | '#B4587A' | '#80602F' | '#6B625B') | null;
@@ -1901,6 +1934,9 @@ export interface Portada {
           )
         | null;
       tamano?: ('60' | '80' | '90' | '110' | '125' | '150') | null;
+      /**
+       * Si la tipografía no tiene ese grosor, se usa una parecida que sí.
+       */
       grosor?: ('300' | '400' | '500' | '600' | '700' | '800') | null;
       caja?: ('mayusculas' | 'normal') | null;
       color?: ('#201C18' | '#9E4F6B' | '#B4587A' | '#80602F' | '#6B625B') | null;
@@ -1921,6 +1957,9 @@ export interface Portada {
           )
         | null;
       tamano?: ('60' | '80' | '90' | '110' | '125' | '150') | null;
+      /**
+       * Si la tipografía no tiene ese grosor, se usa una parecida que sí.
+       */
       grosor?: ('300' | '400' | '500' | '600' | '700' | '800') | null;
       caja?: ('mayusculas' | 'normal') | null;
       color?: ('#201C18' | '#9E4F6B' | '#B4587A' | '#80602F' | '#6B625B') | null;
@@ -1945,6 +1984,9 @@ export interface Portada {
           )
         | null;
       tamano?: ('60' | '80' | '90' | '110' | '125' | '150') | null;
+      /**
+       * Si la tipografía no tiene ese grosor, se usa una parecida que sí.
+       */
       grosor?: ('300' | '400' | '500' | '600' | '700' | '800') | null;
       caja?: ('mayusculas' | 'normal') | null;
       color?: ('#201C18' | '#9E4F6B' | '#B4587A' | '#80602F' | '#6B625B') | null;
@@ -1980,6 +2022,9 @@ export interface Portada {
           )
         | null;
       tamano?: ('60' | '80' | '90' | '110' | '125' | '150') | null;
+      /**
+       * Si la tipografía no tiene ese grosor, se usa una parecida que sí.
+       */
       grosor?: ('300' | '400' | '500' | '600' | '700' | '800') | null;
       caja?: ('mayusculas' | 'normal') | null;
       color?: ('#201C18' | '#9E4F6B' | '#B4587A' | '#80602F' | '#6B625B') | null;
@@ -2000,6 +2045,9 @@ export interface Portada {
           )
         | null;
       tamano?: ('60' | '80' | '90' | '110' | '125' | '150') | null;
+      /**
+       * Si la tipografía no tiene ese grosor, se usa una parecida que sí.
+       */
       grosor?: ('300' | '400' | '500' | '600' | '700' | '800') | null;
       caja?: ('mayusculas' | 'normal') | null;
       color?: ('#201C18' | '#9E4F6B' | '#B4587A' | '#80602F' | '#6B625B') | null;
@@ -2033,6 +2081,9 @@ export interface Portada {
           )
         | null;
       tamano?: ('60' | '80' | '90' | '110' | '125' | '150') | null;
+      /**
+       * Si la tipografía no tiene ese grosor, se usa una parecida que sí.
+       */
       grosor?: ('300' | '400' | '500' | '600' | '700' | '800') | null;
       caja?: ('mayusculas' | 'normal') | null;
       color?: ('#201C18' | '#9E4F6B' | '#B4587A' | '#80602F' | '#6B625B') | null;
@@ -2053,6 +2104,9 @@ export interface Portada {
           )
         | null;
       tamano?: ('60' | '80' | '90' | '110' | '125' | '150') | null;
+      /**
+       * Si la tipografía no tiene ese grosor, se usa una parecida que sí.
+       */
       grosor?: ('300' | '400' | '500' | '600' | '700' | '800') | null;
       caja?: ('mayusculas' | 'normal') | null;
       color?: ('#201C18' | '#9E4F6B' | '#B4587A' | '#80602F' | '#6B625B') | null;
@@ -2077,6 +2131,9 @@ export interface Portada {
           )
         | null;
       tamano?: ('60' | '80' | '90' | '110' | '125' | '150') | null;
+      /**
+       * Si la tipografía no tiene ese grosor, se usa una parecida que sí.
+       */
       grosor?: ('300' | '400' | '500' | '600' | '700' | '800') | null;
       caja?: ('mayusculas' | 'normal') | null;
       color?: ('#201C18' | '#9E4F6B' | '#B4587A' | '#80602F' | '#6B625B') | null;
@@ -2098,6 +2155,9 @@ export interface Portada {
           )
         | null;
       tamano?: ('60' | '80' | '90' | '110' | '125' | '150') | null;
+      /**
+       * Si la tipografía no tiene ese grosor, se usa una parecida que sí.
+       */
       grosor?: ('300' | '400' | '500' | '600' | '700' | '800') | null;
       caja?: ('mayusculas' | 'normal') | null;
       color?: ('#201C18' | '#9E4F6B' | '#B4587A' | '#80602F' | '#6B625B') | null;
@@ -2122,7 +2182,7 @@ export interface Diseno {
    */
   letraTitulos: 'anton' | 'bebas' | 'oswald' | 'montserrat' | 'playfair' | 'cormorant';
   /**
-   * Anton y Bebas Neue tienen un solo grosor: ahí no cambia nada.
+   * Anton y Bebas Neue traen un solo grosor: si elegís uno más liviano se usa Oswald, que tiene la misma forma.
    */
   grosorTitulos: '300' | '400' | '500' | '600' | '700' | '800';
   tamanoTitulos: '70' | '85' | '100' | '112';

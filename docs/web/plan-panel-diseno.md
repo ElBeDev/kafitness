@@ -92,6 +92,10 @@ texto tiene que poder cambiarse solo.
 - [x] Migración, vista previa probada en un navegador, prueba en 19 de 19 y build.
 - [x] Publicar, con el visto bueno. En línea desde el 17 de diciembre de 2026 (commit `aa8abca`).
 
+- [x] Arreglo tras el primer uso real: «Fino» no hacía nada porque la letra
+      original trae un solo grosor. Ahora el grosor elegido se respeta siempre,
+      cambiando a una tipografía parecida si hace falta.
+
 Son 20 desplegables: 17 en Portada y 3 en Página de inicio. El campo del panel está
 en `src/globals/letra.ts` y lo aplica `src/sitio/letra.ts`.
 

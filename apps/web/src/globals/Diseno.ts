@@ -56,7 +56,7 @@ export const Diseno: GlobalConfig = {
               defaultValue: '400',
               required: true,
               options: [...GROSORES],
-              admin: { isClearable: false, description: 'Anton y Bebas Neue tienen un solo grosor: ahí no cambia nada.' },
+              admin: { isClearable: false, description: 'Anton y Bebas Neue traen un solo grosor: si elegís uno más liviano se usa Oswald, que tiene la misma forma.' },
             },
             {
               name: 'tamanoTitulos',

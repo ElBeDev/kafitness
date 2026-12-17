@@ -1,7 +1,7 @@
 import type React from 'react'
 
 import type { Diseno } from '@/payload-types'
-import { LETRAS_TEXTO, LETRAS_TITULOS } from './opciones'
+import { LETRAS, LETRAS_TEXTO, LETRAS_TITULOS, conGrosor } from './opciones'
 
 /**
  * Lo elegido en Diseño, como variables de CSS para el <html>. Las hojas de
@@ -9,10 +9,14 @@ import { LETRAS_TEXTO, LETRAS_TITULOS } from './opciones'
  * usan el diseño original.
  */
 export function estiloDe(d: Diseno | null | undefined): React.CSSProperties {
-  const titulos = LETRAS_TITULOS[(d?.letraTitulos ?? 'anton') as keyof typeof LETRAS_TITULOS] ?? LETRAS_TITULOS.anton
+  const pedida = ((d?.letraTitulos ?? 'anton') in LETRAS_TITULOS ? d?.letraTitulos ?? 'anton' : 'anton') as keyof typeof LETRAS_TITULOS
+  const pesoPedido = Number(d?.grosorTitulos ?? 400) || 400
+  // «Normal» es el valor de fábrica: ahí la letra queda tal cual.
+  const resuelta = pesoPedido === 400 ? { nombre: pedida, peso: LETRAS_TITULOS[pedida].pesos[0] } : conGrosor(pedida, pesoPedido)
+  const titulos = LETRAS[resuelta.nombre]
   const texto = LETRAS_TEXTO[(d?.letraTexto ?? 'instrument') as keyof typeof LETRAS_TEXTO] ?? LETRAS_TEXTO.instrument
   const [min, max] = titulos.pesos
-  const peso = Math.min(max, Math.max(min, Number(d?.grosorTitulos ?? 400) || 400))
+  const peso = Math.min(max, Math.max(min, pesoPedido === 400 ? Math.max(min, 400) : resuelta.peso))
   const escala = (Number(d?.tamanoTitulos ?? 100) || 100) / 100 / titulos.ancho
   const acento = d?.acento || '#9E4F6B'
   return {

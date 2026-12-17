@@ -100,3 +100,16 @@ export const COLORES = [
 ] as const
 
 export type NombreLetra = keyof typeof LETRAS
+
+/**
+ * Anton y Bebas Neue traen un solo grosor. Si a un texto con una de ellas se le
+ * pide uno más liviano, se usa Oswald, que tiene la misma forma condensada y
+ * todos los grosores. De «Negrita» para arriba queda la original, que ya es la
+ * más gruesa.
+ */
+export function conGrosor(nombre: NombreLetra, peso: number): { nombre: NombreLetra; peso: number } {
+  const [min, max] = LETRAS[nombre].pesos
+  if (min !== max) return { nombre, peso: Math.min(max, Math.max(min, peso)) }
+  if (peso >= 700) return { nombre, peso: min }
+  return { nombre: 'oswald', peso: Math.max(LETRAS.oswald.pesos[0], peso) }
+}

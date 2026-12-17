@@ -43,7 +43,16 @@ export const letra = (name: string, label: string): Field => ({
         {
           type: 'row',
           fields: [
-            { name: 'grosor', type: 'select', label: 'Grosor', options: [...GROSORES], admin: { placeholder: COMO_ESTA } },
+            {
+              name: 'grosor',
+              type: 'select',
+              label: 'Grosor',
+              options: [...GROSORES],
+              admin: {
+                placeholder: COMO_ESTA,
+                description: 'Si la tipografía no tiene ese grosor, se usa una parecida que sí.',
+              },
+            },
             { name: 'caja', type: 'select', label: 'Mayúsculas', options: [...CAJAS], admin: { placeholder: COMO_ESTA } },
             { name: 'color', type: 'select', label: 'Color', options: [...COLORES], admin: { placeholder: COMO_ESTA } },
           ],

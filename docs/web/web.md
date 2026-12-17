@@ -68,6 +68,10 @@ diseño («más chico», «más grande»), así sigue adaptándose al celular.
 - El campo es `letra()` en `src/globals/letra.ts`; para sumarle un «Letra» a otro
   texto se agrega ahí donde está su campo y se aplica en la página con
   `letraDeTitulo` o `letraDeTexto` (`src/sitio/letra.ts`).
+- El grosor elegido manda. Anton y Bebas Neue traen un solo grosor: si se pide uno
+  más liviano se usa Oswald, que tiene la misma forma (`conGrosor`, en
+  `src/sitio/opciones.ts`). En los textos comunes, para «Fino» y «Extra negrita»
+  se usa Hanken.
 - Todo sale de listas cerradas (`src/sitio/opciones.ts`). Cada tipografía sabe
   cuánto más ancha es que la original y los títulos se achican solos para seguir
   entrando. Para sumar una: agregarla en `opciones.ts` y en `src/sitio/fuentes.ts`.
