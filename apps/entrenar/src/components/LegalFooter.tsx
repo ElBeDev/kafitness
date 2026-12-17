@@ -8,7 +8,6 @@ export function LegalFooter({ t }: { t: Dict }) {
   const enlaces = [
     { href: whatsappDeKarin(t.acceso.portada.mensajeWhatsapp), label: "WhatsApp" },
     { href: MARCA.instagram, label: "Instagram" },
-    { href: MARCA.sitio, label: "kafitness.com.ar" },
   ];
   return (
     <footer className="flex flex-col items-center gap-2 text-center text-[13px] text-muted">

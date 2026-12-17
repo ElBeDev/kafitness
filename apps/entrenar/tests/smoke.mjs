@@ -313,8 +313,11 @@ async function main() {
     check("search in Spanish", cards > 0, `${cards} resultados`);
     await matches.first().click();
     await page.click("text=Agregar a la rutina");
-    await page.waitForTimeout(1500);
-    check("add exercise", (await page.textContent("body")).includes("Empezar entrenamiento"));
+    // El botón aparece cuando la rutina ya tiene el ejercicio. Una espera fija
+    // perdía la carrera contra la base cuando tarda (igual que la búsqueda).
+    const empezar = page.getByText("Empezar entrenamiento").first();
+    await empezar.waitFor({ timeout: 15000 }).catch(() => {});
+    check("add exercise", await empezar.isVisible());
 
     await page.click("text=Empezar entrenamiento");
     await page.waitForURL(/\/entrenar\//);
@@ -323,10 +326,11 @@ async function main() {
     await page.locator('input[name="load"]').first().fill("40");
     await page.locator('input[name="reps"]').first().fill("10");
     await page.locator("form[data-exercise] button[type=submit]").first().click();
-    await page.waitForFunction(() => !document.querySelector('button[aria-label="Guardando serie"]'), null, { timeout: 15000 });
-    await page.waitForTimeout(500);
-    const done = await page.locator("form[data-exercise] button.bg-sets").count();
-    check("log a set", done >= 1);
+    // La serie queda hecha cuando su botón pasa a dorado. Mirar sólo que no
+    // diga «Guardando» pasaba de largo si todavía no había empezado a guardar.
+    const hecha = page.locator("form[data-exercise] button.bg-sets").first();
+    await hecha.waitFor({ timeout: 15000 }).catch(() => {});
+    check("log a set", (await page.locator("form[data-exercise] button.bg-sets").count()) >= 1);
 
     await page.click("text=Terminar entrenamiento");
     await page.waitForURL(/\/progreso/);
