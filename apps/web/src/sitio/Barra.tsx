@@ -6,19 +6,27 @@ import React, { useEffect, useState } from 'react'
 
 import { Carrito } from '@/tienda/Carrito'
 import { Flecha } from './Iconos'
+import { Letras } from './Titular'
 
 type Item = { id?: string | null; texto: string; url: string }
 
-/** La barra del sitio original, con la tienda y el carrito sumados. */
+/** Firma, menú y carrito. Se esconde al bajar y vuelve al subir. */
 export function Barra({ menu, whatsapp, whatsappCorto }: { menu: Item[]; whatsapp: string; whatsappCorto: string }) {
   const pathname = usePathname()
   const [abierto, setAbierto] = useState(false)
   const [bajo, setBajo] = useState(false)
-  // Sólo la portada tiene la foto detrás de la barra.
+  const [oculta, setOculta] = useState(false)
   const enPortada = pathname === '/'
 
   useEffect(() => {
-    const onScroll = () => setBajo(window.scrollY > 40)
+    let antes = window.scrollY
+    const onScroll = () => {
+      const y = window.scrollY
+      setBajo(y > 40)
+      if (Math.abs(y - antes) < 6) return
+      setOculta(y > antes && y > 300)
+      antes = y
+    }
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setAbierto(false)
     window.addEventListener('scroll', onScroll, { passive: true })
     document.addEventListener('keydown', onKey)
@@ -36,26 +44,26 @@ export function Barra({ menu, whatsapp, whatsappCorto }: { menu: Item[]; whatsap
     }
   }, [abierto])
 
-  const clases = ['nav', abierto && 'open', (bajo || !enPortada) && 'scrolled'].filter(Boolean).join(' ')
+  const clases = ['nav', abierto && 'open', bajo && 'scrolled', oculta && !abierto && 'oculta'].filter(Boolean).join(' ')
 
   return (
     <>
       <nav className={clases}>
         <Link href={enPortada ? '#top' : '/'} className="nav__brand">
-          Karin <b>Schröder</b>
+          Karin Schröder
         </Link>
+        <div className="nav__links">
+          {menu.map((i) => (
+            <Link key={i.id ?? i.url} href={i.url}>
+              <Letras texto={i.texto} />
+            </Link>
+          ))}
+        </div>
         <div className="nav__lado">
-          <div className="nav__links">
-            {menu.map((i) => (
-              <Link key={i.id ?? i.url} href={i.url}>
-                {i.texto}
-              </Link>
-            ))}
-            <a className="btn-cta" href={whatsapp} target="_blank" rel="noopener">
-              Escribime
-              <Flecha />
-            </a>
-          </div>
+          <a className="btn-linea nav__cta" href={whatsapp} target="_blank" rel="noopener">
+            Escribime
+            <Flecha />
+          </a>
           <Carrito />
           <button
             type="button"

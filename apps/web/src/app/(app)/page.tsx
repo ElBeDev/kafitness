@@ -1,150 +1,160 @@
 import Image from 'next/image'
 import React from 'react'
 
-import { Flecha, Icono } from '@/sitio/Iconos'
-import { Resaltado } from '@/sitio/Resaltado'
 import { srcDe } from '@/lib/imagen'
+import { Escribile } from '@/sitio/Escribile'
+import { Flecha, FlechaLarga, Icono } from '@/sitio/Iconos'
+import { Testimonios } from '@/sitio/Testimonios'
+import { Letras, Parrafo, Titular } from '@/sitio/Titular'
 import { getAjustes, getPortada, linkWhatsapp } from '@/sitio/datos'
 
-/** La portada del sitio original, con sus mismas secciones y clases. */
+const Etiqueta = ({ children }: { children: React.ReactNode }) => <p className="etiqueta reveal">{children}</p>
+
+/** La portada. Los textos y la foto salen del panel (src/globals/Portada.ts). */
 export default async function Portada() {
   const [p, ajustes] = await Promise.all([getPortada(), getAjustes()])
   const wa = (mensaje: string) => linkWhatsapp(ajustes.whatsapp, mensaje)
   const { inicio, sobreMi, metodo, servicios, testimonios, cierre } = p
+  const foto = srcDe(inicio.foto) ?? '/karin.jpg'
+  const [entrada = '', ...resto] = sobreMi.texto.split(/\n\s*\n/)
+  const cinta = inicio.boton.replace(/^¡|[\s.!]+$/g, '')
 
   return (
     <>
       <header className="hero" id="top">
-        <div className="hero__type">
-          <span className="eyebrow reveal">{inicio.antetitulo}</span>
-          <h1 className="hero__title">
-            <span className="reveal" data-delay="1">{inicio.titulo1}</span>
-            <span className="reveal" data-delay="2">{inicio.titulo2}</span>
-            <span className="hl reveal" data-delay="3">{inicio.titulo3}</span>
-          </h1>
-          <div className="hero__foot reveal" data-delay="3">
-            <p className="hero__sub">{inicio.bajada}</p>
-            <div className="hero__actions">
-              <a className="btn-cta" href={wa(inicio.botonMensaje)} target="_blank" rel="noopener">
-                {inicio.boton}
-                <Flecha />
-              </a>
-              <a className="btn-ghost" href="#metodo">Cómo trabajo</a>
-            </div>
-          </div>
-        </div>
-        <figure className="hero__media">
+        {/* La misma foto, desenfocada, continúa la pared hasta el otro borde. */}
+        <div className="hero__fondo" aria-hidden><Image src={foto} alt="" fill /></div>
+        <div className="hero__media">
           <Image
-            src={srcDe(inicio.foto) ?? '/karin.jpg'}
+            src={foto}
             alt="Karin Schröder, Coach Fitness y Personal Trainer"
             fill
             priority
-            sizes="(max-width: 767px) 100vw, min(46vw, 640px)"
+            sizes="(max-width: 899px) 100vw, 52vw"
           />
-          <span className="hero__tag">{inicio.etiqueta}</span>
-        </figure>
+        </div>
+        <div className="hero__cuerpo">
+          <Titular como="h1" className="hero__title" lineas={[inicio.titulo1, inicio.titulo2, inicio.titulo3]} />
+          <div className="hero__intro">
+            <div className="reveal">
+              <p className="hero__antetitulo">{inicio.antetitulo}</p>
+              <p className="hero__sub">{inicio.bajada}</p>
+            </div>
+            <a className="btn-cta btn-cta--grande reveal" href={wa(inicio.botonMensaje)} target="_blank" rel="noopener">
+              {inicio.boton}
+              <Flecha />
+            </a>
+          </div>
+          <div className="ficha reveal">
+            <Image src="/karin-avatar.jpg" alt="" width={60} height={60} />
+            <p>
+              Karin Schröder
+              <span>{inicio.etiqueta}</span>
+            </p>
+            <div>
+              <a className="redondo" href={wa(inicio.botonMensaje)} target="_blank" rel="noopener" aria-label="WhatsApp">
+                <Icono nombre="whatsapp" />
+              </a>
+              <a className="redondo" href={`mailto:${ajustes.mail}`} aria-label="Mail">
+                <Icono nombre="mail" />
+              </a>
+            </div>
+          </div>
+        </div>
       </header>
 
-      <section className="section about" id="sobre">
-        <div className="wrap about__grid">
-          <div className="about__intro reveal">
-            <p className="about__lead"><Resaltado texto={sobreMi.frase} /></p>
+      <section className="section" id="sobre">
+        <div className="wrap fila">
+          <Etiqueta>Sobre mí</Etiqueta>
+          <Titular lineas={sobreMi.frase} className="titular--largo" />
+        </div>
+        <div className="wrap about">
+          {Boolean(sobreMi.datos?.length) && (
+            <dl className="datos reveal">
+              {sobreMi.datos?.map((d) => (
+                <div key={d.id ?? d.detalle}>
+                  <dt>{d.detalle}</dt>
+                  <dd>{d.numero}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
+          <div className="about__lado">
+            <Parrafo className="entrada" texto={entrada} />
+            <div className="about__texto">
+              {resto.map((parrafo, i) => <Parrafo key={i} texto={parrafo} />)}
+            </div>
           </div>
-          <div className="about__body reveal" data-delay="1">
-            {sobreMi.texto.split(/\n\s*\n/).map((parrafo, i) => <p key={i}>{parrafo}</p>)}
+        </div>
+      </section>
+
+      <section className="section" id="servicios">
+        <div className="wrap fila">
+          <div className="fila__lado">
+            <Etiqueta>Servicios</Etiqueta>
+            <h2 className="reveal">{servicios.titulo}</h2>
           </div>
-          <div className="about__stats reveal" data-delay="1">
-            {sobreMi.datos?.map((d) => (
-              <div className="stat" key={d.id ?? d.detalle}>
-                <b>{d.numero}</b>
-                <span>{d.detalle}</span>
-              </div>
+          <div className="servicios">
+            {[servicios.principal, servicios.secundario].map((s, i) => (
+              <details className="servicio" key={i} name="servicios" open={i === 0}>
+                <summary>
+                  <h3><Letras texto={s.titulo} /></h3>
+                  <FlechaLarga />
+                </summary>
+                <div className="servicio__cuerpo">
+                  <p>{s.texto}</p>
+                  <a className="btn-cta" href={wa(s.mensaje)} target="_blank" rel="noopener">
+                    {s.boton}
+                    <Flecha />
+                  </a>
+                </div>
+              </details>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="section section--ink method" id="metodo">
-        <div className="wrap">
-          <div className="method__head reveal">
-            <h2><Resaltado texto={metodo.titulo} como="i" /></h2>
-          </div>
+      <section className="section" id="metodo">
+        <div className="wrap fila">
+          <Etiqueta>Método</Etiqueta>
+          <Titular lineas={metodo.titulo} />
+        </div>
+        <div className="wrap pilares">
           {metodo.pilares?.map((pilar, i) => (
-            <article className={`prow reveal${i % 2 ? ' prow--flip' : ''}`} key={pilar.id ?? pilar.titulo}>
-              <span className="prow__n">{String(i + 1).padStart(2, '0')}</span>
-              <div className="prow__body">
-                <h3>{pilar.titulo}</h3>
-                <p>{pilar.texto}</p>
-              </div>
+            <article className="pilar" key={pilar.id ?? pilar.titulo}>
+              <span className="pilar__n reveal">{String(i + 1).padStart(2, '0')}</span>
+              <h3 className="reveal">{pilar.titulo}</h3>
+              <Parrafo texto={pilar.texto} />
             </article>
           ))}
         </div>
+        <div className="wrap"><Parrafo alBajar texto={metodo.frase} /></div>
       </section>
 
-      <section className="section statement">
-        <p className="statement__text reveal"><Resaltado texto={metodo.frase} como="span" className="hl2" /></p>
-      </section>
-
-      <section className="section section--tint serv" id="servicios">
-        <div className="wrap">
-          <div className="serv__head reveal"><h2>{servicios.titulo}</h2></div>
-          <div className="serv__layout">
-            <article className="serv-feature reveal">
-              <div className="serv-feature__top">
-                <span className="serv__n">01</span>
-                <h3>{servicios.principal.titulo}</h3>
-              </div>
-              <p>{servicios.principal.texto}</p>
-              <a className="btn-cta" href={wa(servicios.principal.mensaje)} target="_blank" rel="noopener">
-                {servicios.principal.boton}
-                <Flecha />
-              </a>
-            </article>
-            <aside className="serv-aside reveal" data-delay="1">
-              <span className="serv__n">02</span>
-              <h3>{servicios.secundario.titulo}</h3>
-              <p>{servicios.secundario.texto}</p>
-              <a className="serv-card__link" href={wa(servicios.secundario.mensaje)} target="_blank" rel="noopener">
-                {servicios.secundario.boton} →
-              </a>
-            </aside>
+      {Boolean(testimonios.lista?.length) && (
+        <section className="section" id="testimonios">
+          <div className="wrap fila">
+            <Etiqueta>Testimonios</Etiqueta>
+            <Titular lineas="Esto dicen quienes entrenan conmigo" />
           </div>
-        </div>
-      </section>
+          <div className="wrap"><Testimonios lista={testimonios.lista!} /></div>
+        </section>
+      )}
 
-      <section className="section testi" id="testimonios">
-        <div className="wrap">
-          {testimonios.lista?.length ? (
-            <div className="testi__lista">
-              {testimonios.lista.map((t) => (
-                <figure className="quote reveal" key={t.id ?? t.nombre}>
-                  <blockquote>{t.texto}</blockquote>
-                  <figcaption><b>{t.nombre.charAt(0)}</b> {t.nombre}</figcaption>
-                </figure>
-              ))}
-            </div>
-          ) : (
-            <p className="testi__pending reveal"><Resaltado texto={testimonios.sinTestimonios} como="i" /></p>
-          )}
+      <div className="cinta" aria-hidden>
+        <div>
+          {Array.from({ length: 6 }, (_, i) => <span key={i}>{cinta}<i>!</i></span>)}
         </div>
-      </section>
+      </div>
 
-      <section className="section section--ink cta" id="contacto">
-        <div className="wrap reveal">
-          <h2>{cierre.titulo1}<br /><i>{cierre.titulo2}</i></h2>
-          <div className="cta__row">
-            <p>{cierre.texto}</p>
-            <div className="cta__actions">
-              <a className="btn-light" href={wa(cierre.mensaje)} target="_blank" rel="noopener">
-                <Icono nombre="whatsapp" fill="currentColor" width={18} height={18} />
-                {cierre.boton}
-              </a>
-              {ajustes.instagram && (
-                <a className="btn-outline-light" href={ajustes.instagram} target="_blank" rel="noopener">Ver Instagram</a>
-              )}
-            </div>
-          </div>
-          <p className="cta__mail">O por mail: <a href={`mailto:${ajustes.mail}`}>{ajustes.mail}</a></p>
+      <section className="cierre" id="contacto">
+        <div className="fila">
+          <Etiqueta>Contacto</Etiqueta>
+          <Titular lineas={[cierre.titulo1, cierre.titulo2]} />
+        </div>
+        <div className="cierre__pie">
+          <Parrafo className="entrada" texto={cierre.texto} />
+          <Escribile numero={ajustes.whatsapp} mensaje={cierre.mensaje} boton={cierre.boton} />
         </div>
       </section>
     </>

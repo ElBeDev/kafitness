@@ -68,7 +68,7 @@ src/globals/        Portada, Links y Ajustes, con los textos originales por omis
 src/collections/    Productos, categorías, páginas, imágenes y equipo
 src/plugins/        Configuración de la tienda, los formularios y las fotos
 src/pagos/          Medios de pago y validación de la compra
-src/sitio/          El sitio original: estilos, barra, pie y animaciones
+src/sitio/          Estilos, letras, barra, pie, titulares y animaciones
 src/tienda/         Componentes y estilos de la tienda
 src/panel/          Logo y bienvenida del panel
 src/app/(app)/      Páginas del sitio y la tienda
@@ -76,8 +76,28 @@ src/app/(enlaces)/  /links, sin barra ni pie
 src/migrations/     Cambios de la base
 ```
 
-`src/sitio/sitio.css` es la hoja de estilos del sitio original, sin tocar. Lo nuevo
-va en `src/tienda/tienda.css`.
+## Diseño
+
+Toma como referencia <https://www.sebastianlundberg.dk>, con los colores y los
+textos de Karin. Las letras están en [marca.md](./marca.md).
+
+- `src/sitio/sitio.css` tiene la base y la portada; `src/tienda/tienda.css`, la
+  tienda.
+- **Todo el sitio es una sola superficie de tinta.** No se alternan secciones
+  claras y oscuras. El único bloque de color es el panel de contacto, que da
+  vuelta `--texto`, `--suave`, `--raya` y `--acento`: usar esas variables y no un
+  color fijo.
+- **El rosa va en cosas chicas** (puntos, números, la entrada de «Sobre mí»),
+  nunca en una palabra suelta de un título. La excepción es la frase grande del
+  método, que se enciende al bajar.
+- **`.fila`** pone la etiqueta a la izquierda y el contenido a la derecha.
+- `src/sitio/Titular.tsx` mueve los textos: `Titular` letra por letra, `Parrafo`
+  palabra por palabra y `Letras` para los enlaces que giran.
+- Anton va apretada (`letter-spacing: -0.032em`) y tiene un solo peso: no ponerle
+  negrita. Con menos de 1.13 de interlineado, las tildes tocan la línea de arriba.
+- La cinta repite el texto del botón principal de la portada.
+- El formulario de contacto no guarda nada: arma el mensaje y abre WhatsApp.
+- Sin testimonios cargados, la sección no aparece.
 
 ## Desarrollo
 

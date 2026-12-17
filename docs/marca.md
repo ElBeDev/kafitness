@@ -25,8 +25,14 @@ Frases del sitio que usa la app:
 
 ## 2. Letras y colores
 
-- **Bricolage Grotesque** para títulos y números grandes.
-- **Hanken Grotesk** para todo lo demás.
+| | App | Web |
+|---|---|---|
+| Títulos y números grandes | **Bricolage Grotesque** | **Anton**, en mayúsculas |
+| Acentos: etiquetas, entradas, precios | — | **Roboto Serif** ancha y fina |
+| Todo lo demás | **Hanken Grotesk** | **Instrument Sans** |
+
+Los colores son los mismos en las dos, pero la web usa sólo tres: tinta de fondo,
+crema para la letra y rosa claro como único acento.
 
 | Color | Valor | Uso en el sitio |
 |---|---|---|
@@ -35,7 +41,7 @@ Frases del sitio que usa la app:
 | Tinta | `#201C18` | Texto y secciones oscuras |
 | Rosa profundo | `#9E4F6B` | Acento |
 | Rosa | `#C2748C` | Acento vivo |
-| Rosa claro | `#EDA9BE` | Acento sobre foto u oscuro |
+| Rosa claro | `#EDA9BE` | Acento sobre foto u oscuro. En la web, el único acento |
 | Dorado | `#B0894F` | Apoyo |
 | Dorado suave | `#D0B584` | Apoyo sobre oscuro |
 

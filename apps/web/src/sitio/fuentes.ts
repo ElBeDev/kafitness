@@ -1,7 +1,9 @@
-import { Bricolage_Grotesque, Hanken_Grotesk } from 'next/font/google'
+import { Anton, Instrument_Sans, Roboto_Serif } from 'next/font/google'
 
-// Las letras del sitio de Karin (docs/marca.md).
-const bricolage = Bricolage_Grotesque({ variable: '--font-bricolage', subsets: ['latin'], axes: ['opsz'] })
-const hanken = Hanken_Grotesk({ variable: '--font-hanken', subsets: ['latin'] })
+// Las letras de la web (docs/marca.md): Anton para los titulares, Roboto Serif
+// ancha y fina para los acentos e Instrument Sans para leer.
+const titulares = Anton({ variable: '--font-titulares', subsets: ['latin'], weight: '400' })
+const acentos = Roboto_Serif({ variable: '--font-acentos', subsets: ['latin'], axes: ['wdth'] })
+const texto = Instrument_Sans({ variable: '--font-texto', subsets: ['latin'] })
 
-export const fuentes = `${bricolage.variable} ${hanken.variable}`
+export const fuentes = `${titulares.variable} ${acentos.variable} ${texto.variable}`

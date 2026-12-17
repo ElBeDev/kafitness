@@ -1611,9 +1611,6 @@ export interface Portada {
     botonMensaje: string;
   };
   sobreMi: {
-    /**
-     * Lo que pongas entre *asteriscos* sale destacado en color.
-     */
     frase: string;
     /**
      * Una línea en blanco separa los párrafos.
@@ -1628,9 +1625,6 @@ export interface Portada {
       | null;
   };
   metodo: {
-    /**
-     * Lo que pongas entre *asteriscos* sale destacado en color.
-     */
     titulo: string;
     pilares?:
       | {
@@ -1660,12 +1654,9 @@ export interface Portada {
     };
   };
   testimonios: {
-    /**
-     * Lo que pongas entre *asteriscos* sale destacado en color.
-     */
     sinTestimonios: string;
     /**
-     * Sólo testimonios reales y con permiso de la persona.
+     * Sólo testimonios reales y con permiso de la persona. La sección aparece cuando cargás el primero.
      */
     lista?:
       | {

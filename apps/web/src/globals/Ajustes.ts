@@ -37,8 +37,8 @@ export const Ajustes: GlobalConfig = {
       maxRows: 6,
       defaultValue: [
         { texto: 'Sobre mí', url: '/#sobre' },
-        { texto: 'Método', url: '/#metodo' },
         { texto: 'Servicios', url: '/#servicios' },
+        { texto: 'Método', url: '/#metodo' },
         { texto: 'Tienda', url: '/tienda' },
       ],
       fields: [

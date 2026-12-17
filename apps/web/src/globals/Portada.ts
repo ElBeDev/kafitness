@@ -47,7 +47,7 @@ export const Portada: GlobalConfig = {
               fields: [
                 texto('titulo1', 'Título, línea 1', 'El cambio'),
                 texto('titulo2', 'Título, línea 2', 'que buscás'),
-                texto('titulo3', 'Título, línea 3 (en rosa)', 'es posible'),
+                texto('titulo3', 'Título, línea 3', 'es posible'),
               ],
             },
             parrafo(
@@ -74,8 +74,7 @@ export const Portada: GlobalConfig = {
             parrafo(
               'frase',
               'Frase grande',
-              'Hace más de 6 años acompaño a personas de todas las edades a *transformar sus hábitos*, su salud y su bienestar.',
-              DESTACAR,
+              'Hace más de 6 años acompaño a personas de todas las edades a transformar sus hábitos, su salud y su bienestar.',
             ),
             parrafo(
               'texto',
@@ -110,7 +109,7 @@ export const Portada: GlobalConfig = {
           name: 'metodo',
           label: 'Método',
           fields: [
-            texto('titulo', 'Título', 'Tres pilares, una *transformación real.*', DESTACAR),
+            texto('titulo', 'Título', 'Tres pilares, una transformación real.'),
             {
               name: 'pilares',
               type: 'array',
@@ -187,18 +186,20 @@ export const Portada: GlobalConfig = {
           name: 'testimonios',
           label: 'Testimonios',
           fields: [
-            texto(
-              'sinTestimonios',
-              'Qué decir mientras no haya',
-              'Historias de clientas y clientes, *próximamente.*',
-              DESTACAR,
-            ),
+            // Ya no se muestra: sin testimonios, la sección entera no aparece.
+            {
+              name: 'sinTestimonios',
+              type: 'text',
+              defaultValue: 'Historias de clientas y clientes, próximamente.',
+              required: true,
+              admin: { hidden: true },
+            },
             {
               name: 'lista',
               type: 'array',
               label: 'Testimonios',
               labels: { singular: 'Testimonio', plural: 'Testimonios' },
-              admin: { description: 'Sólo testimonios reales y con permiso de la persona.' },
+              admin: { description: 'Sólo testimonios reales y con permiso de la persona. La sección aparece cuando cargás el primero.' },
               fields: [
                 { name: 'texto', type: 'textarea', label: 'Qué dijo', required: true },
                 { name: 'nombre', type: 'text', label: 'Nombre', required: true },
@@ -214,7 +215,7 @@ export const Portada: GlobalConfig = {
               type: 'row',
               fields: [
                 texto('titulo1', 'Título, línea 1', 'Tu mejor versión'),
-                texto('titulo2', 'Título, línea 2 (en dorado)', 'empieza hoy.'),
+                texto('titulo2', 'Título, línea 2', 'empieza hoy.'),
               ],
             },
             parrafo(
