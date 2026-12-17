@@ -23,6 +23,7 @@ const parrafo = (name: string, label: string, defaultValue: string, description?
 })
 
 /**
+ * «Mi sitio web» (/sitio), a donde lleva el botón de la página de inicio.
  * La portada del sitio de Karin, sección por sección. Los valores por omisión
  * son los textos del sitio original (docs/plan-web-y-app.md, fase 2): con la
  * base vacía se ve igual que el que reemplaza.
@@ -31,7 +32,7 @@ export const Portada: GlobalConfig = {
   slug: 'portada',
   label: 'Portada',
   access: { read: () => true, update: adminOnly },
-  admin: { group: 'Sitio', description: 'Los textos y la foto de la página principal.' },
+  admin: { group: 'Sitio', description: 'Los textos y la foto de «Mi sitio web» (/sitio).' },
   hooks: { afterChange: [({ req }) => revalidarSitio(req)] },
   fields: [
     {

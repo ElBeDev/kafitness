@@ -3,6 +3,8 @@
 import { usePathname } from 'next/navigation'
 import { useEffect } from 'react'
 
+import { Telon } from './Telon'
+
 /**
  * El telón de la portada, lo que entra al bajar, el texto que se enciende con el scroll y el botón de
  * WhatsApp. Corre de nuevo en cada página porque la navegación no recarga el
@@ -10,6 +12,12 @@ import { useEffect } from 'react'
  */
 export function Interacciones() {
   const pathname = usePathname()
+
+  // Pasado el telón de la llegada, moverse por el sitio no lo vuelve a mostrar.
+  useEffect(() => {
+    const t = setTimeout(() => document.documentElement.classList.add('sin-telon'), 2600)
+    return () => clearTimeout(t)
+  }, [])
 
   useEffect(() => {
     const wa = document.getElementById('waFloat')
@@ -52,5 +60,5 @@ export function Interacciones() {
   }, [pathname])
 
   // El telón va acá, y no en la portada, para quedar también por encima de la barra.
-  return pathname === '/' ? <div className="telon" aria-hidden>Karin Schröder</div> : null
+  return pathname === '/sitio' ? <Telon /> : null
 }

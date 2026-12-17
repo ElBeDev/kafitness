@@ -38,8 +38,8 @@ Payload deja que el primero que llega se haga administrador. Está cerrado en
 | Tienda → Productos | Planes, asesorías y productos con envío: precio, stock, fotos y opciones |
 | Tienda → Pedidos | Quién compró. Se marca el pago y el estado |
 | Tienda → Categorías | Los filtros de la tienda |
-| Sitio → Portada | Textos, foto y testimonios de la página principal |
-| Sitio → Links de Instagram | La página `/links` |
+| Sitio → Página de inicio | Lo primero que se ve al entrar (`/`): foto, frase y botones. Es la de la bio de Instagram |
+| Sitio → Portada | Textos, foto y testimonios de «Mi sitio web» (`/sitio`) |
 | Sitio → Contacto y menú | WhatsApp, mail, redes y menú |
 | Sitio → Páginas | Páginas nuevas, con bloques |
 | Sitio → Formularios y Respuestas | Formularios para poner en una página |
@@ -71,8 +71,8 @@ src/pagos/          Medios de pago y validación de la compra
 src/sitio/          Estilos, letras, barra, pie, titulares y animaciones
 src/tienda/         Componentes y estilos de la tienda
 src/panel/          Logo y bienvenida del panel
-src/app/(app)/      Páginas del sitio y la tienda
-src/app/(enlaces)/  /links, sin barra ni pie
+src/app/(app)/      «Mi sitio web» (/sitio), la tienda y las páginas sueltas
+src/app/(enlaces)/  El inicio (/), sin barra ni pie. /links redirige ahí
 src/migrations/     Cambios de la base
 ```
 
@@ -83,8 +83,14 @@ textos de Karin. Las letras están en [marca.md](./marca.md).
 
 - `src/sitio/sitio.css` tiene la base y la portada; `src/tienda/tienda.css`, la
   tienda.
-- **Todo el sitio es una sola superficie de tinta.** No se alternan secciones
-  claras y oscuras. El único bloque de color es el panel de contacto, que da
+- **El inicio (`/`) es una página aparte**, igual a la `/links` del sitio original:
+  foto redonda, nombre, frase, botones y redes, en una columna angosta. Tiene su
+  propia hoja, `src/sitio/links.css`. El sitio completo empieza en `/sitio`.
+- **La pantalla de entrada** (`src/sitio/Telon.tsx` y `telon.css`) es rosa, con el
+  nombre en gigante que sube letra por letra. Sale al llegar al inicio o a
+  `/sitio` desde afuera; moviéndose por el sitio no se repite.
+- **Todo el sitio va sobre el crema de la marca.** No se alternan secciones
+  claras y oscuras. El único bloque oscuro es el panel de contacto, que da
   vuelta `--texto`, `--suave`, `--raya` y `--acento`: usar esas variables y no un
   color fijo.
 - **El rosa va en cosas chicas** (puntos, números, la entrada de «Sobre mí»),

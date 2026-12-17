@@ -16,7 +16,7 @@ export function Barra({ menu, whatsapp, whatsappCorto }: { menu: Item[]; whatsap
   const [abierto, setAbierto] = useState(false)
   const [bajo, setBajo] = useState(false)
   const [oculta, setOculta] = useState(false)
-  const enPortada = pathname === '/'
+  const enPortada = pathname === '/sitio'
 
   useEffect(() => {
     let antes = window.scrollY
@@ -49,7 +49,7 @@ export function Barra({ menu, whatsapp, whatsappCorto }: { menu: Item[]; whatsap
   return (
     <>
       <nav className={clases}>
-        <Link href={enPortada ? '#top' : '/'} className="nav__brand">
+        <Link href={enPortada ? '#top' : '/sitio'} className="nav__brand">
           Karin Schröder
         </Link>
         <div className="nav__links">

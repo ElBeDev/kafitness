@@ -1,3 +1,4 @@
+import type { Metadata } from 'next'
 import Image from 'next/image'
 import React from 'react'
 
@@ -10,8 +11,10 @@ import { getAjustes, getPortada, linkWhatsapp } from '@/sitio/datos'
 
 const Etiqueta = ({ children }: { children: React.ReactNode }) => <p className="etiqueta reveal">{children}</p>
 
-/** La portada. Los textos y la foto salen del panel (src/globals/Portada.ts). */
-export default async function Portada() {
+/** «Mi sitio web». Los textos y la foto salen del panel (src/globals/Portada.ts). */
+export const metadata: Metadata = { alternates: { canonical: '/sitio' } }
+
+export default async function Sitio() {
   const [p, ajustes] = await Promise.all([getPortada(), getAjustes()])
   const wa = (mensaje: string) => linkWhatsapp(ajustes.whatsapp, mensaje)
   const { inicio, sobreMi, metodo, servicios, testimonios, cierre } = p
@@ -22,8 +25,6 @@ export default async function Portada() {
   return (
     <>
       <header className="hero" id="top">
-        {/* La misma foto, desenfocada, continúa la pared hasta el otro borde. */}
-        <div className="hero__fondo" aria-hidden><Image src={foto} alt="" fill /></div>
         <div className="hero__media">
           <Image
             src={foto}

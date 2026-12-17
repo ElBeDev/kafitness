@@ -3,12 +3,15 @@ import type { GlobalConfig } from 'payload'
 import { adminOnly } from '@/access/adminOnly'
 import { revalidarSitio } from './revalidar'
 
-/** /links: la página de la bio de Instagram. */
+/** La página de inicio: la foto, la frase y los botones. Es la de la bio de Instagram. */
 export const Links: GlobalConfig = {
   slug: 'links',
-  label: 'Links de Instagram',
+  label: 'Página de inicio',
   access: { read: () => true, update: adminOnly },
-  admin: { group: 'Sitio', description: 'La página /links, la que está en la bio de Instagram.' },
+  admin: {
+    group: 'Sitio',
+    description: 'Lo primero que se ve al entrar, y lo que va en la bio de Instagram: la foto, la frase y los botones.',
+  },
   hooks: { afterChange: [({ req }) => revalidarSitio(req)] },
   fields: [
     { name: 'frase', type: 'text', label: 'Frase', defaultValue: 'El cambio que buscás es posible.', required: true },
@@ -26,8 +29,9 @@ export const Links: GlobalConfig = {
       labels: { singular: 'Link', plural: 'Links' },
       defaultValue: [
         { titulo: 'Escribime por WhatsApp', detalle: 'Empecemos hoy', icono: 'whatsapp', url: 'whatsapp', destacado: true },
-        { titulo: 'Mi sitio web', detalle: 'Servicios y método', icono: 'casa', url: '/' },
-        { titulo: 'Planes de entrenamiento', detalle: 'Personalizados, a tu ritmo', icono: 'pesa', url: '/#servicios' },
+        { titulo: 'Mi sitio web', detalle: 'Servicios y método', icono: 'casa', url: '/sitio' },
+        { titulo: 'Planes de entrenamiento', detalle: 'Personalizados, a tu ritmo', icono: 'pesa', url: '/sitio#servicios' },
+        { titulo: 'Suplementos', detalle: 'Mirá la tienda', icono: 'bolsa', url: '/tienda?categoria=suplementos' },
       ],
       fields: [
         {
@@ -45,7 +49,7 @@ export const Links: GlobalConfig = {
               type: 'text',
               label: 'A dónde lleva',
               required: true,
-              admin: { description: 'Un link completo, una página del sitio (/tienda) o la palabra whatsapp.' },
+              admin: { description: 'Un link completo, una página del sitio (/sitio, /tienda) o la palabra whatsapp.' },
               validate: (value: unknown) =>
                 /^(https:\/\/|\/|whatsapp$|mailto:)/.test(String(value ?? '')) ||
                 'Tiene que empezar con https:// o con /, o ser la palabra whatsapp.',

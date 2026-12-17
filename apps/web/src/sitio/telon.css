@@ -1,0 +1,33 @@
+/* La pantalla de entrada (Telon.tsx). La usan el inicio y «Mi sitio web». */
+:root { --entrada: 1.45s; }
+/* Viniendo de otra página del sitio no hay telón y todo entra enseguida. */
+.sin-telon { --entrada: 0.1s; }
+.sin-telon .telon { display: none; }
+
+.telon {
+  position: fixed; inset: 0; z-index: 300; display: grid; place-items: center; overflow: hidden;
+  background: var(--rosa); color: var(--tinta); pointer-events: none;
+  animation: telon 0.8s cubic-bezier(0.76, 0, 0.24, 1) 1.15s both;
+}
+@keyframes telon { to { transform: translateY(-101%); visibility: hidden; } }
+
+.telon__nombre { font-family: var(--display); font-weight: 400; font-size: min(15.6vw, 300px); line-height: 1.13; letter-spacing: -0.032em; word-spacing: -0.04em; text-transform: uppercase; white-space: nowrap; }
+.telon .palabra { display: inline-block; clip-path: inset(-0.16em -0.1em 0 -0.1em); }
+.telon .palabra > span { display: inline-block; animation: telon-letra 0.6s var(--sale) both; animation-delay: calc(0.08s + var(--i) * 24ms); }
+@keyframes telon-letra { from { transform: translateY(125%); } }
+
+.telon__pie { position: absolute; inset: auto var(--margen, 1.25rem) 1.5rem; font-family: var(--serif); font-stretch: 115%; font-weight: 300; font-size: clamp(1.05rem, 1.4vw, 1.5rem); letter-spacing: -0.05em; animation: telon-pie 0.5s var(--sale) 0.45s both; }
+@keyframes telon-pie { from { opacity: 0; transform: translateY(12px); } }
+/* Una raya que se completa mientras tanto */
+.telon::after { content: ""; position: absolute; inset: auto 0 0; height: 4px; background: var(--tinta); transform-origin: left; animation: telon-raya 1.1s cubic-bezier(0.645, 0.045, 0.355, 1) both; }
+@keyframes telon-raya { from { transform: scaleX(0); } }
+
+/* En el celular, una palabra por renglón para que entre bien grande */
+@media (max-width: 699px) {
+  .telon { place-items: center start; padding-inline: var(--margen, 1.25rem); }
+  .telon__nombre { font-size: 25.5vw; line-height: 1.04; }
+  /* Aire entre nombre y apellido: la diéresis de la Ö no toca la N de arriba. */
+  .telon .palabra { display: block; }
+  .telon .palabra + .palabra { margin-top: 0.2em; }
+}
+@media (prefers-reduced-motion: reduce) { .telon { display: none; } }

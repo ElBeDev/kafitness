@@ -6,7 +6,7 @@ const palabrasDe = (texto: string) => texto.replaceAll('*', '').split(/\s+/).fil
  * Parte un texto en letras para poder moverlas de a una. A los lectores de
  * pantalla les llega entero: letra por letra no se entendería.
  */
-function Partido({ palabras, desde = 0 }: { palabras: string[]; desde?: number }) {
+export function Partido({ palabras, desde = 0 }: { palabras: string[]; desde?: number }) {
   let i = desde
   return palabras.map((palabra, p) => (
     <React.Fragment key={p}>

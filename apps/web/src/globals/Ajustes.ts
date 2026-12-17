@@ -36,9 +36,9 @@ export const Ajustes: GlobalConfig = {
       labels: { singular: 'Ítem', plural: 'Ítems' },
       maxRows: 6,
       defaultValue: [
-        { texto: 'Sobre mí', url: '/#sobre' },
-        { texto: 'Servicios', url: '/#servicios' },
-        { texto: 'Método', url: '/#metodo' },
+        { texto: 'Sobre mí', url: '/sitio#sobre' },
+        { texto: 'Servicios', url: '/sitio#servicios' },
+        { texto: 'Método', url: '/sitio#metodo' },
         { texto: 'Tienda', url: '/tienda' },
       ],
       fields: [

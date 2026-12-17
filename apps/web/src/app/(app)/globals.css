@@ -3,6 +3,7 @@
    (* { margin: 0 }) no le gana a las utilidades que usan los bloques. */
 @import '../../sitio/sitio.css' layer(components);
 @import '../../tienda/tienda.css' layer(components);
+@import '../../sitio/telon.css' layer(components);
 
 @config '../../../tailwind.config.mjs';
 @plugin "@tailwindcss/typography";
@@ -22,28 +23,28 @@
 
 /* Los nombres que usan los bloques de la plantilla, con la paleta del sitio. */
 :root {
-  --background: #201c18;
-  --foreground: #f6f1e9;
-  --card: #39332c;
-  --card-foreground: #f6f1e9;
-  --popover: #39332c;
-  --popover-foreground: #f6f1e9;
-  --primary: #f6f1e9;
-  --primary-foreground: #201c18;
-  --secondary: #39332c;
-  --secondary-foreground: #f6f1e9;
-  --muted: #39332c;
-  --muted-foreground: #b3aca3;
-  --accent: #eda9be;
+  --background: #f6f1e9;
+  --foreground: #201c18;
+  --card: #efe5d6;
+  --card-foreground: #201c18;
+  --popover: #fffcf7;
+  --popover-foreground: #201c18;
+  --primary: #201c18;
+  --primary-foreground: #f6f1e9;
+  --secondary: #efe5d6;
+  --secondary-foreground: #201c18;
+  --muted: #efe5d6;
+  --muted-foreground: #59504a;
+  --accent: #f0dce0;
   --accent-foreground: #201c18;
-  --destructive: #b3372c;
+  --destructive: #b3261e;
   --destructive-foreground: #ffffff;
-  --border: rgba(246, 241, 233, 0.17);
-  --input: rgba(246, 241, 233, 0.3);
-  --ring: #eda9be;
+  --border: rgba(32, 28, 24, 0.13);
+  --input: rgba(32, 28, 24, 0.24);
+  --ring: #9e4f6b;
   --success: #b9c7a5;
   --warning: #d0b584;
-  --error: #ff8a7a;
+  --error: #c2748c;
 }
 
 @theme inline {

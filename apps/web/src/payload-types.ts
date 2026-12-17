@@ -1589,7 +1589,7 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
   createdAt?: T;
 }
 /**
- * Los textos y la foto de la página principal.
+ * Los textos y la foto de «Mi sitio web» (/sitio).
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "portada".
@@ -1677,7 +1677,7 @@ export interface Portada {
   createdAt?: string | null;
 }
 /**
- * La página /links, la que está en la bio de Instagram.
+ * Lo primero que se ve al entrar, y lo que va en la bio de Instagram: la foto, la frase y los botones.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "links".
@@ -1694,7 +1694,7 @@ export interface Link {
         titulo: string;
         detalle?: string | null;
         /**
-         * Un link completo, una página del sitio (/tienda) o la palabra whatsapp.
+         * Un link completo, una página del sitio (/sitio, /tienda) o la palabra whatsapp.
          */
         url: string;
         icono?: ('whatsapp' | 'casa' | 'pesa' | 'bolsa') | null;

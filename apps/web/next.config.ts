@@ -9,6 +9,8 @@ const nextConfig: NextConfig = {
   // Las fotos ya se guardan achicadas (src/collections/Media.ts).
   images: { unoptimized: true },
   reactStrictMode: true,
+  // La bio de Instagram apunta a /links: esa página ahora es el inicio.
+  redirects: () => [{ source: '/links', destination: '/', permanent: false }],
   turbopack: { root: dirname },
 }
 

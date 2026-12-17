@@ -61,7 +61,7 @@ try {
   const errores: string[] = []
   page.on('pageerror', (e) => errores.push(e.message))
 
-  for (const [ruta, texto] of [['/', 'El cambio'], ['/links', 'Mi sitio web'], ['/tienda', 'Planes online']] as const) {
+  for (const [ruta, texto] of [['/', 'Suplementos'], ['/links', 'Mi sitio web'], ['/sitio', 'Sobre mí'], ['/tienda', 'Planes online']] as const) {
     const res = await page.goto(BASE + ruta, { waitUntil: 'networkidle' })
     check(`abre ${ruta}`, res?.status() === 200 && (await page.textContent('body'))!.includes(texto))
   }

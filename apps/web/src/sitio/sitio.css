@@ -1,23 +1,24 @@
 /* ============================================================
    KARIN SCHRÖDER  ·  Coach Fitness & Personal Trainer
-   Una sola superficie de tinta, letra crema y un acento rosa.
+   Una sola superficie crema, letra tinta y un acento rosa.
    Titulares: Anton · Acentos: Roboto Serif ancha · Texto: Instrument Sans
    ============================================================ */
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
   /* La paleta de la marca (docs/marca.md) */
   --tinta:      #201C18;
   --crema:      #F6F1E9;
   --rosa:       #EDA9BE;
+  --rosa-hondo: #9E4F6B;
 
   /* Para qué se usa cada una. El panel de contacto las da vuelta. */
-  --fondo:      var(--tinta);
-  --superficie: #39332C;
-  --texto:      var(--crema);
-  --suave:      rgba(246, 241, 233, 0.66);
-  --raya:       rgba(246, 241, 233, 0.17);
-  --acento:     var(--rosa);
+  --fondo:      var(--crema);
+  --superficie: #EFE5D6;
+  --texto:      var(--tinta);
+  --suave:      rgba(32, 28, 24, 0.7);
+  --raya:       rgba(32, 28, 24, 0.2);
+  --acento:     var(--rosa-hondo);
 
   --display: var(--font-titulares), Impact, sans-serif;
   --serif:   var(--font-acentos), Georgia, serif;
@@ -95,33 +96,27 @@ h3, .entrada { font-family: var(--serif); font-stretch: 115%; font-weight: 250; 
   font-size: 0.94rem; font-weight: 500; line-height: 1.4; white-space: nowrap;
   transition: background .3s, color .3s, border-color .3s;
 }
-.btn-cta { background: var(--crema); color: var(--tinta); }
-.btn-cta:hover { background: var(--acento); }
+.btn-cta { background: var(--tinta); color: var(--crema); }
+.btn-cta:hover { background: var(--rosa-hondo); }
 .btn-cta--grande { padding: 1.1rem 2rem; }
 .btn-linea { border-color: var(--raya); }
-.btn-linea:hover { background: var(--crema); border-color: var(--crema); color: var(--tinta); }
+.btn-linea:hover { background: var(--tinta); border-color: var(--tinta); color: var(--crema); }
 :is(.btn-cta, .btn-linea) svg { width: 14px; height: 14px; flex: none; transition: transform .3s var(--sale); }
 :is(.btn-cta, .btn-linea):hover svg { transform: translate(2px, -2px); }
 .btn-ghost { display: inline-flex; padding: 0.4rem 0; border-bottom: 1px solid var(--raya); transition: border-color .3s; }
 .btn-ghost:hover { border-color: var(--acento); }
 
 .redondo { display: grid; place-items: center; flex: none; width: 58px; height: 58px; border: 1px solid var(--raya); border-radius: 50%; transition: background .3s, border-color .3s, color .3s; }
-.redondo:hover { background: var(--crema); border-color: var(--crema); color: var(--tinta); }
+.redondo:hover { background: var(--texto); border-color: var(--texto); color: var(--fondo); }
 .redondo svg { width: 18px; height: 18px; fill: currentColor; }
 .redondo svg[fill="none"] { width: 22px; fill: none; }
 .redondo--atras svg { transform: scaleX(-1); }
 
 /* ============================================================
-   TELÓN: tapa la portada un momento y sube
-   ============================================================ */
-.telon { position: fixed; inset: 0; z-index: 300; display: grid; place-items: center; background: var(--rosa); color: var(--tinta); pointer-events: none; animation: telon 0.8s cubic-bezier(0.76, 0, 0.24, 1) 0.45s both; }
-@keyframes telon { to { transform: translateY(-101%); visibility: hidden; } }
-
-/* ============================================================
    BARRA
    ============================================================ */
-.nav { position: fixed; inset: 0 0 auto 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.5rem var(--margen); border-bottom: 1px solid rgba(246, 241, 233, 0.12); transition: transform .5s var(--sale), background .3s, padding .4s var(--sale); }
-.nav.scrolled:not(.open) { background: var(--tinta); padding-block: 0.9rem; }
+.nav { position: fixed; inset: 0 0 auto 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.5rem var(--margen); border-bottom: 1px solid var(--raya); transition: transform .5s var(--sale), background .3s, padding .4s var(--sale); }
+.nav.scrolled:not(.open) { background: var(--fondo); padding-block: 0.9rem; }
 .nav.oculta { transform: translateY(-101%); }
 .nav:focus-within { transform: none; }
 .nav__brand { font-family: var(--display); font-size: 1.6rem; line-height: 1.3; letter-spacing: -0.03em; text-transform: uppercase; white-space: nowrap; }
@@ -145,19 +140,18 @@ h3, .entrada { font-family: var(--serif); font-stretch: 115%; font-weight: 250; 
 /* ============================================================
    PORTADA
    ============================================================ */
-.hero { --base: 0.75s; position: relative; display: flex; min-height: 100svh; overflow: hidden; }
-.hero__fondo, .hero__media { position: absolute; inset: 0; }
-.hero__fondo img { object-fit: cover; object-position: left top; transform: scale(1.4); filter: blur(34px) saturate(.5) brightness(.5); }
+.hero { --base: var(--entrada); position: relative; display: flex; min-height: 100svh; overflow: hidden; }
+.hero__media { position: absolute; inset: 0; }
 .hero__media { bottom: auto; height: min(78svh, 165vw); -webkit-mask-image: linear-gradient(#000 45%, transparent); mask-image: linear-gradient(#000 45%, transparent); }
-.hero__media img { object-fit: cover; object-position: center top; filter: saturate(.72) contrast(1.06) brightness(.82); }
-.hero__cuerpo::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, var(--tinta) 0%, rgba(32,28,24,.82) 34%, rgba(32,28,24,.12) 72%, rgba(32,28,24,.45) 100%); }
+.hero__media img { object-fit: cover; object-position: center top; filter: saturate(.85); }
+.hero__cuerpo::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, var(--crema) 0%, rgba(246,241,233,.9) 38%, rgba(246,241,233,0) 68%, rgba(246,241,233,0) 86%, rgba(246,241,233,.55) 100%); }
 .hero__cuerpo { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 1.8rem; width: 100%; padding: 40svh var(--margen) var(--gutter); }
 .hero__title { font-size: clamp(3.4rem, 21.5vw, 10rem); line-height: 1.13; }
 .hero__intro { display: grid; gap: 1.6rem; justify-items: start; }
 .hero__antetitulo { margin-bottom: 0.7rem; font-family: var(--serif); font-stretch: 115%; font-weight: 300; font-size: 1.1rem; letter-spacing: -0.05em; color: var(--acento); }
 .hero__sub { max-width: 31ch; line-height: 1.45; }
-.hero .reveal.in { transition-delay: 1.1s; }
-.ficha { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 1rem; padding: 1.1rem; border-radius: var(--radius); background: rgba(246, 241, 233, 0.14); backdrop-filter: blur(16px); font-size: 0.88rem; line-height: 1.45; }
+.hero .reveal.in { transition-delay: calc(var(--entrada) + 0.35s); }
+.ficha { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 1rem; padding: 1.1rem; border-radius: var(--radius); background: rgba(246, 241, 233, 0.72); backdrop-filter: blur(16px); font-size: 0.88rem; line-height: 1.45; }
 .ficha img { width: 54px; height: 54px; border-radius: 50%; }
 .ficha span { display: block; color: var(--suave); }
 .ficha div { grid-column: 1 / -1; display: flex; gap: 0.4rem; }
@@ -204,7 +198,7 @@ h3, .entrada { font-family: var(--serif); font-stretch: 115%; font-weight: 250; 
 .testi__pista { display: flex; gap: 1.5rem; margin: clamp(2rem, 4.4vw, 5rem) calc(var(--margen) * -1) 0; padding-inline: var(--margen); scroll-padding-inline: var(--margen); overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; }
 .quote { flex: none; display: flex; flex-direction: column; justify-content: space-between; gap: 5rem; width: min(84vw, 57vw + 4rem); min-height: max(420px, 37.5vw); padding: clamp(1.3rem, 2.2vw, 2.6rem); border-radius: var(--radius); background: var(--superficie); scroll-snap-align: start; }
 .quote figcaption { display: flex; align-items: center; gap: 0.9rem; }
-.quote figcaption b { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: rgba(246, 241, 233, 0.12); font-family: var(--display); font-weight: 400; font-size: 1.4rem; }
+.quote figcaption b { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--rosa); font-family: var(--display); font-weight: 400; font-size: 1.4rem; }
 .quote blockquote { position: relative; padding-top: 3.4rem; font-family: var(--serif); font-stretch: 115%; font-weight: 250; font-size: clamp(1.3rem, 2.6vw, 3.2rem); line-height: 1.12; letter-spacing: -0.06em; }
 .quote blockquote::before { content: "“" / ""; position: absolute; left: -0.05em; top: -0.06em; font-family: var(--display); font-size: 2.4em; line-height: 1; color: var(--acento); }
 
@@ -218,13 +212,13 @@ h3, .entrada { font-family: var(--serif); font-stretch: 115%; font-weight: 250; 
 @keyframes cinta { to { transform: translateX(-50%); } }
 
 /* ============================================================
-   CONTACTO: el panel rosa, con los colores dados vuelta
+   CONTACTO: el panel de tinta, con los colores dados vuelta
    ============================================================ */
 .cierre {
   --aire: clamp(0.4rem, 0.84vw, 1rem);
-  --texto: var(--tinta); --suave: rgba(32, 28, 24, 0.72); --raya: rgba(32, 28, 24, 0.3); --acento: var(--tinta);
+  --texto: var(--crema); --suave: rgba(246, 241, 233, 0.72); --raya: rgba(246, 241, 233, 0.3); --acento: var(--rosa);
   margin-inline: var(--aire); padding: clamp(2.2rem, 4.4vw, 6rem) calc(var(--margen) - var(--aire)) clamp(3rem, 6vw, 8rem);
-  border-radius: var(--radius); background: var(--rosa); color: var(--texto); color-scheme: light;
+  border-radius: var(--radius); background: var(--tinta); color: var(--texto); color-scheme: dark;
 }
 .cierre__pie { display: grid; gap: 3rem; margin-top: clamp(3rem, 6vw, 8rem); }
 .cierre .entrada { max-width: 24ch; }
@@ -232,8 +226,8 @@ h3, .entrada { font-family: var(--serif); font-stretch: 115%; font-weight: 250; 
 .escribile label { display: block; width: 100%; font-size: 0.9rem; color: var(--suave); }
 .escribile :is(input, textarea) { display: block; width: 100%; padding: 0.5rem 0 0.8rem; border: 0; border-bottom: 1px solid var(--raya); border-radius: 0; outline-offset: 4px; background: none; color: var(--texto); font: inherit; font-size: 1.15rem; resize: vertical; transition: border-color .3s; }
 .escribile :is(input, textarea):focus { border-color: var(--texto); }
-.cierre .btn-cta { margin-top: 1rem; background: var(--tinta); color: var(--crema); }
-.cierre .btn-cta:hover { background: var(--crema); color: var(--tinta); }
+.cierre .btn-cta { margin-top: 1rem; background: var(--crema); color: var(--tinta); }
+.cierre .btn-cta:hover { background: var(--rosa); }
 
 /* ============================================================
    PIE: queda quieto y el panel se levanta por encima
@@ -252,7 +246,7 @@ main:has(.cierre) { padding-bottom: 0.8rem; }
 .footer__legal a { justify-self: start; }
 .footer__legal a:hover { color: var(--texto); }
 
-.wa-float { position: fixed; right: 1.1rem; bottom: 1.1rem; z-index: 80; display: grid; place-items: center; width: 54px; height: 54px; border-radius: 50%; background: var(--crema); color: var(--tinta); transform: translateY(120px); transition: transform .5s var(--sale), background .3s; }
+.wa-float { position: fixed; right: 1.1rem; bottom: 1.1rem; z-index: 80; display: grid; place-items: center; width: 54px; height: 54px; border-radius: 50%; background: var(--tinta); color: var(--crema); transform: translateY(120px); transition: transform .5s var(--sale), background .3s; }
 .wa-float.show { transform: none; }
 .wa-float:hover { background: #25D366; }
 .wa-float svg { width: 25px; height: 25px; fill: currentColor; }
@@ -265,7 +259,6 @@ main:has(.cierre) { padding-bottom: 0.8rem; }
 
 @media (prefers-reduced-motion: reduce) {
   html, .testi__pista { scroll-behavior: auto; }
-  .telon { display: none; }
   .cinta div { animation: none; }
   .reveal, .parrafo > span, .titular .palabra > span { opacity: 1; transform: none; }
   .enciende > span { opacity: 1; }
@@ -293,7 +286,7 @@ main:has(.cierre) { padding-bottom: 0.8rem; }
   .fila .etiqueta { padding-top: 0.5vw; }
 
   .hero__media { inset: 0 0 0 auto; width: 54vw; height: auto; -webkit-mask-image: linear-gradient(90deg, transparent, #000 46%); mask-image: linear-gradient(90deg, transparent, #000 46%); }
-  .hero__cuerpo::before { background: linear-gradient(0deg, var(--tinta) 0%, rgba(32,28,24,.5) 42%, rgba(32,28,24,.1) 75%, rgba(32,28,24,.5) 100%); }
+  .hero__cuerpo::before { background: linear-gradient(0deg, var(--crema) 0%, rgba(246,241,233,0) 30%, rgba(246,241,233,0) 80%, rgba(246,241,233,.6) 100%); }
   .hero__cuerpo { display: grid; grid-template-columns: var(--columna) minmax(0, 1fr); align-content: end; gap: 0; padding-top: 7.5rem; padding-bottom: 2.6vw; }
   .hero__title { grid-area: 1 / 2; font-size: 12.5vw; margin-bottom: -0.09em; }
   .hero__intro { grid-area: 1 / 1; align-content: space-between; padding: 1.3vw 2rem 0 0; }

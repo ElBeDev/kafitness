@@ -31,8 +31,9 @@ Frases del sitio que usa la app:
 | Acentos: etiquetas, entradas, precios | — | **Roboto Serif** ancha y fina |
 | Todo lo demás | **Hanken Grotesk** | **Instrument Sans** |
 
-Los colores son los mismos en las dos, pero la web usa sólo tres: tinta de fondo,
-crema para la letra y rosa claro como único acento.
+Los colores son los mismos en las dos. La web va sobre crema, con la letra en
+tinta y el rosa profundo como acento; el panel de contacto es el único bloque
+oscuro.
 
 | Color | Valor | Uso en el sitio |
 |---|---|---|
@@ -41,7 +42,7 @@ crema para la letra y rosa claro como único acento.
 | Tinta | `#201C18` | Texto y secciones oscuras |
 | Rosa profundo | `#9E4F6B` | Acento |
 | Rosa | `#C2748C` | Acento vivo |
-| Rosa claro | `#EDA9BE` | Acento sobre foto u oscuro. En la web, el único acento |
+| Rosa claro | `#EDA9BE` | Acento sobre foto u oscuro |
 | Dorado | `#B0894F` | Apoyo |
 | Dorado suave | `#D0B584` | Apoyo sobre oscuro |
 
