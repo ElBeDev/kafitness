@@ -5,6 +5,7 @@ import { PendingButton } from "@/components/PendingButton";
 import { getDict } from "@/i18n";
 import { BODY_PARTS, bodyPartLabel } from "@/lib/body-parts";
 import { requireCoach } from "@/lib/coach";
+import { equipoLabel } from "@/lib/equipos";
 import { equiposDelCatalogo, FILTROS, listarCatalogo, puedeEditarCatalogo, type Filtro } from "@/server/ejercicios";
 import { Filtros } from "../Filtros";
 import { botonChico, botonIcono, botonPrimario, Cabecera, campo, Marca, Paginas, Tabla, td, th, Vacio } from "../ui";
@@ -68,11 +69,14 @@ export default async function PanelEjercicios({ searchParams }: PageProps<"/pane
           <span className="sr-only">{p.equipo}</span>
           <select name="equipo" defaultValue={equipos.includes(equipo) ? equipo : ""} className={campo}>
             <option value="">{`${p.equipo}: ${t.panel.comun.todos.toLowerCase()}`}</option>
-            {equipos.map((e) => (
-              <option key={e} value={e}>
-                {e}
-              </option>
-            ))}
+            {equipos
+              .map((e) => ({ valor: e, nombre: equipoLabel(e, t) }))
+              .sort((a, b) => a.nombre.localeCompare(b.nombre))
+              .map((e) => (
+                <option key={e.valor} value={e.valor}>
+                  {e.nombre}
+                </option>
+              ))}
           </select>
         </label>
         <label className="sm:w-60">
@@ -126,7 +130,7 @@ export default async function PanelEjercicios({ searchParams }: PageProps<"/pane
                 </td>
                 <td className={`${td} whitespace-nowrap`}>
                   <span className="block text-muted">{bodyPartLabel(e.bodyPart, t) || "—"}</span>
-                  {e.equipment && <span className="block text-[12px] text-faint">{e.equipment}</span>}
+                  {e.equipment && <span className="block text-[12px] text-faint">{equipoLabel(e.equipment, t)}</span>}
                 </td>
                 <td className={`${td} whitespace-nowrap text-muted`}>{p.medidas[e.measure] ?? e.measure}</td>
                 <td className={td}>

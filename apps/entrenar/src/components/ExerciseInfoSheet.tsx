@@ -4,6 +4,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { X, Info } from "lucide-react";
 import { ExerciseThumb } from "@/components/ExerciseThumb";
 import { bodyPartLabel } from "@/lib/body-parts";
+import { equipoLabel } from "@/lib/equipos";
 import { useT } from "@/i18n/client";
 
 export type ExerciseInfo = {
@@ -118,8 +119,8 @@ export function ExerciseInfoSheet({
                     </span>
                   )}
                   {exercise.equipment && (
-                    <span className="rounded-full bg-surface-2 px-3 py-1.5 text-[13px] font-semibold capitalize text-muted">
-                      {exercise.equipment}
+                    <span className="rounded-full bg-surface-2 px-3 py-1.5 text-[13px] font-semibold text-muted">
+                      {equipoLabel(exercise.equipment, t)}
                     </span>
                   )}
                 </div>

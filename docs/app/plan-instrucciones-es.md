@@ -52,5 +52,19 @@ catálogo, que hoy se ve en inglés.
   que se haya escrito a mano desde el panel.
 - **Para corregir un solo ejercicio:** desde Panel → Ejercicios, que es lo que
   manda.
-- Lo que no se tradujo: el **equipo** («dumbbell», «barbell») sigue en inglés en
-  la ficha de cada ejercicio; está en [pendientes.md](./pendientes.md).
+
+## 5. El equipo, también en español
+
+Pedido después, el mismo día. Eran 27 valores («dumbbell», «barbell», «cable»…).
+
+| # | Decisión |
+|---|---|
+| E1 | **El dato no se toca; se traduce al mostrarlo**, igual que las zonas del cuerpo. En la base sigue «dumbbell» y la app muestra «Mancuernas» (o «Dumbbells» con la app en inglés). Así no se pierde si se recarga el catálogo y sirve para los dos idiomas. Los nombres están en `ejercicios.equipos` del diccionario y la regla en `src/lib/equipos.ts`. |
+| E2 | **En el panel se escribe y se elige en español.** Al guardar, «mancuernas» o «barra ez» vuelven al valor del catálogo, para que el filtro los junte. Un equipo que no está en la lista («colchoneta») queda como se escribió. |
+
+- [x] Los 27 nombres en español y en inglés.
+- [x] Se ven en el buscador de ejercicios, en la ficha de «cómo se hace» y en el
+      panel (tabla, filtro y formulario).
+- [x] Probado en el navegador: filtro con los 27 en español, tabla, crear
+      escribiendo en español, editar, y el buscador y la ficha de la app.
+- [x] La prueba de humo comprueba el filtro del panel (sigue en 40 chequeos).

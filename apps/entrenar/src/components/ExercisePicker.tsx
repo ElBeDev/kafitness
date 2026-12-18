@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Search, Loader2, Info } from "lucide-react";
 import { BODY_PARTS, bodyPartLabel } from "@/lib/body-parts";
+import { equipoLabel } from "@/lib/equipos";
 import { ExerciseThumb } from "@/components/ExerciseThumb";
 import { ExerciseInfoSheet } from "@/components/ExerciseInfoSheet";
 import { CustomExerciseForm } from "@/components/CustomExerciseForm";
@@ -135,7 +136,7 @@ export function ExercisePicker({
                   <span className="line-clamp-1 text-[11px] capitalize text-muted/80">{ex.name}</span>
                 )}
                 <span className="text-[11px] text-muted">
-                  {[bodyPartLabel(ex.bodyPart, t), ex.equipment].filter(Boolean).join(" · ")}
+                  {[bodyPartLabel(ex.bodyPart, t), equipoLabel(ex.equipment, t)].filter(Boolean).join(" · ")}
                 </span>
               </div>
             </button>

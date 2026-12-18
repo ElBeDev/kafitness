@@ -40,9 +40,9 @@ Lo de la web, la tienda y el iPhone está en
       1500 ejercicios ([plan-instrucciones-es.md](./plan-instrucciones-es.md)).
       Falta que Karin las lea y corrija lo que no le guste, desde Panel →
       Ejercicios.
-- [ ] **El equipo de cada ejercicio sigue en inglés** («dumbbell», «barbell»,
-      «cable»): son 27 valores; se cambian de a uno desde el panel o todos juntos
-      con una migración de datos.
+- [x] **El equipo de cada ejercicio, en español** (17 de diciembre de 2026): los
+      27 valores se muestran traducidos; el dato no cambió
+      ([plan-instrucciones-es.md](./plan-instrucciones-es.md), sección 5).
 - [ ] **Ejercicios por tiempo**: planchas, estiramientos y cardio del catálogo
       piden carga y repeticiones. Ya se corrige desde Panel → Ejercicios («Cómo se
       mide»); falta recorrerlos.

@@ -142,7 +142,7 @@ async function isolation(browser) {
     const catalogo = await page.textContent("main");
     check(
       "panel: catalogue shows hidden ones, read-only without admin",
-      catalogo.includes(`Smoke ej visible ${tag}`) && catalogo.includes(`Smoke ej oculto ${tag}`) && (await page.locator('a[href="/panel/ejercicios/nuevo"]').count()) === 0 && (await page.locator('button[aria-label="Ocultar"]').count()) === 0
+      catalogo.includes(`Smoke ej visible ${tag}`) && catalogo.includes(`Smoke ej oculto ${tag}`) && (await page.locator('select[name="equipo"] option[value="dumbbell"]').textContent()) === "Mancuernas" && (await page.locator('a[href="/panel/ejercicios/nuevo"]').count()) === 0 && (await page.locator('button[aria-label="Ocultar"]').count()) === 0
     );
     await ctx.close();
 

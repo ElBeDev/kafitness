@@ -4,10 +4,11 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { sniffImage } from "@/lib/avatar";
 import { requireCoach } from "@/lib/coach";
+import { equipoDesde } from "@/lib/equipos";
 import type { Measure } from "@/lib/measure";
 import { dePasos } from "@/lib/pasos";
 import { RECETA_FOTO_MAX_BYTES } from "@/lib/recetas";
-import { borrarEjercicio, guardarEjercicio, MEDIDAS, ocultarEjercicio } from "@/server/ejercicios";
+import { borrarEjercicio, equiposDelCatalogo, guardarEjercicio, MEDIDAS, ocultarEjercicio } from "@/server/ejercicios";
 
 export type ErrorEjercicio = "nombre" | "zona" | "foto" | "permiso" | "general";
 
@@ -37,7 +38,7 @@ export async function guardarEjercicioAccion(formData: FormData): Promise<{ erro
     {
       nameEs: texto("nameEs", 120),
       bodyPart: texto("bodyPart", 40),
-      equipment: texto("equipment", 60).toLowerCase() || null,
+      equipment: equipoDesde(texto("equipment", 60), await equiposDelCatalogo()),
       measure: MEDIDAS.includes(medida) ? medida : "reps",
       instructionsEs: dePasos(String(formData.get("pasos") ?? "").slice(0, 6000)),
       hidden: formData.get("hidden") === "on",

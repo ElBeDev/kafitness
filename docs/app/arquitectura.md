@@ -130,6 +130,11 @@ del catálogo traducida una vez (son unas 2000 que se repiten) y
 ejercicio. No pisa lo escrito a mano desde el panel, salvo con `--todo`
 ([plan-instrucciones-es.md](./plan-instrucciones-es.md)).
 
+**Equipo de cada ejercicio.** En la base va como vino del catálogo, en inglés
+(«dumbbell»), y se traduce al mostrarlo: los nombres están en
+`ejercicios.equipos` del diccionario y la regla en `src/lib/equipos.ts`. Es lo
+mismo que se hace con las zonas del cuerpo.
+
 **Gifs.** Se sirven desde `static.exercisedb.dev`. Si hay un store **público** de
 Vercel Blob, Panel → Mantenimiento los copia a almacenamiento propio. Sin él, tampoco se
 guardan las fotos de ejercicios propios.

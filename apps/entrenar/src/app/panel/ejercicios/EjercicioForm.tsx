@@ -6,6 +6,7 @@ import { ExerciseThumb } from "@/components/ExerciseThumb";
 import { useT } from "@/i18n/client";
 import { achicar } from "@/lib/achicar";
 import { BODY_PARTS } from "@/lib/body-parts";
+import { equipoLabel } from "@/lib/equipos";
 import { RECETA_FOTO_LADO } from "@/lib/recetas";
 import { area, botonPrimario, botonSecundario, Caja, Campo, campo } from "../ui";
 import { guardarEjercicioAccion, type ErrorEjercicio } from "./actions";
@@ -113,11 +114,15 @@ export function EjercicioForm({
                 </select>
               </Campo>
               <Campo etiqueta={f.equipo}>
-                <input name="equipment" list="equipos" maxLength={60} defaultValue={ejercicio?.equipment} placeholder={f.sinEquipo} className={campo} />
+                {/* Se escribe y se elige por el nombre que se ve; al guardar vuelve al valor del catálogo. */}
+                <input name="equipment" list="equipos" maxLength={60} defaultValue={equipoLabel(ejercicio?.equipment, t)} placeholder={f.sinEquipo} className={campo} />
                 <datalist id="equipos">
-                  {equipos.map((e) => (
-                    <option key={e} value={e} />
-                  ))}
+                  {equipos
+                    .map((e) => equipoLabel(e, t))
+                    .sort((a, b) => a.localeCompare(b))
+                    .map((nombre) => (
+                      <option key={nombre} value={nombre} />
+                    ))}
                 </datalist>
               </Campo>
             </div>
