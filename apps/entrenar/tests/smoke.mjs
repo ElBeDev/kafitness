@@ -13,7 +13,20 @@ import { execFileSync } from "node:child_process";
 import { randomBytes, scryptSync } from "node:crypto";
 
 const BASE = process.env.BASE_URL ?? "http://localhost:3000";
-const sql = neon(process.env.DATABASE_URL);
+const consulta = neon(process.env.DATABASE_URL);
+// La base es remota. Si no se llega a conectar se reintenta: un corte de red no
+// tiene que dejar cuentas de prueba a medias en la base publicada.
+const sql = async (strings, ...values) => {
+  for (let intento = 0; ; intento++) {
+    try {
+      return await consulta(strings, ...values);
+    } catch (e) {
+      const sinConexion = /UND_ERR_CONNECT_TIMEOUT|ECONNRESET|ENOTFOUND|EAI_AGAIN/.test(`${e?.sourceError?.cause?.code} ${e?.sourceError?.code}`);
+      if (!sinConexion || intento >= 6) throw e;
+      await new Promise((r) => setTimeout(r, 6000));
+    }
+  }
+};
 const username = `smoke_${Date.now().toString(36)}`;
 const password = "smoke1234";
 
@@ -162,6 +175,10 @@ async function isolation(browser) {
     check("panel: members are sent home", page2.url() === `${BASE}/`);
     const hallados = (await (await page2.request.get(`${BASE}/api/exercises/search?q=${encodeURIComponent(`smoke ej`)}`)).json()).items.map((i) => i.nameEs);
     check("exercises: hidden ones are not offered in the app", hallados.includes(`Smoke ej visible ${tag}`) && !hallados.includes(`Smoke ej oculto ${tag}`), hallados.join(","));
+    // El «cómo se hace» del catálogo va en español (docs/app/plan-instrucciones-es.md).
+    const sentadillas = (await (await page2.request.get(`${BASE}/api/exercises/search?q=sentadilla`)).json()).items;
+    const enIngles = sentadillas.filter((i) => !/^Step:1 /.test(i.instructions ?? "") || /\b(the|your|with|and)\b/i.test(i.instructions));
+    check("exercises: catalogue steps are in Spanish", sentadillas.length > 5 && enIngles.length === 0, `${sentadillas.length} vistos, ${enIngles.length} en inglés`);
     await ctx2.close();
   } finally {
     await sql`delete from exercises where name in (${`smoke ej visible ${tag}`}, ${`smoke ej oculto ${tag}`}) and user_id is null and external_id is null`;

@@ -15,7 +15,7 @@ Al 17 de diciembre de 2026. El detalle de lo hecho, día por día, está en la
 | Qué tiene | Página de inicio con los botones, «Mi sitio web», tienda con pedido a coordinar, y panel con vista previa | Rutinas con fotos y programas del kit, entrenar, progreso, desafíos, recetas y panel propio (`/panel`) |
 | Diseño | Crema, tinta y rosa; títulos en Anton. Se cambia texto por texto desde el panel | El kit del Drive: blanco, negro y el rosa del casco; Montserrat |
 | Cuenta de Karin | Creada (`karin`) | Creada (`karin`, coach y mantenimiento) |
-| Pruebas | `npm run smoke`: 19 chequeos | `npm run smoke`: 39 chequeos |
+| Pruebas | `npm run smoke`: 19 chequeos | `npm run smoke`: 40 chequeos |
 
 Lo que falta, en orden:
 
@@ -50,6 +50,7 @@ Las rutas como `src/…` son dentro de `apps/entrenar`.
 | [app/producto.md](./app/producto.md) | Para quién es la app, qué hace cada pantalla y las decisiones de producto |
 | [app/diseno.md](./app/diseno.md) | Cómo se aplica el kit en la app: tokens, componentes y reglas |
 | [app/coach-y-grupo.md](./app/coach-y-grupo.md) | Karin y sus alumnos: alta, invitación, permisos, panel, comentarios, ranking y desafíos |
+| [app/plan-instrucciones-es.md](./app/plan-instrucciones-es.md) | Las instrucciones de los 1500 ejercicios en español: cómo se tradujeron y cómo se corrigen |
 | [app/plan-panel-app.md](./app/plan-panel-app.md) | El panel de la app (`/panel`): qué se decidió, las fases y cómo se probó. Terminado y publicado |
 | [app/gamificacion.md](./app/gamificacion.md) | XP, rangos, medallas y foto de perfil |
 | [app/natacion.md](./app/natacion.md) | Las rutinas de natación por bloques |

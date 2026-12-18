@@ -36,9 +36,13 @@ Lo de la web, la tienda y el iPhone está en
 - [ ] Store público de Vercel Blob, para los gifs. Hoy algunos gifs del catálogo
       externo dan 404 y sale un ícono en su lugar; desde el panel se les puede
       subir una foto, que va a la base.
-- [ ] **Instrucciones del catálogo en español**: hoy se ven en inglés. Ya se
-      pueden escribir una por una desde Panel → Ejercicios; falta pasarlas todas
-      (son 1500).
+- [x] **Instrucciones del catálogo en español** (17 de diciembre de 2026): los
+      1500 ejercicios ([plan-instrucciones-es.md](./plan-instrucciones-es.md)).
+      Falta que Karin las lea y corrija lo que no le guste, desde Panel →
+      Ejercicios.
+- [ ] **El equipo de cada ejercicio sigue en inglés** («dumbbell», «barbell»,
+      «cable»): son 27 valores; se cambian de a uno desde el panel o todos juntos
+      con una migración de datos.
 - [ ] **Ejercicios por tiempo**: planchas, estiramientos y cardio del catálogo
       piden carga y repeticiones. Ya se corrige desde Panel → Ejercicios («Cómo se
       mide»); falta recorrerlos.

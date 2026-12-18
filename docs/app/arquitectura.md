@@ -124,6 +124,12 @@ cookie.
 `translate-exercises.ts` reescribe todos; `retranslate-changed.ts` respeta los
 corregidos a mano.
 
+**Pasos en español del catálogo.** `scripts/instrucciones-es.json` trae cada frase
+del catálogo traducida una vez (son unas 2000 que se repiten) y
+`npm run instrucciones:es -- --apply` arma con eso `instructions_es` de cada
+ejercicio. No pisa lo escrito a mano desde el panel, salvo con `--todo`
+([plan-instrucciones-es.md](./plan-instrucciones-es.md)).
+
 **Gifs.** Se sirven desde `static.exercisedb.dev`. Si hay un store **público** de
 Vercel Blob, Panel → Mantenimiento los copia a almacenamiento propio. Sin él, tampoco se
 guardan las fotos de ejercicios propios.
@@ -138,6 +144,6 @@ ahí, así que cargar contenido no necesita una versión nueva ni revisión.
 
 ## Probar
 
-`npm run smoke` recorre la app en un navegador (39 chequeos) y crea y borra
+`npm run smoke` recorre la app en un navegador (40 chequeos) y crea y borra
 cuentas en la base de `DATABASE_URL`. Las cuentas no aparecen en el ranking de nadie. Contra el sitio
 publicado: `BASE_URL=https://<dominio> npm run smoke`.

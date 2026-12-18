@@ -102,5 +102,4 @@ base quedó como estaba.
 
 - Ficha del alumno dentro del panel (hoy abre la pantalla del teléfono).
 - Video o gif propio por ejercicio, cuando haya almacenamiento de archivos.
-- Traducir de una vez las instrucciones de los 1500 ejercicios.
 - Cargar varias recetas juntas desde un archivo.
