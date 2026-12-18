@@ -8,7 +8,7 @@ Qué se hizo y cuándo. Lo más nuevo, arriba. Los commits son de `main`.
 
 | Qué | Commit |
 |---|---|
-| **El equipo de cada ejercicio, en español** («Mancuernas», «Polea», «Barra EZ»…): 27 valores que se traducen al mostrarlos, en la app y en el panel | sin subir |
+| **El equipo de cada ejercicio, en español** («Mancuernas», «Polea», «Barra EZ»…): 27 valores que se traducen al mostrarlos, en la app y en el panel | `5944881` |
 | **El «cómo se hace» de los 1500 ejercicios, en español.** Eran 2006 frases distintas que se repiten; se tradujo cada una una vez, de vos. La traducción queda en el repo con su comando. Plan: [plan-instrucciones-es.md](./app/plan-instrucciones-es.md) | `1c0534f` |
 | **Panel de la app** (`/panel`): menú a la izquierda y siete secciones. Recetas y ejercicios en tablas con buscador; el catálogo de ejercicios ahora se corrige (nombre, zona, equipo, cómo se mide, pasos en español, foto, ocultar) y se le agregan ejercicios para todos. Alumnos, desafíos, programas y mantenimiento pasan ahí; `/coach` redirige. Plan: [plan-panel-app.md](./app/plan-panel-app.md) | `d5a6253` |
 | **Recetas**: pestaña nueva en el menú, las 8 categorías con las portadas del kit, y cargador para el coach (agregar, editar y borrar, con foto). Las ve sólo su grupo. El Drive no traía recetas escritas, así que no se cargó ninguna | `c441f0d` |
