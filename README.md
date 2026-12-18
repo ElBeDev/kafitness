@@ -1,7 +1,6 @@
 # KA Fitness
 
-Lo digital de [Karin Schröder](https://kafitness.com.ar), Coach Fitness y Personal
-Trainer de Buenos Aires. Son **dos productos separados** con la misma marca:
+Lo digital de Karin Schröder, Coach Fitness y Personal Trainer de Buenos Aires. Son **dos productos separados** con la misma marca:
 
 | | La web | La app |
 |---|---|---|
@@ -21,6 +20,6 @@ Lo único que comparten:
 - **La marca**: letras, colores y voz, en [docs/marca.md](./docs/marca.md).
 - **`crear-acceso.sh`**, que crea la cuenta de Karin en los dos paneles de una vez.
 
-**Qué se está haciendo ahora:**
-[docs/plan-web-y-app.md](./docs/plan-web-y-app.md). El índice de la documentación
-está en [docs/](./docs).
+**Dónde estamos y qué sigue:** [docs/README.md](./docs/README.md). El plan general
+es [docs/plan-web-y-app.md](./docs/plan-web-y-app.md) y lo hecho, día por día,
+está en la [bitácora](./docs/bitacora.md).

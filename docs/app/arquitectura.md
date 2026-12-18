@@ -10,19 +10,24 @@ src/app/            Pantallas y server actions
   login, registro, unirse/[code]   Entrada
   page.tsx                          Hoy
   rutinas, entrenar, progreso       Armar, entrenar y ver
+  recetas                           Categorías, receta y cargador del coach
   retos                             Desafíos, ranking y tarjeta de alumno
   perfil                            Ajustes, metas, peso corporal, Mi coach
-  coach                             Panel de Karin
-  admin                             Mantenimiento (gifs)
+  panel                             Panel de Karin: alumnos, recetas, ejercicios, programas,
+                                    desafíos y mantenimiento (plan-panel-app.md)
+  coach                             Ficha de cada alumno y copiar rutinas (lo demás va a /panel)
+  admin                             Mantenimiento (gifs), para quien no es coach
   terminos, privacidad              Legales
-  api/                              Búsqueda, avatar, CSV y cron del recordatorio
+  api/                              Búsqueda, avatar, foto de receta y de ejercicio, CSV y cron del recordatorio
 src/server/         Reglas sin cookies ni redirects: permisos (acceso), alta de coach
-                    (coaches), vínculos y copia de rutinas
+                    (coaches), vínculos, copia de rutinas, recetas y catálogo de ejercicios
 src/db/             Esquema (schema.ts) y consultas
-src/lib/            Marca, fechas, sesión, push, XP, sugerencias, cola offline, tema
+src/lib/            Marca, fechas, sesión, push, XP, sugerencias, cola offline, tema,
+                    la foto de cada rutina (portadas) y las categorías de recetas
 src/i18n/           Textos: es/ manda y en/ tiene que tener las mismas claves
 src/components/     Componentes compartidos (ver diseno.md)
 public/sw.js        Service worker
+public/marca/       El casco y las fotos del kit, achicadas (docs/marca.md)
 scripts/            Catálogo, traducción de nombres, gifs, alta de coach e íconos
 tests/smoke.mjs     Suite de humo
 ```
@@ -37,7 +42,7 @@ Las server actions son delgadas: sacan quién pide de la sesión, llaman a
 | Tabla | Qué guarda |
 |---|---|
 | `users`, `sessions`, `user_avatars` | Cuenta, metas y preferencias; sesiones; foto |
-| `exercises` | Catálogo (`user_id` nulo) y ejercicios propios. `measure` dice cómo se registra: `reps`, `seconds` (estiramientos), `hold` (isométricos) o `minutes` (cardio) |
+| `exercises`, `exercise_photos` | Catálogo (`user_id` nulo) y ejercicios propios. `measure` dice cómo se registra: `reps`, `seconds` (estiramientos), `hold` (isométricos) o `minutes` (cardio). `hidden` lo saca del buscador. La foto que se le sube desde el panel va aparte |
 | `routines`, `routine_exercises`, `swim_blocks` | Rutinas y su contenido. `created_by` es quien la armó |
 | `workout_sessions`, `set_logs`, `swim_block_logs` | Lo entrenado. Una sola sesión abierta por rutina |
 | `body_weights` | Peso corporal |
@@ -51,6 +56,16 @@ Las server actions son delgadas: sacan quién pide de la sesión, llaman a
 - Cada serie guarda la unidad en la que se anotó (`set_logs.weight_unit`). Cambiar
   la unidad de un ejercicio no toca el historial.
 - Los segundos y minutos se guardan en `reps`; `measure` dice cómo leerlos.
+- La foto de una rutina no se guarda: sale de su nombre y su id
+  (`src/lib/portadas.ts`).
+- La foto de una receta se guarda en la base, ya achicada por el teléfono, igual
+  que la de perfil. La de un ejercicio subida desde el panel, también:
+  `gif_blob_url` apunta a `/api/ejercicio/<id>/foto` y toda la app la toma sola.
+- Los pasos de un ejercicio en español van en `instructions_es`, con el formato
+  del catálogo ("Step:1 … Step:2 …"). Se escriben desde el panel, uno por renglón
+  (`src/lib/pasos.ts`).
+- Un ejercicio del catálogo no se borra, se oculta: puede estar en rutinas e
+  historial. Sólo se borra uno creado en el panel que nadie usó.
 
 ## Dónde vive
 
@@ -63,6 +78,11 @@ Las server actions son delgadas: sacan quién pide de la sesión, llaman a
 
 ⚠️ **Hay una sola base.** El `.env.local` que baja `vercel env pull` apunta a la
 misma que usa la app publicada: correr algo en local es tocar datos reales.
+
+⚠️ **Las migraciones se aplican a mano.** Publicar no las corre: después de
+`npm run db:generate` hay que correr `npm run db:migrate` **antes** de subir el
+código que usa lo nuevo. Sólo migraciones que sumen (tablas o columnas nuevas),
+para que la versión publicada siga andando mientras tanto.
 
 Función y base tienen que seguir en la misma región: cada pantalla hace varias
 consultas.
@@ -105,11 +125,19 @@ cookie.
 corregidos a mano.
 
 **Gifs.** Se sirven desde `static.exercisedb.dev`. Si hay un store **público** de
-Vercel Blob, `/admin` los copia a almacenamiento propio. Sin él, tampoco se
+Vercel Blob, Panel → Mantenimiento los copia a almacenamiento propio. Sin él, tampoco se
 guardan las fotos de ejercicios propios.
+
+**El panel (`/panel`).** Es una página web dentro de la misma app, con su propio
+marco ancho (`src/components/Marco.tsx` decide el marco según la dirección; la
+barra de abajo no sale ahí). Entra sólo el coach, y cada página y cada acción lo
+vuelve a comprobar. El catálogo de ejercicios es de toda la app: lo cambia sólo
+quien además tiene `is_admin` (`src/server/ejercicios.ts`). **No va dentro de la
+app de las tiendas**: se queda como web y la app nativa sólo lee lo que se carga
+ahí, así que cargar contenido no necesita una versión nueva ni revisión.
 
 ## Probar
 
-`npm run smoke` recorre la app en un navegador y crea y borra cuentas en la base
-de `DATABASE_URL`. Las cuentas no aparecen en el ranking de nadie. Contra el sitio
+`npm run smoke` recorre la app en un navegador (39 chequeos) y crea y borra
+cuentas en la base de `DATABASE_URL`. Las cuentas no aparecen en el ranking de nadie. Contra el sitio
 publicado: `BASE_URL=https://<dominio> npm run smoke`.

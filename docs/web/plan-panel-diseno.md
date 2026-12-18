@@ -1,7 +1,9 @@
 # Plan: manejar la web desde el panel, con vista previa
 
-Arrancó el 17 de diciembre de 2026. Es el documento que manda para este trabajo:
-se sigue en orden y cada paso se marca acá cuando está hecho y probado.
+**Estado: terminado y publicado el 17 de diciembre de 2026.**
+
+Fue el documento que mandó para este trabajo: se siguió en orden y cada paso se
+marcó acá cuando estuvo hecho y probado.
 
 **Qué se pidió:** un panel tipo WordPress para manejar la landing sin tocar
 código: cambiar fotos viendo cómo queda, y cambiar la tipografía y el tamaño de la
@@ -22,7 +24,7 @@ Lo que falta para lo que se pidió:
 | Cambiar tipografía y tamaños | Están fijos en el código |
 | Elegir bien el encuadre de una foto | La foto se recorta siempre desde arriba |
 | Las fotos del kit a mano | La biblioteca del panel está vacía |
-| Una cuenta para entrar | En producción no hay ninguna: se crea con `zsh crear-acceso.sh`. **Sigue pendiente** |
+| Una cuenta para entrar | En producción no había ninguna. Se creó el 17 de diciembre de 2026 con `zsh crear-acceso.sh` |
 
 ## 2. Decisiones
 

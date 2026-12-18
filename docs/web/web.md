@@ -5,6 +5,7 @@ el sitio, la tienda y el panel son un solo proyecto.
 
 | | |
 |---|---|
+| En línea | <https://kafitness-web.vercel.app>, escondida de Google hasta el cambio de dominio |
 | Panel | `/admin` |
 | Vercel | Proyecto `kafitness-web`, carpeta raíz `apps/web`, funciones en São Paulo |
 | Base | Neon `kafitness-web-db`, plan gratuito. Separada de la base de la app |
@@ -15,7 +16,9 @@ Cada push a `main` que toque `apps/web` aplica las migraciones y publica.
 ## Primera cuenta del panel
 
 Para crear de una vez la cuenta de Karin acá y en la app de entrenamiento, desde
-la raíz del repo: `zsh crear-acceso.sh`. Lo que sigue es sólo para la web.
+la raíz del repo: `zsh crear-acceso.sh`. Ya está creada (usuario `karin`, desde el
+17 de diciembre de 2026); el mismo comando le cambia la contraseña. Lo que sigue
+es sólo para la web.
 
 No hay registro público. En `apps/web`, desde una terminal:
 
@@ -31,6 +34,18 @@ cuentas se crean desde el panel, en Equipo.
 Payload deja que el primero que llega se haga administrador. Está cerrado en
 `src/proxy.ts`: no sacarlo.
 
+## Direcciones
+
+| Dirección | Qué es |
+|---|---|
+| `/` | La página de inicio: foto, nombre, frase y botones. Sin barra ni pie |
+| `/links` | Redirige a `/`. Es la que está en la bio de Instagram |
+| `/sitio` | «Mi sitio web»: portada, sobre mí, servicios, método, testimonios y contacto |
+| `/tienda`, `/tienda/<producto>` | El catálogo y cada producto |
+| `/pedido`, `/pedido/listo` | Los datos de quien compra y la confirmación |
+| `/<página>` | Las páginas sueltas que se arman en el panel |
+| `/admin` | El panel |
+
 ## Qué se maneja desde el panel
 
 | Sección | Para qué |
@@ -39,8 +54,8 @@ Payload deja que el primero que llega se haga administrador. Está cerrado en
 | Tienda → Pedidos | Quién compró. Se marca el pago y el estado |
 | Tienda → Categorías | Los filtros de la tienda |
 | Sitio → Página de inicio | Lo primero que se ve al entrar (`/`): foto, frase y botones. Es la de la bio de Instagram |
-| Sitio → Portada | Textos, foto y testimonios de «Mi sitio web» (`/sitio`) |
-| Sitio → Diseño | La letra, los tamaños y el color de acento de todo el sitio |
+| Sitio → Portada | Textos, foto y testimonios de «Mi sitio web» (`/sitio`), cada texto con su «Letra» |
+| Sitio → Diseño | La base de letra, tamaños y color para todo el sitio. No hace falta tocarla |
 | Sitio → Imágenes | La biblioteca de fotos. Ahí se marca el punto de foco de cada una |
 | Sitio → Contacto y menú | WhatsApp, mail, redes y menú |
 | Sitio → Páginas | Páginas nuevas, con bloques |
@@ -109,12 +124,15 @@ src/globals/        Portada, Links, Diseño y Ajustes, con el diseño y los text
 src/collections/    Productos, categorías, páginas, imágenes y equipo
 src/plugins/        Configuración de la tienda, los formularios y las fotos
 src/pagos/          Medios de pago y validación de la compra
-src/sitio/          Estilos, letras, barra, pie, titulares y animaciones
+src/sitio/          Estilos, letras, barra, pie, titulares, animaciones y lo que se
+                    elige en el panel (opciones, letra, estilo, vista previa)
 src/tienda/         Componentes y estilos de la tienda
 src/panel/          Logo y bienvenida del panel
 src/app/(app)/      «Mi sitio web» (/sitio), la tienda y las páginas sueltas
 src/app/(enlaces)/  El inicio (/), sin barra ni pie. /links redirige ahí
 src/migrations/     Cambios de la base
+scripts/            Copia local, cuenta del panel, productos de muestra y fotos del kit
+tests/smoke.ts      La prueba de compra (19 chequeos)
 ```
 
 ## Diseño
@@ -140,8 +158,13 @@ textos de Karin. Las letras están en [marca.md](../marca.md).
 - **`.fila`** pone la etiqueta a la izquierda y el contenido a la derecha.
 - `src/sitio/Titular.tsx` mueve los textos: `Titular` letra por letra, `Parrafo`
   palabra por palabra y `Letras` para los enlaces que giran.
-- Anton va apretada (`letter-spacing: -0.032em`) y tiene un solo peso: no ponerle
-  negrita. Con menos de 1.13 de interlineado, las tildes tocan la línea de arriba.
+- Anton, la letra de fábrica de los títulos, va apretada (`letter-spacing:
+  -0.032em`) y tiene un solo peso. Con menos de 1.13 de interlineado, las tildes
+  tocan la línea de arriba.
+- Los títulos no fijan su letra, peso, tamaño ni mayúsculas: los leen de
+  variables (`--display`, `--titulo-peso`, `--titulo-escala`, `--titulo-caja`,
+  `--titulo-espacio`) para que el panel pueda cambiarlos. Un título nuevo tiene
+  que hacer lo mismo.
 - La cinta repite el texto del botón principal de la portada.
 - El formulario de contacto no guarda nada: arma el mensaje y abre WhatsApp.
 - Sin testimonios cargados, la sección no aparece.

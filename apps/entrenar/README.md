@@ -1,12 +1,13 @@
 # Guerreras Fit · la app de entrenamiento
 
-La app de [Karin Schröder](https://kafitness.com.ar), Coach Fitness y Personal
-Trainer de Buenos Aires, para sus alumnos. Es web, pensada para el celular, y
+La app de Karin Schröder, Coach Fitness y Personal Trainer de Buenos Aires, para
+sus alumnas y alumnos. Es web, pensada para el celular, y
 se instala en la pantalla de inicio (PWA).
 
 Karin arma las rutinas y sigue a cada persona desde su panel. Sus alumnos
 entrenan con la app en la mano: registran carga y repeticiones por serie,
-tienen cronómetro de descanso, funciona sin señal, y ven su progreso.
+tienen cronómetro de descanso, funciona sin señal, y ven su progreso. También
+tienen los programas del kit y las recetas que carga Karin.
 
 La documentación está en [docs/](../../docs), y lo que falta en
 [docs/pendientes.md](../../docs/app/pendientes.md). En línea:

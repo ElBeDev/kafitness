@@ -1,8 +1,10 @@
 # Plan: la app con el kit «Guerreras Fit»
 
-Arrancó el 17 de diciembre de 2026. Es el documento que manda para este trabajo:
-se sigue en orden, cada paso se marca acá cuando está hecho y probado, y si algo
-cambia se corrige primero acá.
+**Estado: terminado y publicado el 17 de diciembre de 2026.** Quedan abiertas sólo
+las ideas de la sección 4, que no eran parte del plan.
+
+Fue el documento que mandó para este trabajo: se siguió en orden y cada paso se
+marcó acá cuando estuvo hecho y probado.
 
 **Origen del material:** la carpeta de Drive «APP FIT»
 (<https://drive.google.com/drive/folders/1XZZh1vegv0UAiX5uAy8fK7N3kwxUuwpt>).

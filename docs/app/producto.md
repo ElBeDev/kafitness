@@ -1,5 +1,8 @@
 # Producto
 
+La app se llama **Guerreras Fit**. Tiene su propia identidad, la del kit de marca
+([marca.md](../marca.md)), distinta de la web de Karin.
+
 ## Para quién
 
 **Karin Schröder** es Coach Fitness y Personal Trainer en Buenos Aires, con más
@@ -18,15 +21,20 @@ La usan dos tipos de persona:
 
 ## Qué hace
 
-**Entrada**: portada con la foto de Karin, login y registro con usuario y
-contraseña. No se pide mail, así que una contraseña olvidada no se recupera (la
+**Entrada**: la portada del kit («Entrenemos juntas, guerrera») con la foto de
+Karin, login y registro con usuario y contraseña. No se pide mail, así que una contraseña olvidada no se recupera (la
 app lo avisa). El link de Karin suma a su grupo a quien lo abre.
 
-**Hoy**: los tres anillos de la semana (carga, series y días) contra las metas
-de cada persona, el rango, los comentarios de Karin sin leer, el entrenamiento
-en curso y la rutina que toca ese día.
+**Hoy**: saluda por el nombre y muestra la semana con los días entrenados.
+Arriba va el entrenamiento en curso o la rutina que toca ese día, con su foto y
+el botón de empezar. Después, los tres anillos de la semana (carga, series y
+días) contra las metas de cada persona, el rango y los comentarios de Karin sin
+leer.
 
-**Rutinas**: armadas por Karin (dicen "De Karin") o propias. Ejercicios del
+**Rutinas**: en grilla, cada una con su foto. Armadas por Karin (dicen "De
+Karin") o propias. Debajo van los **programas del kit** (Start, Train, Moove,
+Fast, Booty y Extras, en Home y Gym): Karin toca uno y queda creada la rutina
+con su portada; una alumna sin rutinas se lo pide por WhatsApp. Ejercicios del
 catálogo (1.500 con gif y nombre en español) o creados a mano;
 series, repeticiones y carga objetivo; días de la semana. También hay rutinas de
 [natación](./natacion.md).
@@ -48,15 +56,20 @@ todo su grupo. Quien no tiene coach ve las categorías y la invitación a sumars
 **Desafíos**: ranking semanal y mensual del grupo, y los desafíos que arma
 Karin. Ver [coach-y-grupo.md](./coach-y-grupo.md).
 
-**Perfil**: foto, medallas, coach, idioma (español o inglés), apariencia,
-recordatorio diario a las 19, metas, peso corporal, contraseña y exportar el
+**Perfil**: foto, medallas, coach, idioma (español o inglés), apariencia (clara,
+salvo que se elija la oscura), recordatorio diario a las 19, metas, peso corporal, contraseña y exportar el
 historial.
 
-**Panel de Karin** (`/coach`): su link, QR y código; solicitudes; quién lleva 10
-días sin entrenar; la ficha de cada alumno; copiar una rutina a varios.
+**Panel de Karin** (`/panel`): una página ancha, para la computadora, con menú a la
+izquierda. Alumnos (su link, QR y código; solicitudes; quién lleva 10 días sin
+entrenar; la ficha de cada uno), recetas, el catálogo de ejercicios, sus
+programas, desafíos y mantenimiento. Ver [coach-y-grupo.md](./coach-y-grupo.md).
 
 ## Decisiones
 
+- **Cada rutina lleva foto sin que nadie la elija**: sale del nombre, si coincide
+  con un programa del kit, o es una foto de Karin sin texto.
+- **Las recetas las carga Karin; no se inventan.**
 - **Es la app de Karin, no una plataforma.** No hay registro de coaches, planes
   ni cobros. La cuenta de coach se da de alta con un script.
 - **La app no cobra.** Planes, clases y asesorías se arreglan con Karin por
@@ -70,5 +83,6 @@ días sin entrenar; la ficha de cada alumno; copiar una rutina a varios.
 
 ## Lo que el sitio ofrece y la app todavía no
 
-Nutrición y **asesoría en suplementos**. Por ahora van por WhatsApp. Si se suman,
+Las recetas ya están. Falta la **nutrición a medida** (calorías, cómo armar el
+plato) y la **asesoría en suplementos**: por ahora van por WhatsApp. Si se suman,
 hay que definirlo con Karin antes de construirlo.

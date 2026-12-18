@@ -5,15 +5,16 @@ y en qué orden: cada paso se marca acá cuando está hecho y probado.
 
 ## 1. A dónde vamos
 
-KA Fitness pasa a ser **dos productos separados** con la misma marca:
+Lo digital de Karin pasa a ser **dos productos separados**, cada uno con su
+identidad ([marca.md](./marca.md)):
 
 | | **La web** | **La app** |
 |---|---|---|
 | Para quién | Cualquiera que llega por Instagram o Google | Los alumnos de Karin |
 | Nombre | Karin Schröder | Guerreras Fit |
-| Qué hace | Presenta a Karin, publica y **vende** | Entrenar, ver el progreso, los desafíos |
-| Dirección | `kafitness.com.ar` | `app.kafitness.com.ar`, y después la App Store |
-| Quién la maneja | Karin, desde un panel tipo WordPress | Karin, desde `/coach` |
+| Qué hace | Presenta a Karin, publica y **vende** | Entrenar, ver el progreso, los desafíos y las recetas |
+| Dirección | `kafitness.com.ar` (hoy <https://kafitness-web.vercel.app>) | `app.kafitness.com.ar` (hoy <https://kafitness-seven.vercel.app>), y después la App Store |
+| Quién la maneja | Karin, desde un panel tipo WordPress | Karin, desde `/panel` |
 | Carpeta | `apps/web` | `apps/entrenar` |
 
 Cada una tiene su proyecto de Vercel y su base. Si una se cae o se cambia, la otra
@@ -21,10 +22,17 @@ sigue.
 
 ## 2. Lo que hay hoy
 
-- **La app**, publicada en <https://kafitness-seven.vercel.app>.
-- **El sitio de Karin**, en Netlify, hecho en HTML sin panel. Son dos páginas:
-  la portada y `/links`, que es la que está en la bio de Instagram. Las dos tienen
-  que seguir existiendo en la web nueva, con la misma dirección.
+Al 17 de diciembre de 2026 ([bitácora](./bitacora.md)):
+
+- **La web nueva**, publicada en <https://kafitness-web.vercel.app> y escondida de
+  Google: página de inicio con los botones, «Mi sitio web» en `/sitio`, tienda con
+  productos de muestra y panel con vista previa.
+- **La app**, publicada en <https://kafitness-seven.vercel.app>, con el nombre
+  Guerreras Fit.
+- **El sitio viejo de Karin**, en Netlify, que todavía es el que responde en
+  `kafitness.com.ar`. Son dos páginas hechas en HTML sin panel: la portada y
+  `/links`, la de la bio de Instagram. La web nueva conserva las dos direcciones:
+  `/links` lleva al inicio.
 
 ### Qué muestra Karin en Instagram
 
@@ -79,7 +87,8 @@ pueden comprar. Los reales los carga Karin.
 
 ### Fase 1 bis — Todo separado, misma marca ✅
 - [x] Documentación partida en `docs/web` y `docs/app`; arriba queda sólo lo común.
-- [x] La app con su identidad propia, Guerreras Fit ([plan](./app/plan-kit-guerreras.md)).
+- [x] La app con su identidad propia, Guerreras Fit: logo, colores, fotos,
+      programas y recetas ([plan](./app/plan-kit-guerreras.md)).
 
 ### Fase 2 — La web, copiada como está ✅
 - [x] Payload en `apps/web`, con base y almacenamiento propios.
@@ -96,8 +105,19 @@ pueden comprar. Los reales los carga Karin.
 - [x] Pago «a coordinar con Karin»: el pedido entra al panel y se arregla por
       WhatsApp. Permite abrir la tienda antes de tener Mercado Pago.
 
+### Fase 3 bis — Diseño nuevo y panel completo ✅
+- [x] Diseño nuevo, con <https://www.sebastianlundberg.dk> de referencia y los
+      colores de Karin, sobre crema.
+- [x] El inicio (`/`) es la página de los botones, aparte, con el de Suplementos.
+      El sitio completo vive en `/sitio`.
+- [x] Panel con vista previa, borradores y «Publicar cambios»
+      ([plan](./web/plan-panel-diseno.md)).
+- [x] La letra de cada texto se elige por separado; fotos con punto de foco y las
+      del kit en la biblioteca.
+
 ### Fase 4 — Cobrar con Mercado Pago
-- [ ] Cuenta de Karin en el panel (`npm run admin:alta`).
+- [x] Cuenta de Karin en el panel (`zsh crear-acceso.sh`). Creada el 17 de
+      diciembre de 2026.
 - [ ] Checkout Pro: la persona paga en Mercado Pago y vuelve.
 - [ ] El pedido se confirma **consultando el pago a Mercado Pago**, nunca porque
       alguien volvió a la página de "gracias".
@@ -106,8 +126,9 @@ pueden comprar. Los reales los carga Karin.
 - [ ] Legales de la tienda: arrepentimiento, cambios y privacidad.
 
 ### Fase 5 — Salir
-- [ ] **Cambiar la contraseña de Karin** en los dos paneles por una segura. La de
-      las pruebas es corta, y el panel de la tienda va a tener datos de clientes.
+- [ ] **Cambiar la contraseña de Karin** en los dos paneles por una segura, con
+      `zsh crear-acceso.sh`. La de las pruebas es corta, y el panel de la tienda va
+      a tener datos de clientes.
 - [ ] Productos y precios reales, cargados con Karin.
 - [ ] Compra de prueba de punta a punta.
 - [ ] `kafitness.com.ar` apunta a la web nueva y `app.` a la app. El sitio de
@@ -116,11 +137,16 @@ pueden comprar. Los reales los carga Karin.
 
 ### Fase 6 — La web y la app se hablan
 - [ ] Quien compra un plan recibe su invitación a la app.
+- [x] Recetas en la app (17 de diciembre de 2026). Las carga Karin.
 - [ ] Recetas en la web.
 - [ ] Cuentas de clientes, si hacen falta.
 
 ### Fase 7 — App de verdad para iPhone
 - [ ] API propia en `apps/entrenar`, con las reglas que ya viven en `src/server/`.
+- El panel de Karin (`/panel`) **no entra en la app de las tiendas**: se queda como
+  web. La app nativa sólo lee lo que se carga ahí, así que sumar una receta o
+  corregir un ejercicio no pide versión nueva ni revisión
+  ([app/plan-panel-app.md](./app/plan-panel-app.md), decisión P2).
 - [ ] App nativa con Expo (React Native) en `apps/ios`.
 - [ ] Borrar la cuenta desde la app.
 - [ ] TestFlight con algunos alumnos, y después la App Store.
@@ -149,6 +175,8 @@ resuelven del todo: **hay que consultarlo con Apple antes de empezar la fase 7**
 | Qué | Quién | Para la fase |
 |---|---|---|
 | Productos, precios y fotos reales | Karin | 5 |
+| Sus recetas, y los ejercicios de cada programa | Karin | La app |
+| Sus testimonios, reales y con permiso | Karin | La web |
 | Si los suplementos los vende ella o la tienda con la que colabora | Karin | 4 |
 | Cuenta de Mercado Pago de vendedor y sus credenciales | Karin | 4 |
 | Zonas y costos de envío | Karin | 4 |

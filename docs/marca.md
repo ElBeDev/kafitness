@@ -37,7 +37,7 @@ recetas»): la app todavía no las tiene.
 
 | Para qué | Web | App |
 |---|---|---|
-| Títulos y números grandes | **Anton**, en mayúsculas | **Montserrat** extra negrita, cursiva y mayúsculas |
+| Títulos y números grandes | **Anton**, en mayúsculas (se puede cambiar texto por texto desde el panel) | **Montserrat** extra negrita, cursiva y mayúsculas |
 | Acentos: etiquetas, entradas, precios | **Roboto Serif** ancha y fina | — |
 | Todo lo demás | **Instrument Sans** | **Montserrat** |
 
@@ -76,9 +76,10 @@ originales quedan en el Drive. Cada rutina lleva una: la de su programa si el
 nombre coincide (Start, Train, Moove, Fast, Booty, Extras) o una foto de Karin
 sin texto (`src/lib/portadas.ts`).
 
-**La web** usa `apps/web/public/karin.jpg`, la foto de la portada del sitio
-original (`docs/marca/karin-original.jpg`). ⚠️ Es temporal: se tomó del Instagram
-de Karin hasta que haya una profesional. Las del kit de la app sirven.
+**La web** usa por omisión `apps/web/public/karin.jpg`, la foto de la portada del
+sitio original (`docs/marca/karin-original.jpg`), tomada del Instagram de Karin.
+Se cambia desde el panel (Sitio → Portada): en la biblioteca ya están 10 fotos del
+kit (`apps/web/scripts/fotos-kit/`), y a cada una se le marca el punto de foco.
 
 ## 4. Íconos e imagen para compartir
 
