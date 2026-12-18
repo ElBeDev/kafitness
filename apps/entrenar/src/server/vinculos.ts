@@ -95,10 +95,10 @@ export async function ligarConCodigo(
   }
 
   const avisos: Aviso[] = [
-    { para: coach.userId, titulo: textos.nuevoAlumnoTitulo, cuerpo: textos.nuevoAlumno(alumno), url: "/coach" },
+    { para: coach.userId, titulo: textos.nuevoAlumnoTitulo, cuerpo: textos.nuevoAlumno(alumno), url: "/panel/alumnos" },
   ];
   if (abierto?.status === "active") {
-    avisos.push({ para: abierto.coachId, titulo: textos.seFueTitulo, cuerpo: textos.seFue(alumno), url: "/coach" });
+    avisos.push({ para: abierto.coachId, titulo: textos.seFueTitulo, cuerpo: textos.seFue(alumno), url: "/panel/alumnos" });
   }
   return { ok: true, coach, avisos };
 }
@@ -134,7 +134,7 @@ export async function solicitarCoach(clientId: string, usernameCoach: string): P
   return {
     ok: true,
     coach,
-    avisos: [{ para: coach.userId, titulo: textos.solicitudTitulo, cuerpo: textos.solicitud(alumno), url: "/coach" }],
+    avisos: [{ para: coach.userId, titulo: textos.solicitudTitulo, cuerpo: textos.solicitud(alumno), url: "/panel/alumnos" }],
   };
 }
 
@@ -201,7 +201,7 @@ export async function terminarVinculo(
 
   const avisos: Aviso[] =
     actorId === clientId
-      ? [{ para: abierto.coachId, titulo: textos.seFueTitulo, cuerpo: textos.seFue(await nombreDe(clientId)), url: "/coach" }]
+      ? [{ para: abierto.coachId, titulo: textos.seFueTitulo, cuerpo: textos.seFue(await nombreDe(clientId)), url: "/panel/alumnos" }]
       : [{ para: clientId, titulo: textos.teQuitoTitulo, cuerpo: textos.teQuito(await nombreDe(abierto.coachId)), url: "/perfil" }];
   return { ok: true, avisos };
 }

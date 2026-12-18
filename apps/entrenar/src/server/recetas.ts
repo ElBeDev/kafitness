@@ -1,4 +1,4 @@
-import { and, asc, count, eq } from "drizzle-orm";
+import { and, asc, count, eq, ilike, type SQL } from "drizzle-orm";
 import { db } from "@/db";
 import { recipePhotos, recipes } from "@/db/schema";
 import { coachActivoDe, esCoach } from "./acceso";
@@ -31,6 +31,14 @@ export async function recetasDe(coachId: string, category: string): Promise<Rece
     .from(recipes)
     .where(and(eq(recipes.coachId, coachId), eq(recipes.category, category)))
     .orderBy(asc(recipes.title));
+}
+
+/** Todas las de un coach, para la tabla del panel, por nombre. */
+export async function todasLasRecetas(coachId: string, filtro: { q?: string; category?: string } = {}): Promise<Receta[]> {
+  const cond: SQL[] = [eq(recipes.coachId, coachId)];
+  if (filtro.category) cond.push(eq(recipes.category, filtro.category));
+  if (filtro.q) cond.push(ilike(recipes.title, `%${filtro.q.replace(/[%_\\]/g, "\\$&")}%`));
+  return db.select().from(recipes).where(and(...cond)).orderBy(asc(recipes.title));
 }
 
 /** La receta, sólo si quien la pide puede verla. */

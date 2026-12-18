@@ -49,8 +49,8 @@ export const perfil = {
   },
 
   admin: {
-    titulo: "Panel del coach",
-    descripcion: "Seguimiento de tus alumnos, rutinas y desafíos",
+    titulo: "Panel",
+    descripcion: "Alumnos, recetas, ejercicios, programas y desafíos",
   },
   dueno: {
     titulo: "Mantenimiento",

@@ -39,19 +39,19 @@ export async function createChallenge(formData: FormData) {
 
   const ymd = /^\d{4}-\d{2}-\d{2}$/;
   if (!title || !isMetric(metric) || !ymd.test(startsOn) || !ymd.test(endsOn)) return;
-  if (endsOn < startsOn) redirect("/coach/retos?error=fechas");
+  if (endsOn < startsOn) redirect("/panel/desafios?error=fechas");
   if (goal !== null && (!Number.isFinite(goal) || goal <= 0 || goal > 100_000_000)) return;
 
   await db.insert(challenges).values({ title, metric, goal, startsOn, endsOn, createdBy: coachId, coachId });
-  revalidatePath("/coach/retos");
+  revalidatePath("/panel", "layout");
   revalidatePath("/retos");
-  redirect("/coach/retos");
+  redirect("/panel/desafios");
 }
 
 /** Sólo los retos de su propio grupo. */
 export async function deleteChallenge(challengeId: string) {
   const coachId = await requireCoach();
   await db.delete(challenges).where(and(eq(challenges.id, challengeId), eq(challenges.coachId, coachId)));
-  revalidatePath("/coach/retos");
+  revalidatePath("/panel", "layout");
   revalidatePath("/retos");
 }

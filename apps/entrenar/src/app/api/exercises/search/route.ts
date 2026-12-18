@@ -24,7 +24,11 @@ export async function GET(req: NextRequest) {
   }
 
   // Catalog rows plus this user's own custom exercises.
-  const conditions: SQL[] = [or(isNull(exercises.userId), eq(exercises.userId, userId)) as SQL];
+  // Los que se ocultaron desde el panel no se ofrecen (docs/app/plan-panel-app.md).
+  const conditions: SQL[] = [
+    or(isNull(exercises.userId), eq(exercises.userId, userId)) as SQL,
+    eq(exercises.hidden, false),
+  ];
   if (q.length >= 2) {
     conditions.push(
       or(ilike(exercises.name, `%${q}%`), ilike(exercises.nameEs, `%${q}%`)) as SQL

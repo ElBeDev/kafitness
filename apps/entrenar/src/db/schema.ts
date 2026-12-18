@@ -90,6 +90,9 @@ export const exercises = pgTable(
     // corto) y "minutes" (cardio) sí suman series, pero no carga ni récords
     // (ver docs/app/arquitectura.md).
     measure: text("measure").notNull().default("reps"),
+    // Oculto desde el panel (docs/app/plan-panel-app.md): no sale en el buscador,
+    // pero sigue en las rutinas y el historial que ya lo usan.
+    hidden: boolean("hidden").notNull().default(false),
   },
   (table) => [
     uniqueIndex("exercises_external_id_idx").on(table.externalId),
@@ -404,6 +407,18 @@ export const recipes = pgTable(
   },
   (table) => [index("recipes_coach_category_idx").on(table.coachId, table.category)]
 );
+
+/**
+ * La foto que el coach le pone a un ejercicio desde el panel. `gif_blob_url`
+ * apunta a `/api/ejercicio/<id>/foto`, así que toda la app la toma sola.
+ */
+export const exercisePhotos = pgTable("exercise_photos", {
+  exerciseId: uuid("exercise_id")
+    .primaryKey()
+    .references(() => exercises.id, { onDelete: "cascade" }),
+  image: bytea("image").notNull(),
+  mime: text("mime").notNull(),
+});
 
 /** La foto de una receta, ya achicada por el teléfono. Aparte, para no leerla en las listas. */
 export const recipePhotos = pgTable("recipe_photos", {

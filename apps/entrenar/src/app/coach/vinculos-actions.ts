@@ -11,7 +11,7 @@ export async function responder(vinculoId: string, aceptar: boolean) {
   const coachId = await requireCoach();
   const r = await responderSolicitud(coachId, vinculoId, aceptar);
   if (r.ok) mandarAvisos(r.avisos);
-  revalidatePath("/coach");
+  revalidatePath("/panel", "layout");
 }
 
 /** Quitar a un alumno del grupo: deja de verlo; el alumno conserva todo (§4.4). */
@@ -19,6 +19,6 @@ export async function quitarAlumno(clientId: string) {
   const coachId = await requireCoachDe(clientId);
   const r = await terminarVinculo(coachId, { clientId, coachId });
   mandarAvisos(r.avisos);
-  revalidatePath("/coach");
-  redirect("/coach");
+  revalidatePath("/panel", "layout");
+  redirect("/panel/alumnos");
 }

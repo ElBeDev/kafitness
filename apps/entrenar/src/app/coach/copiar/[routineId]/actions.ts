@@ -10,7 +10,7 @@ export async function copiarRutina(routineId: string, formData: FormData) {
   const destinos = formData.getAll("clientId").map(String);
   if (destinos.length === 0) redirect(`/coach/copiar/${routineId}?error=ninguno`);
   const r = await copiarRutinaAAlumnos(coachId, routineId, destinos);
-  if (!r.ok) redirect("/coach");
-  revalidatePath("/coach");
+  if (!r.ok) redirect("/panel/programas");
+  revalidatePath("/panel", "layout");
   redirect(`/coach/copiar/${routineId}?ok=${r.copiadas}`);
 }

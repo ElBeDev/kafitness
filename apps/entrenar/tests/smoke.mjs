@@ -116,6 +116,21 @@ async function isolation(browser) {
     const lista = await page.textContent("body");
     check("recetas: coach sees only own, can add", lista.includes("Smoke receta A") && !lista.includes("Smoke receta B") && (await page.locator('a[aria-label="Agregar receta"]').count()) === 1);
     check("recetas: other coach's recipe not found", await blockedPage(`/recetas/receta/${recetaB.id}`));
+
+    // El panel (docs/app/plan-panel-app.md): sólo del coach, cada uno con lo suyo, y
+    // el catálogo de ejercicios sólo lo cambia quien administra la app.
+    await sql`insert into exercises (name, name_es, body_part, hidden) values (${`smoke ej visible ${tag}`}, ${`Smoke ej visible ${tag}`}, 'waist', false), (${`smoke ej oculto ${tag}`}, ${`Smoke ej oculto ${tag}`}, 'waist', true)`;
+    await page.goto(`${BASE}/panel/recetas`, { waitUntil: "networkidle" });
+    await ready(page);
+    const tabla = await page.textContent("main");
+    check("panel: coach sees own recipes only", tabla.includes("Smoke receta A") && !tabla.includes("Smoke receta B") && (await page.locator("aside nav a").count()) === 6);
+    await page.goto(`${BASE}/panel/ejercicios?q=${encodeURIComponent(`Smoke ej`)}%20`, { waitUntil: "networkidle" });
+    await ready(page);
+    const catalogo = await page.textContent("main");
+    check(
+      "panel: catalogue shows hidden ones, read-only without admin",
+      catalogo.includes(`Smoke ej visible ${tag}`) && catalogo.includes(`Smoke ej oculto ${tag}`) && (await page.locator('a[href="/panel/ejercicios/nuevo"]').count()) === 0 && (await page.locator('button[aria-label="Ocultar"]').count()) === 0
+    );
     await ctx.close();
 
     const ctx2 = await browser.newContext({ viewport: { width: 390, height: 844 } });
@@ -142,8 +157,14 @@ async function isolation(browser) {
       suya.includes("Smoke receta A") && !suya.includes("Borrar receta") && ajena.includes("NEXT_HTTP_ERROR_FALLBACK;404") && !ajena.includes("Smoke receta B")
     );
     check("other group's visible member: not found", other.every(Boolean), other.join(","));
+    await page2.goto(`${BASE}/panel/recetas`, { waitUntil: "networkidle" });
+    await ready(page2);
+    check("panel: members are sent home", page2.url() === `${BASE}/`);
+    const hallados = (await (await page2.request.get(`${BASE}/api/exercises/search?q=${encodeURIComponent(`smoke ej`)}`)).json()).items.map((i) => i.nameEs);
+    check("exercises: hidden ones are not offered in the app", hallados.includes(`Smoke ej visible ${tag}`) && !hallados.includes(`Smoke ej oculto ${tag}`), hallados.join(","));
     await ctx2.close();
   } finally {
+    await sql`delete from exercises where name in (${`smoke ej visible ${tag}`}, ${`smoke ej oculto ${tag}`}) and user_id is null and external_id is null`;
     await sql`delete from users where id = any(${ids})`;
     console.log(`cleanup: deleted the 5 isolation accounts`);
   }

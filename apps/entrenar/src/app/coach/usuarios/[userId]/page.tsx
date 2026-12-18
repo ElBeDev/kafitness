@@ -114,7 +114,7 @@ export default async function AdminUserPage({
       <PageHeader
         title={name}
         subtitle={target.username && target.username !== name ? target.username : undefined}
-        backHref="/coach"
+        backHref="/panel/alumnos"
         capitalize
         right={<Avatar userId={target.id} name={name} updatedAt={target.avatarUpdatedAt} size={40} />}
       />

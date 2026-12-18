@@ -47,8 +47,8 @@ export const perfil: typeof Es = {
   },
 
   admin: {
-    titulo: "Coach panel",
-    descripcion: "Follow up on your members, routines and challenges",
+    titulo: "Panel",
+    descripcion: "Members, recipes, exercises, programs and challenges",
   },
   dueno: {
     titulo: "Administration",

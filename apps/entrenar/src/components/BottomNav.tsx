@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Home, Dumbbell, ChartNoAxesColumn, Trophy, User, Utensils } from "lucide-react";
 import { useT } from "@/i18n/client";
+import { esDelPanel } from "./Marco";
 
 // La etiqueta se resuelve al renderizar (`t.comun.nav[tab.clave]`): el
 // diccionario depende del idioma y esta lista es de módulo.
@@ -41,7 +42,8 @@ export function BottomNav() {
   }, []);
 
   // El link de Karin también va sin barra: es una puerta de entrada.
-  if (HIDDEN_ON.includes(pathname) || pathname.startsWith("/unirse/")) return null;
+  // El panel tiene su propio menú (docs/app/plan-panel-app.md).
+  if (HIDDEN_ON.includes(pathname) || pathname.startsWith("/unirse/") || esDelPanel(pathname)) return null;
 
   return (
     <nav className="pointer-events-none fixed inset-x-0 bottom-0 z-50 flex justify-center px-5 pb-[max(0.75rem,env(safe-area-inset-bottom))]">

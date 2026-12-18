@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Montserrat } from "next/font/google";
 import { BottomNav } from "@/components/BottomNav";
 import { Connectivity } from "@/components/Connectivity";
+import { Marco } from "@/components/Marco";
 import { MARCA } from "@/lib/marca";
 import { themeScript } from "@/lib/theme-script";
 import { getDict, getLocale } from "@/i18n";
@@ -58,9 +59,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       <body className="flex min-h-full flex-col bg-background text-foreground">
         <I18nProvider locale={locale}>
           <Connectivity />
-          <main className="mx-auto w-full max-w-md flex-1 px-5 pb-32 pt-4">
-            {children}
-          </main>
+          <Marco>{children}</Marco>
           <BottomNav />
         </I18nProvider>
       </body>

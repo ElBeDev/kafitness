@@ -4,6 +4,7 @@ import { useRef, useState, useTransition } from "react";
 import { ImagePlus, Loader2 } from "lucide-react";
 import { Card, Input, PrimaryButton } from "@/components/ui";
 import { useT } from "@/i18n/client";
+import { achicar } from "@/lib/achicar";
 import { CATEGORIAS, RECETA_FOTO_LADO } from "@/lib/recetas";
 import { guardarReceta, type ErrorReceta } from "./actions";
 
@@ -18,36 +19,13 @@ type Existente = {
   foto: string | null;
 };
 
-/**
- * Achica la foto antes de subirla: una del teléfono pesa varios MB y acá queda
- * en unos 150 KB. El navegador ya aplica la orientación al dibujarla.
- */
-async function achicar(file: File): Promise<Blob> {
-  const url = URL.createObjectURL(file);
-  try {
-    const img = new Image();
-    img.src = url;
-    await img.decode();
-    const escala = Math.min(1, RECETA_FOTO_LADO / Math.max(img.naturalWidth, img.naturalHeight));
-    const canvas = document.createElement("canvas");
-    canvas.width = Math.round(img.naturalWidth * escala);
-    canvas.height = Math.round(img.naturalHeight * escala);
-    const ctx = canvas.getContext("2d");
-    if (!ctx) throw new Error("canvas");
-    ctx.imageSmoothingQuality = "high";
-    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-    return await new Promise<Blob>((resolve, reject) =>
-      canvas.toBlob((b) => (b ? resolve(b) : reject(new Error("toBlob"))), "image/jpeg", 0.82),
-    );
-  } finally {
-    URL.revokeObjectURL(url);
-  }
-}
-
 const campo = "w-full rounded-xl bg-surface-2 px-4 py-3.5 text-[16px] text-foreground outline-none transition focus:ring-2 focus:ring-accent";
 
-/** El formulario para cargar o cambiar una receta. Sólo lo ve el coach. */
-export function RecetaForm({ categoria, receta }: { categoria: string; receta?: Existente }) {
+/**
+ * El formulario para cargar o cambiar una receta. Sólo lo ve el coach. Desde el
+ * panel (`enPanel`) se acomoda en dos columnas y al guardar vuelve a su tabla.
+ */
+export function RecetaForm({ categoria, receta, enPanel = false }: { categoria: string; receta?: Existente; enPanel?: boolean }) {
   const t = useT();
   const f = t.recetas.form;
   const archivo = useRef<HTMLInputElement>(null);
@@ -61,7 +39,7 @@ export function RecetaForm({ categoria, receta }: { categoria: string; receta?: 
     const file = e.target.files?.[0];
     if (!file) return;
     try {
-      const chica = await achicar(file);
+      const chica = await achicar(file, RECETA_FOTO_LADO);
       setFoto(chica);
       setQuitar(false);
       setVista(URL.createObjectURL(chica));
@@ -87,7 +65,10 @@ export function RecetaForm({ categoria, receta }: { categoria: string; receta?: 
   return (
     <form onSubmit={enviar} className="flex flex-col gap-5">
       {receta && <input type="hidden" name="id" value={receta.id} />}
+      {enPanel && <input type="hidden" name="destino" value="panel" />}
 
+      <div className={enPanel ? "grid gap-5 lg:grid-cols-2 lg:items-start" : "contents"}>
+      <div className="flex flex-col gap-5">
       <Card className="flex flex-col gap-4 p-4">
         <label className="label flex flex-col gap-1.5 text-muted">
           {f.titulo}
@@ -150,6 +131,7 @@ export function RecetaForm({ categoria, receta }: { categoria: string; receta?: 
         </div>
         <p className="text-[13px] text-faint">{f.fotoAyuda}</p>
       </Card>
+      </div>
 
       <Card className="flex flex-col gap-4 p-4">
         <label className="label flex flex-col gap-1.5 text-muted">
@@ -168,6 +150,7 @@ export function RecetaForm({ categoria, receta }: { categoria: string; receta?: 
           <span className="text-[13px] font-normal normal-case tracking-normal text-faint">{f.notaAyuda}</span>
         </label>
       </Card>
+      </div>
 
       {error && (
         <p role="alert" className="rounded-xl bg-danger/10 px-4 py-3 text-[14px] font-semibold text-danger">
@@ -175,7 +158,7 @@ export function RecetaForm({ categoria, receta }: { categoria: string; receta?: 
         </p>
       )}
 
-      <PrimaryButton type="submit" disabled={guardando}>
+      <PrimaryButton type="submit" disabled={guardando} className={enPanel ? "lg:w-auto lg:self-start lg:px-10" : ""}>
         {guardando && <Loader2 className="h-4 w-4 animate-spin" />}
         {guardando ? f.guardando : f.guardar}
       </PrimaryButton>

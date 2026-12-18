@@ -197,7 +197,7 @@ export default async function PerfilPage({
       {(user?.role === "coach" || user?.isAdmin) && (
         <GroupedList>
           {user.role === "coach" && (
-            <Link href="/coach" className="flex items-center gap-3 p-4 transition active:bg-surface-2">
+            <Link href="/panel" className="flex items-center gap-3 p-4 transition active:bg-surface-2">
               <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-accent text-accent-foreground">
                 <Users className="h-5 w-5" />
               </div>

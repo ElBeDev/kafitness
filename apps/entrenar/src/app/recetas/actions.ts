@@ -45,12 +45,23 @@ export async function guardarReceta(formData: FormData): Promise<{ error: ErrorR
   const recetaId = await guardar(userId, id, datos.data, foto);
   if (!recetaId) return { error: "general" };
   revalidatePath("/recetas", "layout");
-  redirect(`/recetas/receta/${recetaId}`);
+  revalidatePath("/panel", "layout");
+  // Desde el panel se vuelve a su tabla; desde la app, a ver la receta.
+  redirect(formData.get("destino") === "panel" ? "/panel/recetas" : `/recetas/receta/${recetaId}`);
 }
 
 export async function borrarReceta(id: string) {
   const userId = await requireUserId();
   const categoria = await borrar(userId, id);
   revalidatePath("/recetas", "layout");
+  revalidatePath("/panel", "layout");
   redirect(categoria ? `/recetas/${categoria}` : "/recetas");
+}
+
+/** Lo mismo desde la tabla del panel: se queda en la tabla. */
+export async function borrarRecetaEnPanel(id: string) {
+  const userId = await requireUserId();
+  await borrar(userId, id);
+  revalidatePath("/recetas", "layout");
+  revalidatePath("/panel", "layout");
 }
